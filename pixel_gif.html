@@ -148,6 +148,7 @@ dialog .luoi{grid-template-columns:repeat(auto-fill,30px);gap:5px}
 #khung>.hang{margin-bottom:7px}
 #dai{display:flex;gap:6px;overflow-x:auto;padding:3px 3px 6px;scrollbar-width:thin;scrollbar-color:var(--ke) transparent;touch-action:pan-x}
 .kh{flex:none;width:70px;border-radius:6px;background:var(--o);border:2px solid transparent;cursor:grab;position:relative;padding:3px;text-align:center;font-size:12px;color:var(--mo);font-variant-numeric:tabular-nums}
+#dai.g60 .kh{width:92px}
 .kh:hover{background:var(--o2)}
 .kh.on{border-color:var(--vang);color:var(--chu)}
 .kh .hinh{height:58px;display:grid;place-items:center;border-radius:3px;overflow:hidden;margin-bottom:2px;pointer-events:none}
@@ -382,7 +383,8 @@ body.dt.gon{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 344px;grid-templ
     <button id="k_trai" title="Đưa khung này lên trước">Dời trái</button>
     <button id="k_phai" title="Đưa khung này ra sau">Dời phải</button>
     <span style="width:10px"></span>
-    <label class="hang" title="Phím F2">Khung này hiện <input type="number" id="ms" min="20" max="10000" step="10"> ms</label>
+    <label class="hang" title="Phím F2">Khung này hiện <input type="number" id="ms" min="20" max="10000" step="10"></label>
+    <select id="dv_ms" aria-label="Đơn vị thời gian" title="Đơn vị thời gian: ms (phần nghìn giây) hoặc s/60 (phần 60 giây, như con trỏ .ani của Windows)"><option value="ms">ms</option><option value="60">s/60</option></select>
     <button id="k_ap">Áp cho mọi khung</button>
     <span class="mo" id="tong"></span>
     <span style="flex:1"></span>
@@ -645,7 +647,8 @@ if(typeof module!=="undefined")module.exports=GIF;
 const $=i=>document.getElementById(i),TOIDA=512;
 /* ---------- tiếng Việt / English ----------
    Chữ gốc viết tiếng Việt, EN là bảng dịch. Thêm chữ mới thì thêm vào đây; {0|frame|frames} = số kèm chữ ít / nhiều. */
-const EN={"Phím F2":"Press F2","Chỉnh tốc độ khung đang chọn (gõ số rồi Enter)":"Set the timing of the selected frames (type a number, press Enter)",
+const EN={"{0}/60 giây":"{0}/60 s","Đơn vị thời gian":"Time unit","Đơn vị thời gian: ms (phần nghìn giây) hoặc s/60 (phần 60 giây, như con trỏ .ani của Windows)":"Time unit: ms (milliseconds) or s/60 (sixtieths of a second, like Windows .ani cursors)",
+"Phím F2":"Press F2","Chỉnh tốc độ khung đang chọn (gõ số rồi Enter)":"Set the timing of the selected frames (type a number, press Enter)",
 "Giữ Ctrl + bấm":"Hold Ctrl + click","Lấy màu ngay trên hình":"Pick a color from the drawing","Áp độ dày này cho mọi khung":"Apply opacity to all frames","Khung đang mở dày bao nhiêu thì mọi khung dày bấy nhiêu":"Give every frame the opacity of the current frame","Đã áp độ dày này cho mọi khung.":"Opacity applied to all frames.",
 "Phím tắt":"Shortcuts","Xem mọi phím tắt":"See all keyboard shortcuts","Đã xóa {0} khung. Ctrl+Z để lấy lại.":"{0|frame|frames} deleted. Press Ctrl+Z to bring back.","Đã xóa {0} lớp ở mọi khung. Ctrl+Z để lấy lại.":"{0|layer|layers} deleted from every frame. Press Ctrl+Z to bring back.","Khung đã chép cỡ {0} x {1}, khác cỡ bản này nên không dán được.":"The copied frames are {0} x {1}, a different size from this drawing, so they cannot be pasted.","Lớp đã chép cỡ {0} x {1}, khác cỡ bản này nên không dán được.":"The copied layers are {0} x {1}, a different size from this drawing, so they cannot be pasted.","Xóa {0} lớp":"Delete {0}","Bấm vào khung hoặc lớp cần xóa trước đã.":"Click the frame or layer to delete first.","Đã chép {0} khung. Ctrl+V để dán.":"{0|frame|frames} copied. Press Ctrl+V to paste.","Đã chép {0} lớp. Ctrl+V để dán.":"{0|layer|layers} copied. Press Ctrl+V to paste.","Bấm vào khung, lớp, hoặc khoanh một vùng trước đã.":"Click a frame or layer, or select an area first.","Chưa chép gì để dán.":"Nothing copied yet.","Chép, dán, xóa":"Copy, paste, delete","Chép vùng, khung hoặc lớp đang chọn":"Copy the selected area, frames or layers","Cắt (xóa và nhớ lại để dán)":"Cut (delete and keep for pasting)","Dán. Dán được cả ảnh chép từ chỗ khác":"Paste, including images copied elsewhere","Nhân đôi khung hoặc lớp":"Duplicate frames or layers","Hoàn tác / làm lại":"Undo / redo","Chọn nhiều khung, nhiều lớp":"Select several frames or layers","Ctrl + bấm":"Ctrl + click","Thêm bớt từng cái":"Add or remove one","Shift + bấm":"Shift + click","Chọn cả dãy":"Select a range","Gom các lớp đang chọn thành nhóm":"Group the selected layers","Bỏ nhóm, hoặc đưa lớp ra khỏi nhóm":"Ungroup, or take a layer out of its group","Khung hình":"Frames","Khung trước / khung sau":"Previous / next frame","Đổi khung, hoặc nhích vùng đang chọn":"Change frame, or nudge the selected area","Chọn thêm khung bên cạnh":"Extend the frame selection","Công cụ":"Tools","Tô theo mẫu":"Trace the reference","Nét nhỏ / nét to":"Smaller / larger brush","Nhìn và file":"View and files","Phóng to / thu nhỏ":"Zoom in / out","Giữ phím cách":"Hold Space","Kéo để dời khung nhìn":"Drag to pan the view","Xuất file":"Export",
 
@@ -661,7 +664,7 @@ const EN={"Phím F2":"Press F2","Chỉnh tốc độ khung đang chọn (gõ s�
 "Bấm để chọn màu bất kỳ":"Click to choose any color","Chọn màu bất kỳ":"Choose any color","Màu đang vẽ":"Current color","Mã màu":"Color code","Cất màu này vào Màu của tôi":"Save this color to My colors","Cất":"Save","Đậm nhạt":"Shades","Bảng màu":"Palette","Bảng màu có sẵn":"Built-in palettes","Màu của tôi":"My colors","Đang có trong bản vẽ":"Used in this drawing","Thay một màu…":"Replace a color…","Màu {0}":"Color {0}","(chưa có)":"(none yet)",
 "Cơ bản 16 màu (PICO-8)":"Basic 16 (PICO-8)","Dịu mắt 16 màu (Sweetie 16)":"Soft 16 (Sweetie 16)","Rực rỡ 24 màu":"Vivid 24","Máy chơi game cũ 4 màu":"Retro handheld 4","Da, tóc, gỗ 16 màu":"Skin, hair, wood 16","Kẹo ngọt 16 màu":"Candy 16","Xám 8 bậc":"Grays 8",
 "Thêm khung trống":"Add empty frame","Nhân đôi":"Duplicate","Xóa khung":"Delete frame","Đưa khung này lên trước":"Move this frame earlier","Dời trái":"Move left","Đưa khung này ra sau":"Move this frame later","Dời phải":"Move right","Khung này hiện":"Show this frame for","Áp cho mọi khung":"Apply to all frames","Hiện mờ khung trước":"Ghost previous frame","Độ mờ khung trước":"Ghost opacity",
-"Chạy thử":"Play","Dừng lại":"Stop","Khung {0}, hiện {1} ms. Kéo để đổi thứ tự. Giữ Ctrl hoặc Shift rồi bấm để chọn nhiều khung.":"Frame {0}, shown for {1} ms. Drag to reorder. Hold Ctrl or Shift and click to select several.","{0} khung, {1} giây":"{0|frame|frames}, {1} s","Cỡ {0} x {1}":"Size {0} x {1}",
+"Chạy thử":"Play","Dừng lại":"Stop","Khung {0}, hiện {1}. Kéo để đổi thứ tự. Giữ Ctrl hoặc Shift rồi bấm để chọn nhiều khung.":"Frame {0}, shown for {1}. Drag to reorder. Hold Ctrl or Shift and click to select several.","{0} khung, {1} giây":"{0|frame|frames}, {1} s","Cỡ {0} x {1}":"Size {0} x {1}",
 "Bản vẽ mới":"New drawing","Cỡ (pixel)":"Size (pixels)","Tự nhập:":"Custom:","Rộng":"Width","Cao":"Height","Bản đang làm vẫn được giữ, bấm “Mở, lấy ảnh…” để quay lại.":"Your current drawing is kept. Click “Open / import…” to go back to it.","Mở bản mẫu":"Open the sample","Thôi":"Cancel","Tạo bản mới":"Create",
 "Nới hoặc cắt quanh hình":"Extend or crop the canvas","Phóng to, thu nhỏ cả hình":"Scale the picture","Cỡ mới:":"New size:","Đổi cỡ":"Resize","Hình giữ nguyên ở giữa, chỉ thêm hoặc bớt chỗ trống quanh nó.":"The picture stays centered; only the space around it changes.","Cả hình to hay nhỏ theo. Đẹp nhất khi gấp đôi hoặc giảm một nửa.":"The whole picture is scaled. Doubling or halving looks best.",
 "Mở, lấy ảnh":"Open / import","Chọn file từ máy…":"Choose files…","Nhận GIF, PNG, JPG, con trỏ .cur .ani và file dự án .pixelgif. Chọn nhiều ảnh thì mỗi ảnh thành một khung. Kéo thả file vào trang cũng được.":"Accepts GIF, PNG, JPG, .cur and .ani cursors, and .pixelgif project files. Choose several images and each becomes a frame. You can also drop files onto the page.","Các bản đã tự lưu trong trình duyệt này":"Drawings autosaved in this browser","Đóng":"Close","Chưa có bản nào.":"Nothing here yet.","Xóa":"Delete","Bấm lần nữa để xóa":"Click again to delete","(không tên)":"(untitled)","Đang mở · ":"Open now · ","{0} x {1}, {2} khung":"{0} x {1}, {2|frame|frames}","Bấm để mở":"Click to open",
@@ -673,7 +676,7 @@ const EN={"Phím F2":"Press F2","Chỉnh tốc độ khung đang chọn (gõ s�
 "Bút":"Pencil","Tẩy":"Eraser","Đổ màu":"Fill","Lấy màu":"Pick color","Đường thẳng":"Line","Chữ nhật":"Rectangle","Hình tròn":"Ellipse","Chọn vùng":"Select area","Dời khung nhìn":"Pan view",
 "Bấm hoặc kéo để vẽ. Giữ Ctrl hoặc bấm chuột phải: lấy màu.":"Click or drag to draw. Hold Ctrl or right-click to pick a color.","Bấm hoặc kéo để xóa thành trong suốt.":"Click or drag to erase to transparent.","Rê chuột thấy trước vùng sẽ đổi màu, rồi bấm.":"Hover to preview the area that will change, then click.","Bấm vào pixel nào thì lấy màu pixel đó.":"Click a pixel to pick its color.","Kéo từ điểm đầu tới điểm cuối.":"Drag from start to end.","Kéo chéo từ góc này sang góc kia.":"Drag from one corner to the opposite one.","Kéo để khoanh vùng. Kéo ô vàng ở góc để đổi dáng khung, kéo bên trong để dời.":"Drag to select. Drag a yellow corner to reshape the frame, drag inside to move.","Kéo để xem chỗ khác, không đụng tới hình.":"Drag to look around. The picture is not changed.",
 "Kéo để dời ảnh mẫu, kéo ô vàng ở góc để phóng to thu nhỏ. Sang công cụ khác là mẫu nằm yên.":"Drag to move the reference, drag a yellow corner to scale it. It stays put while you use other tools.","Quét tới đâu, ô đó tự lấy màu của ảnh mẫu tại chỗ đó.":"Each pixel you brush takes the reference color at that spot.","Bấm vào ảnh mẫu để lấy màu tại chỗ đó.":"Click the reference image to pick the color there.",
-"Chèn ảnh mẫu trước đã.":"Add a reference image first.","Chỗ này trong suốt, không có màu để lấy.":"This spot is transparent, there is no color to pick.","Chưa chép gì. Khoanh một vùng rồi bấm Chép trước.":"Nothing copied yet. Select an area and click Copy first.","Khoanh một vùng trước đã, hoặc bấm Chọn hết.":"Select an area first, or click Select all.","Đã chép. Sang khung khác bấm Dán cũng được.":"Copied. You can paste it into another frame too.","Mã màu gồm 6 chữ số, ví dụ #ff8800.":"A color code has 6 digits, for example #ff8800.","Màu này đã có trong Màu của tôi.":"This color is already in My colors.","Phải còn ít nhất một khung.":"At least one frame must remain.","Mọi khung đã là {0} ms.":"All frames are already {0} ms.","Mọi khung giờ hiện {0} ms.":"All frames now show for {0} ms.","Mới có một khung. Bấm Nhân đôi, sửa khác đi một chút rồi chạy thử.":"There is only one frame. Click Duplicate, change it a little, then play.",
+"Chèn ảnh mẫu trước đã.":"Add a reference image first.","Chỗ này trong suốt, không có màu để lấy.":"This spot is transparent, there is no color to pick.","Chưa chép gì. Khoanh một vùng rồi bấm Chép trước.":"Nothing copied yet. Select an area and click Copy first.","Khoanh một vùng trước đã, hoặc bấm Chọn hết.":"Select an area first, or click Select all.","Đã chép. Sang khung khác bấm Dán cũng được.":"Copied. You can paste it into another frame too.","Mã màu gồm 6 chữ số, ví dụ #ff8800.":"A color code has 6 digits, for example #ff8800.","Màu này đã có trong Màu của tôi.":"This color is already in My colors.","Phải còn ít nhất một khung.":"At least one frame must remain.","Mọi khung đã là {0}.":"All frames are already {0}.","Mọi khung giờ hiện {0}.":"All frames now show for {0}.","Mới có một khung. Bấm Nhân đôi, sửa khác đi một chút rồi chạy thử.":"There is only one frame. Click Duplicate, change it a little, then play.",
 "Đang tự lưu…":"Autosaving…","Đã tự lưu":"Autosaved","Không tự lưu được, nhớ bấm Lưu dự án":"Autosave failed, use Save project","Đã lưu “{0}” vào thư mục tải về của trình duyệt.":"Saved “{0}” to your browser's download folder.",
 "Mở được bản vẽ, nhưng ảnh mẫu trong file bị hỏng nên đã bỏ.":"The drawing opened, but its reference image was damaged and has been dropped.","File dự án bị hỏng, không đọc được.":"The project file is damaged and cannot be read.","Đây không phải file dự án của phần mềm này.":"This is not a Pixel GIF project file.","File dự án có cỡ không hợp lệ.":"The project file has an invalid size.","Cỡ phải từ 1 tới {0} pixel.":"Size must be between 1 and {0} pixels.","Không mở được “{0}”. Phần mềm nhận GIF, PNG, JPG, CUR, ANI và file .pixelgif.":"Could not open “{0}”. Pixel GIF accepts GIF, PNG, JPG, CUR, ANI and .pixelgif files.","Đã mở dự án.":"Project opened.","Đang đọc file…":"Reading file…","Không mở được file này.":"Could not open this file.","Đã thêm {0} khung.":"Added {0|frame|frames}.",
 "File GIF bị hỏng hoặc tải thiếu.":"The GIF file is damaged or incomplete.","Đây không phải file GIF.":"This is not a GIF file.","File GIF bị hỏng.":"The GIF file is damaged.","File GIF này không có khung hình nào.":"This GIF file has no frames.",
@@ -1079,7 +1082,7 @@ function veDai(){const D=$("dai");
   while(D.children.length<S.fr.length){const k=document.createElement("div");k.className="kh";k.innerHTML='<div class="hinh caro"><canvas class="px"></canvas></div><span></span>';D.append(k)}
   S.fr.forEach((f,i)=>{const k=D.children[i],c=k.querySelector("canvas");
     const a=anh(f);if(k._d!==a||k._w!==S.w){hinhNho(c,a,S.w,S.h);vuaO(c,S.w,S.h,60,58);k._d=a;k._w=S.w}
-    k.lastChild.textContent=`${i+1} · ${f.ms}`;k.title=L("Khung {0}, hiện {1} ms. Kéo để đổi thứ tự. Giữ Ctrl hoặc Shift rồi bấm để chọn nhiều khung.",i+1,f.ms)});
+    k.lastChild.textContent=`${i+1} · ${soMs(f.ms)}`+(G60?" [s/60]":"");k.title=L("Khung {0}, hiện {1}. Kéo để đổi thứ tự. Giữ Ctrl hoặc Shift rồi bấm để chọn nhiều khung.",i+1,chuMs(f.ms))});
   toKhung()}
 function toKhung(){const i=C.chay?C.i:S.i;[...$("dai").children].forEach((k,j)=>{k.classList.toggle("on",j===i);k.classList.toggle("cung",!C.chay&&CK.has(j))});const k=$("dai").children[i],D=$("dai");
   if(k&&(k.offsetLeft-D.offsetLeft<D.scrollLeft||k.offsetLeft-D.offsetLeft+k.offsetWidth>D.scrollLeft+D.clientWidth))D.scrollLeft=k.offsetLeft-D.offsetLeft-D.clientWidth/2+35}
@@ -1103,12 +1106,17 @@ $("k_doi").onclick=()=>{dung();if(!CK.size)return chen(S.i+1,kh().sao());const c
 $("k_xoa").onclick=xoaKhung;
 function doiCho(a,b){if(b<0||b>=S.fr.length||a===b)return;dung();CK.clear();const[f]=S.fr.splice(a,1);S.fr.splice(b,0,f);S.i=NEO=b;V=null;ghi()}
 $("k_trai").onclick=()=>doiCho(S.i,S.i-1);$("k_phai").onclick=()=>doiCho(S.i,S.i+1);
-const chuanMs=v=>Math.max(20,Math.min(10000,Math.round((+v||100)/10)*10));
+/* f.ms luôn là ms. Bội của 1/60 giây thì giữ đúng số lẻ (3/60 = 50, 2/60 = 33,33…), còn lại làm tròn tới 10 ms như GIF */
+const chuanMs=v=>{v=+v||100;const n=Math.round(v*.06);if(n>0&&n<=600&&Math.abs(n*1000/60-v)<.01)return n*1000/60;return Math.max(20,Math.min(10000,Math.round(v/10)*10))};
+let G60=false; // đang hiện và gõ tốc độ theo 1/60 giây
+const soMs=ms=>G60?nhipTro(ms):Math.round(ms),docMs=v=>G60?chuanMs(Math.max(1,Math.min(600,Math.round(+v)||6))*1000/60):chuanMs(v),chuMs=ms=>G60?L("{0}/60 giây",nhipTro(ms)):soMs(ms)+" ms";
+function datDv(g){G60=g;const m=$("ms");[m.min,m.max,m.step]=g?[1,600,1]:[20,10000,10];$("dv_ms").value=g?"60":"ms";$("dai").classList.toggle("g60",g)}
+$("dv_ms").onchange=e=>{datDv(e.target.value==="60");e.target.blur();nho();moi()};
 let boMs=false; // Esc trong ô ms: rời ô mà không đổi gì
-const suaMs=()=>{dung();$("ms").value=kh().ms;$("ms").focus();$("ms").select()};
-$("ms").onkeydown=e=>{if(e.key==="Enter"){$("ms").onchange(e);$("ms").blur()}else if(e.key==="Escape"){boMs=true;$("ms").value=kh().ms;$("ms").blur();boMs=false}else if(e.key==="F2"){e.preventDefault();$("ms").select()}};
-$("ms").onchange=e=>{if(boMs)return;dung();const v=chuanMs(e.target.value);e.target.value=v;const ds=dsKhung();if(ds.some(i=>S.fr[i].ms!==v)){for(const i of ds)S.fr[i].ms=v;ghi()}};
-$("k_ap").onclick=()=>{dung();const v=chuanMs($("ms").value);if(S.fr.every(f=>f.ms===v))return bao(L("Mọi khung đã là {0} ms.",v));S.fr.forEach(f=>f.ms=v);ghi();bao(L("Mọi khung giờ hiện {0} ms.",v))};
+const suaMs=()=>{dung();$("ms").value=soMs(kh().ms);$("ms").focus();$("ms").select()};
+$("ms").onkeydown=e=>{if(e.key==="Enter"){$("ms").onchange(e);$("ms").blur()}else if(e.key==="Escape"){boMs=true;$("ms").value=soMs(kh().ms);$("ms").blur();boMs=false}else if(e.key==="F2"){e.preventDefault();$("ms").select()}};
+$("ms").onchange=e=>{if(boMs)return;dung();const v=docMs(e.target.value);e.target.value=soMs(v);const ds=dsKhung();if(ds.some(i=>S.fr[i].ms!==v)){for(const i of ds)S.fr[i].ms=v;ghi()}};
+$("k_ap").onclick=()=>{dung();const v=docMs($("ms").value);if(S.fr.every(f=>f.ms===v))return bao(L("Mọi khung đã là {0}.",chuMs(v)));S.fr.forEach(f=>f.ms=v);ghi();bao(L("Mọi khung giờ hiện {0}.",chuMs(v)))};
 let KK=null;
 $("dai").onpointerdown=e=>{const k=e.target.closest(".kh");if(!k||e.button)return;KK={cham:e.pointerType==="touch",i:[...$("dai").children].indexOf(k),x:e.clientX,k,den:null}};
 addEventListener("pointermove",e=>{if(!KK||KK.cham)return;if(!KK.keo&&Math.abs(e.clientX-KK.x)<7)return;KK.keo=true;KK.k.classList.add("keo");
@@ -1244,7 +1252,7 @@ $("b_chay").onclick=chayThu;
 /* ---------- cập nhật màn hình ---------- */
 function moi(){if(cu==="nong")veDN();if(!S.tc&&CM.some(x=>x[0]===cu))chonCC("but");demCo();veMau();veDai();veLop();veTheo();
   $("b_ht").disabled=hi<=0;$("b_ll").disabled=hi>=H.length-1;$("b_co").textContent=L("Cỡ {0} x {1}",S.w,S.h);
-  $("ms").value=kh().ms;$("k_xoa").disabled=S.fr.length<=dsKhung().length;$("k_trai").disabled=CK.size>0||S.i<1;$("k_phai").disabled=CK.size>0||S.i>=S.fr.length-1;
+  $("ms").value=soMs(kh().ms);$("k_xoa").disabled=S.fr.length<=dsKhung().length;$("k_trai").disabled=CK.size>0||S.i<1;$("k_phai").disabled=CK.size>0||S.i>=S.fr.length-1;
   const t=S.fr.reduce((a,f)=>a+f.ms,0);$("tong").textContent=L("{0} khung, {1} giây",S.fr.length,soL((t/1000).toFixed(2)));ve()}
 let baoT;
 function bao(t,loi){const b=$("bao");b.textContent=t in EN?L(t):t;b.className=loi?"loi":"";b.hidden=false;
@@ -1257,7 +1265,7 @@ for(const i of["dx_n","dx_d","mokt","mokt_do","het","lech"])$(i).oninput=()=>{nh
 $("tieng").value=TI;$("tieng").onchange=e=>{doiTieng(e.target.value);e.target.blur()};
 $("ten").oninput=e=>{S.ten=e.target.value;henLuu()};
 new ResizeObserver(()=>{const r=$("giua").getBoundingClientRect(),W=Math.round(r.width*dpr()),Hh=Math.round(r.height*dpr());if(cv.width===W&&cv.height===Hh)return;const lx=W-cv.width,ly=Hh-cv.height;cv.width=W;cv.height=Hh;gach=null;if(vuaMan||!S)giua();else{N.x+=Math.round(lx/2);N.y+=ly;}if(S)veThat()}).observe($("giua"));
-function nho(){try{localStorage.setItem("pixelgif",JSON.stringify({bang,luoi,thu:TH.mo,thuN:TH.n,thuTo:TH.to,lech:$("lech").checked,tab:TAB,mo:$("mokt").checked,do:$("mokt_do").value,mau}))}catch{}}
+function nho(){try{localStorage.setItem("pixelgif",JSON.stringify({bang,luoi,thu:TH.mo,thuN:TH.n,thuTo:TH.to,lech:$("lech").checked,tab:TAB,mo:$("mokt").checked,do:$("mokt_do").value,mau,g60:G60}))}catch{}}
 
 /* ---------- điện thoại: 5 thẻ dưới đáy, mỗi lần mở 1 bảng ---------- */
 let TAB="mau",gonB=false,daBao=false;
@@ -1643,7 +1651,7 @@ function banMau(){const w=32,h=32,n=10,fr=[],m=["1a1c2c","257179","38b764","a7f0
 
 /* ---------- mở trang ---------- */
 (async()=>{
-  try{const n=JSON.parse(localStorage.getItem("pixelgif")||"{}");if(BANG[n.bang])bang=n.bang;if(n.luoi===false)luoi=false;TH.mo=!!n.thu;TH.n=[0,1,2].includes(n.thuN)?n.thuN:0;TH.to=!!n.thuTo;$("mokt").checked=!!n.mo;$("lech").checked=!!n.lech;if(["cu","mau","lop","khung","theo","tren"].includes(n.tab))TAB=n.tab;if(n.do)$("mokt_do").value=n.do}catch{}
+  try{const n=JSON.parse(localStorage.getItem("pixelgif")||"{}");if(BANG[n.bang])bang=n.bang;if(n.luoi===false)luoi=false;TH.mo=!!n.thu;TH.n=[0,1,2].includes(n.thuN)?n.thuN:0;TH.to=!!n.thuTo;datDv(!!n.g60);$("mokt").checked=!!n.mo;$("lech").checked=!!n.lech;if(["cu","mau","lop","khung","theo","tren"].includes(n.tab))TAB=n.tab;if(n.do)$("mokt_do").value=n.do}catch{}
   $("bm").value=bang;$("b_luoi").classList.toggle("on",luoi);nutChay();
   moThu(TH.mo);doiMan();S=banMoi(32,32);let cuoi=null;
   try{db=await Promise.race([moDB(),new Promise((_,l)=>setTimeout(l,4000))]);const id=localStorage.getItem("pixelgif_cuoi");if(id)cuoi=await kho("readonly",o=>o.get(id))}catch(e){tt("Không tự lưu được, nhớ bấm Lưu dự án")}
