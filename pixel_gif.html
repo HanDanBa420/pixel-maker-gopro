@@ -922,14 +922,14 @@ $("t_vung").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)lamVung(
 
 /* ---------- bảng màu ---------- */
 function datMau(u){mau=u=(u|0xff000000)>>>0;theoVong();$("mv_o").style.background=$("hex").value=$("mv").value=uHex(u);veMau();ve()}
-/* vòng màu: vòng ngoài chọn sắc, tam giác bên trong xoay theo (đỉnh màu gốc, đỉnh trắng, đỉnh đen) */
+/* vòng màu: vòng ngoài chọn sắc, tam giác bên trong đứng yên (dưới trái màu gốc, trên trắng, dưới phải đen) */
 let HS={h:0,s:1,v:1},keoV=null;const vm=$("vm"),tamV=document.createElement("canvas"),VT=.8; // VT: mép trong của vòng / bán kính
-const goc3=h=>[0,120,240].map(k=>{const a=(h-90+k)*Math.PI/180;return[Math.cos(a)*(VT-.03),Math.sin(a)*(VT-.03)]});
+const goc3=()=>[150,270,30].map(k=>{const a=k*Math.PI/180;return[Math.cos(a)*(VT-.03),Math.sin(a)*(VT-.03)]});
 function tuHS({h,s,v}){const f=n=>{const k=(n+h/60)%6;return Math.round(255*(v-v*s*Math.max(0,Math.min(k,4-k,1))))};return(0xff000000|f(1)<<16|f(3)<<8|f(5))>>>0}
 function theoVong(){if(tuHS(HS)!==mau){const r=(mau&255)/255,g=(mau>>8&255)/255,b=(mau>>16&255)/255,v=Math.max(r,g,b),c=v-Math.min(r,g,b);
     HS={h:c?((v===r?(g-b)/c:v===g?2+(b-r)/c:4+(r-g)/c)*60+360)%360:HS.h,s:v?c/v:HS.s,v}} // xám, đen thì giữ sắc cũ
   veVong()}
-function trongSo(x,y){const[[ax,ay],[bx,by],[ex,ey]]=goc3(HS.h),m=(by-ey)*(ax-ex)+(ex-bx)*(ay-ey),p=((by-ey)*(x-ex)+(ex-bx)*(y-ey))/m,w=((ey-ay)*(x-ex)+(ax-ex)*(y-ey))/m;return[p,w]}
+function trongSo(x,y){const[[ax,ay],[bx,by],[ex,ey]]=goc3(),m=(by-ey)*(ax-ex)+(ex-bx)*(ay-ey),p=((by-ey)*(x-ex)+(ex-bx)*(y-ey))/m,w=((ey-ay)*(x-ex)+(ax-ex)*(y-ey))/m;return[p,w]}
 function veVong(){$("dd").style.setProperty("--m",uHex(mau));const D=Math.round(vm.clientWidth*dpr());if(!D)return;if(vm.width!==D)vm.width=vm.height=D;
   const g=vm.getContext("2d"),R=D/2,q=dpr();g.clearRect(0,0,D,D);g.save();g.translate(R,R);
   const n=g.createConicGradient(-Math.PI/2,0,0);for(let i=0;i<=6;i++)n.addColorStop(i/6,`hsl(${i*60},100%,50%)`);
@@ -938,12 +938,12 @@ function veVong(){$("dd").style.setProperty("--m",uHex(mau));const D=Math.round(
   const[p0,w0]=trongSo(-1,-1),[px,wx]=trongSo(0,-1),[py,wy]=trongSo(-1,0),dpx=(px-p0)/R,dwx=(wx-w0)/R,dpy=(py-p0)/R,dwy=(wy-w0)/R;
   for(let y=0;y<D;y++)for(let x=0;x<D;x++){let p=p0+dpx*x+dpy*y,w=w0+dwx*x+dwy*y;if(p<-.05||w<-.05||p+w>1.05)continue;p=Math.max(0,p);w=Math.max(0,w);const k=Math.max(1,p+w);p/=k;w/=k;
     d[y*D+x]=(0xff000000|cb*p+255*w<<16|cg*p+255*w<<8|cr*p+255*w)>>>0}
-  t.putImageData(I,0,0);const G3=goc3(HS.h).map(a=>a.map(v=>v*R));
+  t.putImageData(I,0,0);const G3=goc3().map(a=>a.map(v=>v*R));
   g.save();g.beginPath();for(const a of G3)g.lineTo(...a);g.closePath();g.clip();g.drawImage(tamV,-R,-R);g.restore();
   const o=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7);g.lineWidth=4*q;g.strokeStyle="#000";g.stroke();g.lineWidth=2*q;g.strokeStyle="#fff";g.stroke()};
   const a=(HS.h-90)*Math.PI/180,r=R*(1+VT)/2;o(Math.cos(a)*r,Math.sin(a)*r,R*(1-VT)/2-3*q);
   const p=HS.s*HS.v,w=HS.v-p,k=1-HS.v;o(G3[0][0]*p+G3[1][0]*w+G3[2][0]*k,G3[0][1]*p+G3[1][1]*w+G3[2][1]*k,5*q);g.restore()}
-function gan3(x,y){const A=goc3(HS.h);let[p,w]=trongSo(x,y);if(p>=0&&w>=0&&p+w<=1)return[p,w]; // ngoài tam giác thì lấy điểm gần nhất trên cạnh
+function gan3(x,y){const A=goc3();let[p,w]=trongSo(x,y);if(p>=0&&w>=0&&p+w<=1)return[p,w]; // ngoài tam giác thì lấy điểm gần nhất trên cạnh
   let ra,m=9;for(let i=0;i<3;i++){const[a,b]=A[i],[c,e]=A[(i+1)%3],t=Math.max(0,Math.min(1,((x-a)*(c-a)+(y-b)*(e-b))/((c-a)**2+(e-b)**2))),l=Math.hypot(a+(c-a)*t-x,b+(e-b)*t-y);
     if(l<m){m=l;const u=[0,0,0];u[i]=1-t;u[(i+1)%3]=t;ra=[u[0],u[1]]}}return ra}
 function chonVong(e){const r=vm.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1;
