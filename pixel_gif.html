@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pixel GIF</title>
+<title>Pixel Maker GoPro</title>
 <style>
 :root{color-scheme:dark;--nen:#15161a;--bang:#1e2026;--o:#2a2d35;--o2:#363a44;--ke:#383c47;--chu:#eceef3;--mo:#a2a8b6;--vang:#ffd23f;--tvang:#241d00;--do:#ff7b72;--wt0:156px}
 *{box-sizing:border-box;min-width:0}
@@ -328,12 +328,16 @@ body.dt dialog .luoi{grid-template-columns:repeat(auto-fill,38px)}
 body.dt{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 344px;grid-template-areas:"giua dau" "giua bang" "dc tab"}
 body.dt #dtab button{font-size:11px;padding-left:1px;padding-right:1px}
 body.dt.gon{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 344px;grid-template-areas:"dau dau" "giua giua" "dc tab"}}
+#tenpm{color:var(--vang);white-space:nowrap;margin-right:4px}
+@media(max-width:1350px){#tenpm{display:none}}
+body.dt #tenpm{display:none}
 </style>
 </head>
 <body inert>
 <div id="dtren"><button id="b_an"></button></div>
 <div id="dtab"><button data-tab="cu">Nét vẽ</button><button data-tab="mau">Màu</button><button data-tab="lop">Lớp</button><button data-tab="khung">Khung</button><button data-tab="theo">Ảnh mẫu</button><button data-tab="tren">Bản vẽ</button></div>
 <div id="tren">
+  <b id="tenpm">Pixel Maker GoPro</b>
   <input type="text" id="ten" maxlength="60" aria-label="Tên bản vẽ" title="Tên bản vẽ, cũng là tên file khi xuất">
   <button id="b_moi">Bản mới</button>
   <button id="b_mo">Mở, lấy ảnh…</button>
@@ -1816,7 +1820,7 @@ const danDi=()=>{if(CHEP)CHEP.k==="khung"?danKhung(CHEP):danLop(CHEP);else if(cl
 const xoaDi=()=>NOI==="khung"?(xoaKhung(),true):NOI==="lop"?(xoaLop(),true):false;
 const nhanDoi=()=>NOI==="lop"?$("l_doi").disabled?bao(L("Tối đa {0} lớp.",TOILOP)):$("l_doi").click():$("k_doi").click();
 function chonHet(){if(NOI==="khung"&&!V){dung();CK.clear();if(S.fr.length>1)S.fr.forEach((_,i)=>CK.add(i));moi()}else if(NOI==="lop"&&!V){dung();CL.clear();chonN=0;if(S.lop.length>1)for(const o of S.lop)CL.add(o.so);moi()}else lamVung("het")}
-for(const t of["copy","cut"])addEventListener(t,e=>{if(!chepRoi)return;chepRoi=false;e.clipboardData.setData("text/plain","Pixel GIF");e.preventDefault()});
+for(const t of["copy","cut"])addEventListener(t,e=>{if(!chepRoi)return;chepRoi=false;e.clipboardData.setData("text/plain","Pixel Maker GoPro");e.preventDefault()});
 const PT=[["Chép, dán, xóa"],["Ctrl+C","Chép vùng, khung hoặc lớp đang chọn"],["Ctrl+X","Cắt (xóa và nhớ lại để dán)"],["Ctrl+V","Dán. Dán được cả ảnh chép từ chỗ khác"],["Ctrl+D","Nhân đôi khung hoặc lớp"],["Delete","Xóa"],["Ctrl+Z / Ctrl+Y","Hoàn tác / làm lại"],
 ["Chọn nhiều khung, nhiều lớp"],["Ctrl + bấm","Thêm bớt từng cái"],["Shift + bấm","Chọn cả dãy"],["Ctrl+A","Chọn hết"],["Esc","Bỏ chọn"],["Ctrl+G","Gom các lớp đang chọn thành nhóm"],["Ctrl+Shift+G","Bỏ nhóm, hoặc đưa lớp ra khỏi nhóm"],
 ["Khung hình"],["N","Thêm khung trống"],[", / .","Khung trước / khung sau"],["← / →","Đổi khung, hoặc nhích vùng đang chọn"],["Shift + ← / →","Chọn thêm khung bên cạnh"],["F2","Chỉnh tốc độ khung đang chọn (gõ số rồi Enter)"],["P","Chạy thử"],
