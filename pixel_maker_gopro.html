@@ -730,7 +730,8 @@ if(typeof module!=="undefined")module.exports=GIF;
 const $=i=>document.getElementById(i),TOIDA=512;
 /* ---------- tiếng Việt / English ----------
    Chữ gốc viết tiếng Việt, EN là bảng dịch. Thêm chữ mới thì thêm vào đây; {0|frame|frames} = số kèm chữ ít / nhiều. */
-const EN={"Bố cục":"Layout","Ẩn hiện, tách rời, ghim các bảng":"Show, hide, float and dock panels","Xem trước":"Preview","Kéo để dời: thả vào mép màn hình hoặc cạnh bảng khác thì ghim, thả chỗ khác thì để rời. Giữ Alt để không ghim.":"Drag to move: drop on a screen edge or next to another panel to dock, anywhere else to float. Hold Alt to avoid docking.","Thu gọn bảng":"Collapse panel","Tách bảng ra rời":"Float panel","Ẩn bảng này":"Hide panel","Đã ẩn bảng {0}. Bấm Bố cục ở trên cùng để hiện lại.":"{0} panel hidden. Use Layout at the top to bring it back.","Tách rời":"Float","Khóa bố cục, khỏi kéo nhầm":"Lock layout","Về bố cục mặc định":"Reset layout","Quay lại bố cục trước":"Restore previous layout","Các bảng":"Panels","Kéo tên bảng":"Drag panel title","Dời bảng: thả vào mép để ghim, thả chỗ khác để rời":"Move the panel: drop on an edge to dock, elsewhere to float","Alt + kéo":"Alt + drag","Để rời, không ghim":"Float without docking","Kéo vạch giữa 2 bảng":"Drag panel divider","Chỉnh to nhỏ. Bấm đúp vạch: về cỡ tự động":"Resize. Double-click a divider for automatic size","Bấm đúp tên bảng":"Double-click title","Thu gọn, mở ra":"Collapse or expand",
+const EN={"Đang mở ở tab khác · ":"Open in another tab · ","Bản này đang mở ở tab khác, nên tab này là một bản chép riêng. Hai bên không lưu đè lên nhau.":"This drawing is open in another tab, so this tab is a separate copy. They will not overwrite each other.",
+"Bố cục":"Layout","Ẩn hiện, tách rời, ghim các bảng":"Show, hide, float and dock panels","Xem trước":"Preview","Kéo để dời: thả vào mép màn hình hoặc cạnh bảng khác thì ghim, thả chỗ khác thì để rời. Giữ Alt để không ghim.":"Drag to move: drop on a screen edge or next to another panel to dock, anywhere else to float. Hold Alt to avoid docking.","Thu gọn bảng":"Collapse panel","Tách bảng ra rời":"Float panel","Ẩn bảng này":"Hide panel","Đã ẩn bảng {0}. Bấm Bố cục ở trên cùng để hiện lại.":"{0} panel hidden. Use Layout at the top to bring it back.","Tách rời":"Float","Khóa bố cục, khỏi kéo nhầm":"Lock layout","Về bố cục mặc định":"Reset layout","Quay lại bố cục trước":"Restore previous layout","Các bảng":"Panels","Kéo tên bảng":"Drag panel title","Dời bảng: thả vào mép để ghim, thả chỗ khác để rời":"Move the panel: drop on an edge to dock, elsewhere to float","Alt + kéo":"Alt + drag","Để rời, không ghim":"Float without docking","Kéo vạch giữa 2 bảng":"Drag panel divider","Chỉnh to nhỏ. Bấm đúp vạch: về cỡ tự động":"Resize. Double-click a divider for automatic size","Bấm đúp tên bảng":"Double-click title","Thu gọn, mở ra":"Collapse or expand",
 "Màu vừa dùng":"Recent colors","Giữ Ctrl + kéo":"Hold Ctrl + drag","Đang ở Chọn vùng: chọn thêm chỗ khác. Bấm vào chỗ đã chọn thì bỏ chỗ đó":"With Select area: add another area. Click a selected area to remove it",
 "{0}/60 giây":"{0}/60 s","Đơn vị thời gian":"Time unit","Đơn vị thời gian: ms (phần nghìn giây) hoặc s/60 (phần 60 giây, như con trỏ .ani của Windows)":"Time unit: ms (milliseconds) or s/60 (sixtieths of a second, like Windows .ani cursors)",
 "Phím F2":"Press F2","Chỉnh tốc độ khung đang chọn (gõ số rồi Enter)":"Set the timing of the selected frames (type a number, press Enter)",
@@ -761,7 +762,7 @@ const EN={"Bố cục":"Layout","Ẩn hiện, tách rời, ghim các bảng":"Sh
 "Bút":"Pencil","Tẩy":"Eraser","Đổ màu":"Fill","Lấy màu":"Pick color","Đường thẳng":"Line","Chữ nhật":"Rectangle","Hình tròn":"Ellipse","Chọn vùng":"Select area","Dời khung nhìn":"Pan view",
 "Bấm hoặc kéo để vẽ. Giữ Ctrl hoặc bấm chuột phải: lấy màu.":"Click or drag to draw. Hold Ctrl or right-click to pick a color.","Bấm hoặc kéo để xóa thành trong suốt.":"Click or drag to erase to transparent.","Rê chuột thấy trước vùng sẽ đổi màu, rồi bấm.":"Hover to preview the area that will change, then click.","Bấm vào pixel nào thì lấy màu pixel đó.":"Click a pixel to pick its color.","Kéo từ điểm đầu tới điểm cuối.":"Drag from start to end.","Kéo chéo từ góc này sang góc kia.":"Drag from one corner to the opposite one.","Kéo để khoanh vùng. Kéo ô vàng ở góc để đổi dáng khung, kéo bên trong để dời. Giữ Ctrl để chọn thêm chỗ khác.":"Drag to select. Drag a yellow corner to reshape the frame, drag inside to move. Hold Ctrl to add more areas.","Kéo để xem chỗ khác, không đụng tới hình.":"Drag to look around. The picture is not changed.",
 "Kéo để dời ảnh mẫu, kéo ô vàng ở góc để phóng to thu nhỏ. Sang công cụ khác là mẫu nằm yên.":"Drag to move the reference, drag a yellow corner to scale it. It stays put while you use other tools.","Quét tới đâu, ô đó tự lấy màu của ảnh mẫu tại chỗ đó.":"Each pixel you brush takes the reference color at that spot.","Bấm vào ảnh mẫu để lấy màu tại chỗ đó.":"Click the reference image to pick the color there.",
-"Chèn ảnh mẫu trước đã.":"Add a reference image first.","Chỗ này trong suốt, không có màu để lấy.":"This spot is transparent, there is no color to pick.","Chưa chép gì. Khoanh một vùng rồi bấm Chép trước.":"Nothing copied yet. Select an area and click Copy first.","Khoanh một vùng trước đã, hoặc bấm Chọn hết.":"Select an area first, or click Select all.","Đã chép. Sang khung khác bấm Dán cũng được.":"Copied. You can paste it into another frame too.","Mã màu gồm 6 chữ số, ví dụ #ff8800.":"A color code has 6 digits, for example #ff8800.","Màu này đã có trong Màu của tôi.":"This color is already in My colors.","Phải còn ít nhất một khung.":"At least one frame must remain.","Mọi khung đã là {0}.":"All frames are already {0}.","Mọi khung giờ hiện {0}.":"All frames now show for {0}.","Mới có một khung. Bấm Nhân đôi, sửa khác đi một chút rồi chạy thử.":"There is only one frame. Click Duplicate, change it a little, then play.",
+"Chèn ảnh mẫu trước đã.":"Add a reference image first.","Chỗ này trong suốt, không có màu để lấy.":"This spot is transparent, there is no color to pick.","Chưa chép gì. Khoanh một vùng rồi bấm Chép trước.":"Nothing copied yet. Select an area and click Copy first.","Khoanh một vùng trước đã, hoặc bấm Chọn hết.":"Select an area first, or click Select all.","Đã chép. Sang khung khác hay tab khác bấm Dán cũng được.":"Copied. You can paste it into another frame or another tab too.","Mã màu gồm 6 chữ số, ví dụ #ff8800.":"A color code has 6 digits, for example #ff8800.","Màu này đã có trong Màu của tôi.":"This color is already in My colors.","Phải còn ít nhất một khung.":"At least one frame must remain.","Mọi khung đã là {0}.":"All frames are already {0}.","Mọi khung giờ hiện {0}.":"All frames now show for {0}.","Mới có một khung. Bấm Nhân đôi, sửa khác đi một chút rồi chạy thử.":"There is only one frame. Click Duplicate, change it a little, then play.",
 "Đang tự lưu…":"Autosaving…","Đã tự lưu":"Autosaved","Không tự lưu được, nhớ bấm Lưu dự án":"Autosave failed, use Save project","Đã lưu “{0}” vào thư mục tải về của trình duyệt.":"Saved “{0}” to your browser's download folder.",
 "Mở được bản vẽ, nhưng ảnh mẫu trong file bị hỏng nên đã bỏ.":"The drawing opened, but its reference image was damaged and has been dropped.","File dự án bị hỏng, không đọc được.":"The project file is damaged and cannot be read.","Đây không phải file dự án của phần mềm này.":"This is not a Pixel GIF project file.","File dự án có cỡ không hợp lệ.":"The project file has an invalid size.","Cỡ phải từ 1 tới {0} pixel.":"Size must be between 1 and {0} pixels.","Không mở được “{0}”. Phần mềm nhận GIF, PNG, JPG, CUR, ANI và file .pixelgif.":"Could not open “{0}”. Pixel GIF accepts GIF, PNG, JPG, CUR, ANI and .pixelgif files.","Đã mở dự án.":"Project opened.","Đang đọc file…":"Reading file…","Không mở được file này.":"Could not open this file.","Đã thêm {0} khung.":"Added {0|frame|frames}.",
 "File GIF bị hỏng hoặc tải thiếu.":"The GIF file is damaged or incomplete.","Đây không phải file GIF.":"This is not a GIF file.","File GIF bị hỏng.":"The GIF file is damaged.","File GIF này không có khung hình nào.":"This GIF file has no frames.",
@@ -847,7 +848,7 @@ function ghi(){ // ghi 1 bước
 }
 function veBuoc(k){if(k<0||k>=H.length)return;dung();CK.clear();CL.clear();hi=k;const b=H[k],doi=b.w!==S.w||b.h!==S.h;
   S.nong=b.nong;S.w=b.w;S.h=b.h;S.i=b.i;const so=S.lop[S.l].so,cl=b.lop.findIndex(o=>o.so===so);S.lop=b.lop.map(o=>({...o}));S.nhom=b.nhom.map(g=>({...g}));S.l=cl<0?b.l:cl;S.fr=b.fr.map(f=>f.sao());S.toi=[...b.toi];S.tc=b.tc&&S.tc?{...b.tc,mo:S.tc.mo,hien:S.tc.hien,tren:S.tc.tren,so:S.tc.so}:b.tc;V=null;if(doi)giua();moi();henLuu()}
-function nap(s){dung();CK.clear();CL.clear();NEO=NEOL=0;NOI="";S=chuan(s);V=null;S.i=Math.min(S.i||0,S.fr.length-1);H=[anhBuoc()];hi=0;$("ten").value=S.ten;giua();moi()}
+function nap(s){dung();CK.clear();CL.clear();NEO=NEOL=0;NOI="";if(s.dau)DAU.add(s.dau);S=chuan(s);giuBan(S.id);V=null;S.i=Math.min(S.i||0,S.fr.length-1);H=[anhBuoc()];hi=0;$("ten").value=S.ten;giua();moi()}
 const banMoi=(w,h,fr,ten)=>chuan({id:maMoi(),ten:ten||L("Bản vẽ"),w,h,i:0,fr:fr||[{d:new Uint32Array(w*h),ms:100}],toi:[],tc:null});
 
 /* ---------- khung vẽ ---------- */
@@ -1112,7 +1113,7 @@ function lamVung(v){dung();
     V={x:Math.max(0,Math.min(clip.x,S.w-1)),y:Math.max(0,Math.min(clip.y,S.h-1)),w:clip.w,h:clip.h,m:clip.m,P:clip.P,td:clip.td,nh:clip.nh,px:clip.px,nen:kh().d};ghepV();return ghi()}
   if(!V)return bao("Khoanh một vùng trước đã, hoặc bấm Chọn hết.");
   nhac();
-  if(v==="chep"){CHEP=null;clip={x:V.x,y:V.y,w:V.w,h:V.h,m:V.m,P:V.P,td:V.td,nh:V.nh,px:V.px};return bao("Đã chép. Sang khung khác bấm Dán cũng được.")}
+  if(v==="chep"){CHEP=null;clip={x:V.x,y:V.y,w:V.w,h:V.h,m:V.m,P:V.P,td:V.td,nh:V.nh,px:V.px};guiChep();return bao("Đã chép. Sang khung khác hay tab khác bấm Dán cũng được.")}
   if(v==="xoa"){kh().d=V.nen.slice();V=null;return ghi()}
   const{w,h}=V,x2=v==="xoay",bien=a=>{const m=new a.constructor(a.length);for(let y=0;y<h;y++)for(let x=0;x<w;x++)m[v==="lngang"?y*w+w-1-x:v==="ldoc"?(h-1-y)*w+x:x*h+h-1-y]=a[y*w+x];return m};
   V.px=bien(V.px);if(V.m){V.m=bien(V.m);if(V.P)V.P=V.P.map(([a,b])=>v==="lngang"?[w-a,b]:v==="ldoc"?[a,h-b]:[h-b,a])}
@@ -1485,6 +1486,7 @@ manDT.addEventListener("change",doiMan);
 let db=null,hen=0;
 const moDB=()=>new Promise((k,l)=>{const r=indexedDB.open("pixelgif",1);r.onupgradeneeded=()=>r.result.createObjectStore("ban",{keyPath:"id"});r.onsuccess=()=>k(r.result);r.onerror=()=>l(r.error)});
 const kho=(che,f)=>new Promise((k,l)=>{const t=db.transaction("ban",che),r=f(t.objectStore("ban"));t.oncomplete=()=>k(r&&r.result);t.onerror=t.onabort=()=>l(t.error)});
+const nhoCuoi=id=>{try{localStorage.setItem("pixelgif_cuoi",id);sessionStorage.setItem("pixelgif_cuoi",id)}catch{}}; // tab tải lại thì mở đúng bản của tab đó
 const coHinh=s=>s.fr.length>1||s.fr[0].c.length>1||s.fr[0].c[0].some(v=>v);
 let ttK="";const tt=k=>{ttK=k;$("luu_tt").textContent=L(k)};
 function henLuu(){clearTimeout(hen);tt("Đang tự lưu…");hen=setTimeout(tuLuu,500)}
@@ -1492,9 +1494,20 @@ async function tuLuu(){clearTimeout(hen);hen=0;
   if(!db){if(dt&&!daBao){daBao=true;bao("Máy này không tự lưu được khi mở kiểu này. Vẽ xong nhớ vào Bản vẽ, bấm Lưu dự án.",1)}return tt("Không tự lưu được, nhớ bấm Lưu dự án")}
   const s={id:S.id,ten:S.ten,w:S.w,h:S.h,i:S.i,toi:[...S.toi],tc:S.tc||null,lop:S.lop.map(o=>({...o})),nhom:S.nhom.map(g=>({...g})),l:S.l,nong:S.nong||null,fr:S.fr.map(f=>({c:[...f.c],ms:f.ms,m:f.m})),t:Date.now()};
   if(!coHinh(s)&&hi===0&&H.length===1){tt("");return}
-  try{await kho("readwrite",o=>o.put(s));if(S.id===s.id){localStorage.setItem("pixelgif_cuoi",s.id);if(!hen)tt("Đã tự lưu")}}
+  try{const cu=await ghiBan(s);if(cu&&S.id===cu){S.id=s.id;S.ten=s.ten;$("ten").value=S.ten;giuBan(S.id)}if(S.id===s.id){nhoCuoi(s.id);if(!hen)tt("Đã tự lưu")}}
   catch(e){tt("Không tự lưu được, nhớ bấm Lưu dự án")}}
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&hen)tuLuu()});addEventListener("pagehide",()=>{if(hen)tuLuu()});
+/* hai tab không được cùng ghi một bản vẽ: tab đang mở bản nào thì giữ khóa bản đó (tự nhả khi đóng tab), tab sau mở trúng thì tách ra bản chép riêng */
+let GIU={id:null,tha(){}};
+function giuBan(id){if(GIU.id===id||!navigator.locks)return;GIU.tha();const g=GIU={id,tha(){}},n=new AbortController(),h=setTimeout(()=>n.abort(),600);
+  navigator.locks.request("pixelgif_"+id,{signal:n.signal},()=>{clearTimeout(h);if(GIU===g)return new Promise(r=>g.tha=r)}).catch(e=>{clearTimeout(h);if(e&&e.name==="AbortError"&&GIU===g&&S.id===id)tachBan()})}
+function tachBan(){S.id=maMoi();if(coHinh(S)){S.ten=L("{0} (2)",S.ten).slice(0,60);$("ten").value=S.ten;bao("Bản này đang mở ở tab khác, nên tab này là một bản chép riêng. Hai bên không lưu đè lên nhau.")}giuBan(S.id)}
+const banBan=async()=>{try{return new Set((await navigator.locks.query()).held.map(l=>l.name.replace("pixelgif_","")))}catch{return new Set()}}; // các bản đang mở ở mọi tab
+/* ghi 1 bản: nếu tab khác đã ghi bản này sau lần mình đọc thì ghi thành bản mới, không đè */
+const DAU=new Set();
+const ghiBan=s=>new Promise((k,l)=>{const t=db.transaction("ban","readwrite"),o=t.objectStore("ban"),r=o.get(s.id);let cu=null;s.dau=maMoi();
+  r.onsuccess=()=>{const q=r.result;if(q&&q.dau&&!DAU.has(q.dau)){cu=s.id;s.id=maMoi();s.ten=L("{0} (2)",s.ten).slice(0,60)}DAU.add(s.dau);o.put(s)};
+  t.oncomplete=()=>k(cu);t.onerror=t.onabort=()=>l(t.error)});
 /* tuLuu chép lại bản đang mở ngay khi gọi, nên mở bản khác không cần chờ ghi xong */
 const xongCu=async()=>{if(hen)await tuLuu()};
 
@@ -1551,13 +1564,13 @@ $("c_ok").onclick=()=>{const c=docCo($("c_w"),$("c_h"));if(!c)return;const[w,h]=
 /* mở */
 $("b_mo").onclick=()=>{mo("d_mo");veGan()};
 async function veGan(){const G=$("gan");G.replaceChildren();await xongCu();let ds=[];try{ds=db?await kho("readonly",o=>o.getAll()):[]}catch{}
-  ds.sort((a,b)=>b.t-a.t);if(!ds.length){G.innerHTML=`<span class="mo">${L("Chưa có bản nào.")}</span>`;return}
+  const ban=await banBan();ds.sort((a,b)=>b.t-a.t);if(!ds.length){G.innerHTML=`<span class="mo">${L("Chưa có bản nào.")}</span>`;return}
   for(const s of ds){const b=document.createElement("div");b.className="b";b.innerHTML='<div class="hinh caro" role="button" tabindex="0"><canvas class="px"></canvas></div><b></b><div class="mo"></div><button></button>';b.querySelector("button").textContent=L("Xóa");
     const c=b.querySelector("canvas");hinhNho(c,(k=>gop(k.fr[0].c,lopK(k.fr[0],k.lop),nhomK(k.fr[0],k.nhom)))(chuan({...s})),s.w,s.h);vuaO(c,s.w,s.h,106,84);b.querySelector("b").textContent=s.ten||L("(không tên)");
-    b.querySelector(".mo").textContent=(s.id===S.id?L("Đang mở · "):"")+L("{0} x {1}, {2} khung",s.w,s.h,s.fr.length);
-    const m=()=>{$("d_mo").close();if(s.id!==S.id){nap({...s});localStorage.setItem("pixelgif_cuoi",s.id);tt("")}};
+    b.querySelector(".mo").textContent=(s.id===S.id?L("Đang mở · "):ban.has(s.id)?L("Đang mở ở tab khác · "):"")+L("{0} x {1}, {2} khung",s.w,s.h,s.fr.length);
+    const m=()=>{$("d_mo").close();if(s.id!==S.id){nap({...s});nhoCuoi(s.id);tt("")}};
     const h=b.querySelector(".hinh");h.onclick=m;h.onkeydown=e=>{if(e.key==="Enter")m()};h.title=L("Bấm để mở");
-    const x=b.querySelector("button");if(s.id===S.id)x.hidden=true;x.onclick=async()=>{if(!x._hoi){x._hoi=1;x.textContent=L("Bấm lần nữa để xóa");return}await kho("readwrite",o=>o.delete(s.id));b.remove()};
+    const x=b.querySelector("button");if(s.id===S.id||ban.has(s.id))x.hidden=true;x.onclick=async()=>{if(!x._hoi){x._hoi=1;x.textContent=L("Bấm lần nữa để xóa");return}await kho("readwrite",o=>o.delete(s.id));b.remove()};
     G.append(b)}}
 $("o_file").onclick=()=>$("file").click();
 $("file").onchange=e=>{const f=[...e.target.files];e.target.value="";if(f.length)nhanFile(f)};
@@ -1815,10 +1828,18 @@ addEventListener("keydown",e=>{if((e.key==="Control"||e.key==="Meta")&&re&&cu!==
 /* Ctrl+C, X, V, A, D, Delete: đang có vùng chọn thì làm với vùng, không thì với khung hoặc lớp, tùy vừa bấm ở đâu */
 addEventListener("pointerdown",e=>{const o=e.target;if(!o.closest||o.closest("#lop .do,#l_moi"))return;const n=o.closest("#khung")?"khung":o.closest("#lop")?"lop":o===cv?"":null;if(n===null||n===NOI)return;NOI=n;
   let doi=false;if(n!=="khung"&&CK.size){CK.clear();doi=true}if(n!=="lop"&&CL.size){CL.clear();doi=true}if(doi){toKhung();veLop();moi()}},true);
+/* nhiều tab: vừa chép ở tab nào thì mọi tab khác nhận được ngay để dán; tab mới mở thì hỏi các tab đang có. TCHEP = lúc chép, lần chép mới nhất ở bất cứ tab nào thắng */
+let kenh=null,TCHEP=0;
+function guiChep(moi=true){if(moi)TCHEP=Date.now();if(kenh&&(CHEP||clip))try{kenh.postMessage({k:"chep",t:TCHEP,chep:CHEP,clip:CHEP?null:clip})}catch{}}
+try{kenh=new BroadcastChannel("pixelgif");kenh.onmessage=e=>{const d=e.data||{};if(d.k==="hoi")return TCHEP?guiChep(false):undefined;
+  if(d.k!=="chep"||!(d.t>TCHEP))return;const c=d.clip,h=d.chep;
+  if(h&&(h.k==="khung"&&Array.isArray(h.fr)||h.k==="lop"&&Array.isArray(h.ds)))CHEP=h;else if(c&&c.px&&c.px.length===c.w*c.h){CHEP=null;clip=c}else return;TCHEP=d.t};
+  kenh.postMessage({k:"hoi"})}catch{}
+addEventListener("storage",e=>{if(e.key!=="pixelgif"||!e.newValue)return;try{const l=JSON.parse(e.newValue).ls;if(Array.isArray(l)){LSM=l.map(c=>hexU(String(c))).filter(c=>c!==null).slice(0,16);veLS()}}catch{}}); // màu vừa dùng cũng chung
 let chepRoi=false; // vừa chép trong phần mềm: ghi đè bộ nhớ tạm của Windows, kẻo Ctrl+V lại ra ảnh chép từ trước
 function chepDi(cat){if(V){if(cat&&lopAn())return;lamVung("chep");if(cat)lamVung("xoa");chepRoi=true;return}
-  if(NOI==="khung"){const n=chepKhung();chepRoi=true;if(!cat)bao(L("Đã chép {0} khung. Ctrl+V để dán.",n));else xoaKhung()}
-  else if(NOI==="lop"){CHEP=goiLop();chepRoi=true;if(!cat)bao(L("Đã chép {0} lớp. Ctrl+V để dán.",CHEP.ds.length));else xoaLop()}
+  if(NOI==="khung"){const n=chepKhung();chepRoi=true;guiChep();if(!cat)bao(L("Đã chép {0} khung. Ctrl+V để dán.",n));else xoaKhung()}
+  else if(NOI==="lop"){CHEP=goiLop();chepRoi=true;guiChep();if(!cat)bao(L("Đã chép {0} lớp. Ctrl+V để dán.",CHEP.ds.length));else xoaLop()}
   else bao("Bấm vào khung, lớp, hoặc khoanh một vùng trước đã.")}
 const danDi=()=>{if(CHEP)CHEP.k==="khung"?danKhung(CHEP):danLop(CHEP);else if(clip)lamVung("dan");else bao("Chưa chép gì để dán.")};
 const xoaDi=()=>NOI==="khung"?(xoaKhung(),true):NOI==="lop"?(xoaLop(),true):false;
@@ -1854,7 +1875,7 @@ function banMau(){const w=32,h=32,n=10,fr=[],m=["1a1c2c","257179","38b764","a7f0
   try{const n=JSON.parse(localStorage.getItem("pixelgif")||"{}");if(BANG[n.bang])bang=n.bang;if(n.luoi===false)luoi=false;TH.mo=!!n.thu;TH.n=[0,1,2].includes(n.thuN)?n.thuN:0;TH.to=!!n.thuTo;datDv(!!n.g60);if(Array.isArray(n.ls))LSM=n.ls.map(c=>hexU(String(c))).filter(c=>c!==null).slice(0,16);if(Array.isArray(n.gap))for(const e of document.querySelectorAll("#mau .gapm"))gapM(e,n.gap.includes(e.id));$("mokt").checked=!!n.mo;$("lech").checked=!!n.lech;if(["cu","mau","lop","khung","theo","tren"].includes(n.tab))TAB=n.tab;if(n.do)$("mokt_do").value=n.do}catch{}
   $("bm").value=bang;$("b_luoi").classList.toggle("on",luoi);nutChay();
   moThu(TH.mo);doiMan();S=banMoi(32,32);let cuoi=null;
-  try{db=await Promise.race([moDB(),new Promise((_,l)=>setTimeout(l,4000))]);const id=localStorage.getItem("pixelgif_cuoi");if(id)cuoi=await kho("readonly",o=>o.get(id))}catch(e){tt("Không tự lưu được, nhớ bấm Lưu dự án")}
+  try{db=await Promise.race([moDB(),new Promise((_,l)=>setTimeout(l,4000))]);for(const id of new Set([sessionStorage.getItem("pixelgif_cuoi"),localStorage.getItem("pixelgif_cuoi")]))if(id&&!cuoi)cuoi=await kho("readonly",o=>o.get(id))}catch(e){tt("Không tự lưu được, nhớ bấm Lưu dự án")}
   nap(cuoi||S);datMau(mau);chonCC("but");document.body.inert=false; // mở xong bản cũ mới cho bấm
   requestAnimationFrame(nhip);
 })();
