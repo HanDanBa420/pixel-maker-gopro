@@ -1145,7 +1145,7 @@ function veLop(){for(const x of CL)if(!S.lop.some(o=>o.so===x))CL.delete(x);if(C
   for(let i=S.lop.length-1;i>=0;i--){const o=S.lop[i],g=nhomCua(o);if(g&&S.lop[i+1]?.nh!==o.nh)ra.push(hangLop(o,i,g));if(!g||!g.gon)ra.push(hangLop(o,i))}
   D.replaceChildren(...ra);D.scrollTop=cuon;(D.querySelector(".on")||D.querySelector(".ve"))?.scrollIntoView({block:"nearest"});
   const g=S.nhom.find(g=>g.id===chonN),o=g||S.lop[S.l],[a,b]=g?doanN(chonN):[S.l,S.l],n=S.lop.length,trongN=!g&&o.nh,k=b-a+1;
-  const moN=moK(kh(),o,g);$("l_mo").value=moN;$("l_mo_so").textContent=moN+"%";$("l_moi").hidden=khoaMo().every(k=>S.fr.every(f=>moNay(f,k)===moNay(kh(),k)));$("lop").querySelector(".do span").textContent=L(g?"Độ dày nhóm":"Độ dày lớp");
+  const moN=moK(kh(),o,g);$("l_mo").value=moN;$("l_mo_so").textContent=moN+"%";$("l_moi").hidden=S.fr.length<2;$("l_moi").disabled=khoaMo().every(k=>S.fr.every(f=>moNay(f,k)===moNay(kh(),k)));$("lop").querySelector(".do span").textContent=L(g?"Độ dày nhóm":"Độ dày lớp");
   $("l_gop").textContent=L(g?"Gộp nhóm":"Gộp xuống");$("l_xoa").textContent=L(g?"Xóa nhóm":"Xóa lớp");$("l_nhom").textContent=L(g?"Bỏ nhóm":trongN?"Rời nhóm":"Tạo nhóm");
   $("l_them").disabled=n>=TOILOP;$("l_doi").disabled=n+k>TOILOP;$("l_xoa").disabled=n<=k;$("l_len").disabled=b>=n-1&&!trongN;$("l_xuong").disabled=a<1&&!trongN;$("l_gop").disabled=!g&&S.l<1;
   if(CL.size){for(const k of["l_len","l_xuong","l_gop"])$(k).disabled=true;$("l_nhom").textContent=L("Tạo nhóm");$("l_doi").disabled=n+CL.size>TOILOP;$("l_xoa").disabled=n<=CL.size;$("l_xoa").textContent=L("Xóa {0} lớp",CL.size)}}
