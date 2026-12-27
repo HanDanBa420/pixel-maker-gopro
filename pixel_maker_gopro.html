@@ -483,6 +483,13 @@ body.dt #tenpm{display:block;width:100%;order:10}
 <dialog id="d_pt" style="width:min(720px,94vw)"><header>Phím tắt</header><div class="than"><div id="pt_ds"></div></div>
   <footer><span class="tacgia" style="margin-right:auto;align-self:center">Pixel Maker GoPro · by Kirai2511</span><button class="chinh" data-dong>Đóng</button></footer></dialog>
 
+<dialog id="d_don" style="width:min(460px,94vw)"><header>Dọn dữ liệu</header><div class="than">
+  <p class="mo">Chỉ xóa phần Pixel Maker GoPro tự lưu trong trình duyệt này. Phần mềm không dùng cookie, và không đụng tới file bạn đã tải về máy.</p>
+  <label class="tich nh"><input type="checkbox" id="don_ban"><span id="don_ban_t"></span></label>
+  <label class="tich nh"><input type="checkbox" id="don_mau">Màu vừa dùng</label>
+  <label class="tich nh"><input type="checkbox" id="don_bc">Bố cục các bảng (về mặc định)</label>
+  <p class="mo nh" id="don_chu">Bản đang mở ở các tab luôn được giữ. Dọn xong vẫn bấm Lấy lại được, cho tới khi đóng hoặc tải lại trang này.</p></div>
+  <footer><button id="don_lai" hidden>Lấy lại</button><span style="flex:1"></span><button data-dong>Đóng</button><button class="chinh" id="don_ok">Dọn</button></footer></dialog>
 <dialog id="d_tab"><header>Mở “<span id="tb_ten"></span>”</header><div class="than"><p id="tb_chu"></p></div>
   <footer><button data-dong>Thôi</button><button id="tb_day">Mở ở tab này</button><button class="chinh" id="tb_moi">Mở ở tab mới</button></footer></dialog>
 <dialog id="d_moi"><header>Bản vẽ mới</header><div class="than">
@@ -501,7 +508,7 @@ body.dt #tenpm{display:block;width:100%;order:10}
   <button class="chinh" id="o_file">Chọn file từ máy…</button>
   <p class="mo">Nhận GIF, PNG, JPG, con trỏ .cur .ani và file dự án .pixelgif. Chọn nhiều ảnh thì mỗi ảnh thành một khung. Kéo thả file vào trang cũng được.</p>
   <h3 class="nh">Các bản đã tự lưu trong trình duyệt này</h3><div id="gan"></div></div>
-  <footer><button data-dong>Đóng</button></footer></dialog>
+  <footer><button id="b_don">Dọn dữ liệu…</button><button id="gan_lai" hidden>Lấy lại bản vừa xóa</button><span style="flex:1"></span><button data-dong>Đóng</button></footer></dialog>
 <input type="file" id="file" multiple hidden accept="image/*,.gif,.cur,.ani,.ico,.pixelgif,.json">
 
 <dialog id="d_nhap"><header id="n_td">Biến ảnh thành pixel</header><div class="than hai">
@@ -735,7 +742,11 @@ if(typeof module!=="undefined")module.exports=GIF;
 const $=i=>document.getElementById(i),TOIDA=512;
 /* ---------- tiếng Việt / English ----------
    Chữ gốc viết tiếng Việt, EN là bảng dịch. Thêm chữ mới thì thêm vào đây; {0|frame|frames} = số kèm chữ ít / nhiều. */
-const EN={"Bị hỏng, không mở được":"Damaged, cannot be opened","Bản vẽ lần trước bị hỏng nên mở bản trống. Bản cũ vẫn nằm trong Mở, lấy ảnh.":"The last drawing is damaged, so a blank one was opened. The old one is still listed under Open / import.",
+const EN={"Ghim lại vào mép":"Dock to edge","Dọn dữ liệu…":"Clear data…","Dọn dữ liệu":"Clear data","Lấy lại bản vừa xóa":"Restore deleted","Lấy lại":"Restore","Dọn":"Clear","Bố cục các bảng (về mặc định)":"Panel layout (reset to default)",
+"Chỉ xóa phần Pixel Maker GoPro tự lưu trong trình duyệt này. Phần mềm không dùng cookie, và không đụng tới file bạn đã tải về máy.":"Only clears what Pixel Maker GoPro stores in this browser. It uses no cookies and never touches files you have downloaded.",
+"Bản đang mở ở các tab luôn được giữ. Dọn xong vẫn bấm Lấy lại được, cho tới khi đóng hoặc tải lại trang này.":"Drawings open in any tab are always kept. You can still press Restore afterwards, until this page is closed or reloaded.",
+"Các bản tự lưu cũ ({0} bản, khoảng {1} MB)":"Old autosaved drawings ({0}, about {1} MB)","Đã lấy lại những gì vừa xóa.":"Restored.","Chưa lấy lại được, thử lại sau.":"Could not restore, try again later.","Chưa dọn hết được, thử lại sau.":"Could not clear everything, try again later.","Đã dọn xong. Lỡ tay thì bấm Lấy lại.":"Cleared. Press Restore to undo.",
+"Bị hỏng, không mở được":"Damaged, cannot be opened","Bản vẽ lần trước bị hỏng nên mở bản trống. Bản cũ vẫn nằm trong Mở, lấy ảnh.":"The last drawing is damaged, so a blank one was opened. The old one is still listed under Open / import.",
 "Có một chỗ hiển thị bị lỗi. Bản vẽ vẫn được tự lưu, nhưng nên bấm Lưu dự án cho chắc.":"Part of the display failed. Your drawing is still autosaved, but press Save project to be safe.","Không tự lưu được. Bấm Lưu dự án để khỏi mất bản đang vẽ.":"Autosave failed. Press Save project so you don't lose this drawing.",
 "Mở ở tab mới":"Open in new tab","Mở ở tab này":"Open in this tab","Mở “":"Open “","”":"”","Đã mở “{0}” ở tab mới. Bản ở tab này giữ nguyên.":"“{0}” opened in a new tab. This tab is unchanged.","Trình duyệt chưa cho tự mở tab. Bấm nút vàng để mở, bản đang vẽ giữ nguyên.":"The browser blocked the new tab. Press the yellow button to open it; your current drawing stays as is.","Máy này không tự lưu được, mở ở đây là mất bản đang vẽ. Nên bấm Lưu dự án trước.":"Autosave is not available here, so opening it in this tab loses the current drawing. Save the project first.",
 "Đang mở ở tab khác · ":"Open in another tab · ","Bản này đang mở ở tab khác, nên tab này là một bản chép riêng. Hai bên không lưu đè lên nhau.":"This drawing is open in another tab, so this tab is a separate copy. They will not overwrite each other.",
@@ -1588,7 +1599,7 @@ $("c_ok").onclick=()=>{const c=docCo($("c_w"),$("c_h"));if(!c)return;const[w,h]=
   S.w=w;S.h=h;V=null;giua();ghi()};
 
 /* mở */
-$("b_mo").onclick=()=>{mo("d_mo");veGan()};
+$("b_mo").onclick=()=>{mo("d_mo");nutLai();veGan()};
 async function veGan(){const G=$("gan");G.replaceChildren();await xongCu();let ds=[];try{ds=db?await kho("readonly",o=>o.getAll()):[]}catch{}
   const ban=await banBan();ds.sort((a,b)=>b.t-a.t);if(!ds.length){G.innerHTML=`<span class="mo">${L("Chưa có bản nào.")}</span>`;return}
   for(const s of ds){const b=document.createElement("div");b.className="b";b.innerHTML='<div class="hinh caro" role="button" tabindex="0"><canvas class="px"></canvas></div><b></b><div class="mo"></div><button></button>';b.querySelector("button").textContent=L("Xóa");
@@ -1596,8 +1607,22 @@ async function veGan(){const G=$("gan");G.replaceChildren();await xongCu();let d
     b.querySelector(".mo").textContent=(s.id===S.id?L("Đang mở · "):ban.has(s.id)?L("Đang mở ở tab khác · "):"")+(nat?L("Bị hỏng, không mở được"):L("{0} x {1}, {2} khung",s.w,s.h,s.fr.length));
     const m=()=>{if(nat)return;$("d_mo").close();if(s.id!==S.id)moBan({...s},{coSan:true})};
     const h=b.querySelector(".hinh");h.onclick=m;h.onkeydown=e=>{if(e.key==="Enter")m()};h.title=L("Bấm để mở");
-    const x=b.querySelector("button");if(s.id===S.id||ban.has(s.id))x.hidden=true;x.onclick=async()=>{if(!x._hoi){x._hoi=1;x.textContent=L("Bấm lần nữa để xóa");return}await kho("readwrite",o=>o.delete(s.id));b.remove()};
+    const x=b.querySelector("button");if(s.id===S.id||ban.has(s.id))x.hidden=true;x.onclick=async()=>{if(!x._hoi){x._hoi=1;x.textContent=L("Bấm lần nữa để xóa");return}await xoaBan([s.id]);b.remove();nutLai()};
     G.append(b)}}
+/* dọn dữ liệu: chỉ xóa thứ phần mềm tự lưu. XOA = thứ vừa xóa, giữ trong trang để lấy lại */
+let XOA=null;
+const xoaBan=async ids=>{const ds=[];for(const id of ids){const s=await kho("readonly",o=>o.get(id));if(s)ds.push(s);await kho("readwrite",o=>o.delete(id))}XOA={ban:ds};return ds.length};
+function nutLai(){$("gan_lai").hidden=!XOA||!XOA.ban.length;$("don_lai").hidden=!XOA}
+async function layLai(){const x=XOA;if(!x)return;try{for(const s of x.ban)await kho("readwrite",o=>o.put(s))}catch(e){console.error(e);return bao("Chưa lấy lại được, thử lại sau.",1)}XOA=null;if(x.ls){LSM=x.ls;nho();veLS()}if(x.bc){BC=x.bc;xepBC();luuBC()}nutLai();bao("Đã lấy lại những gì vừa xóa.")}
+const banCu=async()=>{if(!db)return[];const mo=await banBan();return(await kho("readonly",o=>o.getAll())).filter(s=>s.id!==S.id&&!mo.has(s.id))};
+async function veDon(){let ds=[];try{ds=await banCu()}catch{}const b=ds.reduce((a,s)=>a+(Array.isArray(s.fr)?s.fr.reduce((c,f)=>c+(f.c||[]).reduce((e,d)=>e+(d.byteLength||0),0),0):0)+((s.tc&&s.tc.ds)||[]).reduce((c,k)=>c+(k&&k.d&&k.d.byteLength||0),0),0);
+  $("don_ban_t").textContent=L("Các bản tự lưu cũ ({0} bản, khoảng {1} MB)",ds.length,soL((ds.length?Math.max(.1,b/1048576):0).toFixed(1)));$("don_ban").disabled=!ds.length;if(!ds.length)$("don_ban").checked=false;$("don_mau").disabled=!LSM.length;if(!LSM.length)$("don_mau").checked=false;$("don_bc").disabled=dt;nutDon();nutLai()}
+const nutDon=()=>$("don_ok").disabled=!["don_ban","don_mau","don_bc"].some(i=>$(i).checked);
+$("b_don").onclick=async()=>{await xongCu();$("d_mo").close();for(const i of["don_ban","don_mau","don_bc"])$(i).checked=false;mo("d_don");await veDon();if(!$("don_ban").disabled){$("don_ban").checked=true;nutDon()}};
+for(const i of["don_ban","don_mau","don_bc"])$(i).onchange=nutDon;
+$("don_ok").onclick=async()=>{const x={ban:[]};$("don_ok").disabled=true;try{if($("don_ban").checked){await xoaBan((await banCu()).map(s=>s.id));x.ban=XOA.ban}}catch(e){console.error(e);if(XOA)x.ban=XOA.ban;bao("Chưa dọn hết được, thử lại sau.",1)}
+  if($("don_mau").checked){x.ls=LSM;LSM=[];clearTimeout(henM);nho();veLS()}if($("don_bc").checked){x.bc=BC;BC=BC0();xepBC();luuBC()}XOA=x;for(const i of["don_ban","don_mau","don_bc"])$(i).checked=false;await veDon();if(!$("bao").classList.contains("loi")||$("bao").hidden)bao("Đã dọn xong. Lỡ tay thì bấm Lấy lại.")};
+$("gan_lai").onclick=async()=>{await layLai();veGan()};$("don_lai").onclick=async()=>{await layLai();veDon()};
 $("o_file").onclick=()=>$("file").click();
 $("file").onchange=e=>{const f=[...e.target.files];e.target.value="";if(f.length)nhanFile(f)};
 
