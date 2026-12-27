@@ -480,6 +480,8 @@ body.dt #tenpm{display:none}
 <dialog id="d_pt" style="width:min(720px,94vw)"><header>Phím tắt</header><div class="than"><div id="pt_ds"></div></div>
   <footer><button class="chinh" data-dong>Đóng</button></footer></dialog>
 
+<dialog id="d_tab"><header>Mở “<span id="tb_ten"></span>”</header><div class="than"><p id="tb_chu"></p></div>
+  <footer><button data-dong>Thôi</button><button id="tb_day">Mở ở tab này</button><button class="chinh" id="tb_moi">Mở ở tab mới</button></footer></dialog>
 <dialog id="d_moi"><header>Bản vẽ mới</header><div class="than">
   <h3>Cỡ (pixel)</h3><div class="hang" id="m_co"></div>
   <div class="hang nh">Tự nhập: <input type="number" id="m_w" min="1" max="512" aria-label="Rộng"> x <input type="number" id="m_h" min="1" max="512" aria-label="Cao"></div>
@@ -730,7 +732,9 @@ if(typeof module!=="undefined")module.exports=GIF;
 const $=i=>document.getElementById(i),TOIDA=512;
 /* ---------- tiếng Việt / English ----------
    Chữ gốc viết tiếng Việt, EN là bảng dịch. Thêm chữ mới thì thêm vào đây; {0|frame|frames} = số kèm chữ ít / nhiều. */
-const EN={"Đang mở ở tab khác · ":"Open in another tab · ","Bản này đang mở ở tab khác, nên tab này là một bản chép riêng. Hai bên không lưu đè lên nhau.":"This drawing is open in another tab, so this tab is a separate copy. They will not overwrite each other.",
+const EN={"Có một chỗ hiển thị bị lỗi. Bản vẽ vẫn được tự lưu, nhưng nên bấm Lưu dự án cho chắc.":"Part of the display failed. Your drawing is still autosaved, but press Save project to be safe.","Không tự lưu được. Bấm Lưu dự án để khỏi mất bản đang vẽ.":"Autosave failed. Press Save project so you don't lose this drawing.",
+"Mở ở tab mới":"Open in new tab","Mở ở tab này":"Open in this tab","Mở “":"Open “","”":"”","Đã mở “{0}” ở tab mới. Bản ở tab này giữ nguyên.":"“{0}” opened in a new tab. This tab is unchanged.","Trình duyệt chưa cho tự mở tab. Bấm nút vàng để mở, bản đang vẽ giữ nguyên.":"The browser blocked the new tab. Press the yellow button to open it; your current drawing stays as is.","Máy này không tự lưu được, mở ở đây là mất bản đang vẽ. Nên bấm Lưu dự án trước.":"Autosave is not available here, so opening it in this tab loses the current drawing. Save the project first.",
+"Đang mở ở tab khác · ":"Open in another tab · ","Bản này đang mở ở tab khác, nên tab này là một bản chép riêng. Hai bên không lưu đè lên nhau.":"This drawing is open in another tab, so this tab is a separate copy. They will not overwrite each other.",
 "Bố cục":"Layout","Ẩn hiện, tách rời, ghim các bảng":"Show, hide, float and dock panels","Xem trước":"Preview","Kéo để dời: thả vào mép màn hình hoặc cạnh bảng khác thì ghim, thả chỗ khác thì để rời. Giữ Alt để không ghim.":"Drag to move: drop on a screen edge or next to another panel to dock, anywhere else to float. Hold Alt to avoid docking.","Thu gọn bảng":"Collapse panel","Tách bảng ra rời":"Float panel","Ẩn bảng này":"Hide panel","Đã ẩn bảng {0}. Bấm Bố cục ở trên cùng để hiện lại.":"{0} panel hidden. Use Layout at the top to bring it back.","Tách rời":"Float","Khóa bố cục, khỏi kéo nhầm":"Lock layout","Về bố cục mặc định":"Reset layout","Quay lại bố cục trước":"Restore previous layout","Các bảng":"Panels","Kéo tên bảng":"Drag panel title","Dời bảng: thả vào mép để ghim, thả chỗ khác để rời":"Move the panel: drop on an edge to dock, elsewhere to float","Alt + kéo":"Alt + drag","Để rời, không ghim":"Float without docking","Kéo vạch giữa 2 bảng":"Drag panel divider","Chỉnh to nhỏ. Bấm đúp vạch: về cỡ tự động":"Resize. Double-click a divider for automatic size","Bấm đúp tên bảng":"Double-click title","Thu gọn, mở ra":"Collapse or expand",
 "Màu vừa dùng":"Recent colors","Giữ Ctrl + kéo":"Hold Ctrl + drag","Đang ở Chọn vùng: chọn thêm chỗ khác. Bấm vào chỗ đã chọn thì bỏ chỗ đó":"With Select area: add another area. Click a selected area to remove it",
 "{0}/60 giây":"{0}/60 s","Đơn vị thời gian":"Time unit","Đơn vị thời gian: ms (phần nghìn giây) hoặc s/60 (phần 60 giây, như con trỏ .ani của Windows)":"Time unit: ms (milliseconds) or s/60 (sixtieths of a second, like Windows .ani cursors)",
@@ -834,7 +838,9 @@ function anh(f){if(K&&K.d&&f===kh())return gop(f.c,lopK(f),nhomK(f)); // đang k
 const khoaL=o=>!!(o.khoa||nhomCua(o)?.khoa);
 const lopAn=()=>{const o=S.lop[S.l],g=nhomCua(o)||{hien:true}; // lớp đang ẩn hoặc khóa thì không cho sửa
   const v=!o.hien?"Lớp này đang ẩn. Bấm hình con mắt để hiện lớp rồi hãy vẽ.":!g.hien?"Nhóm chứa lớp này đang ẩn. Bấm hình con mắt của nhóm để hiện.":o.khoa?"Lớp này đang khóa. Bấm hình ổ khóa để mở.":g.khoa?"Nhóm chứa lớp này đang khóa. Bấm hình ổ khóa của nhóm để mở.":"";if(v)bao(v);return!!v};
-function chuan(s){if(!s.lop||!s.lop.length)s.lop=[lopMoi(1)];s.nhom=(s.nhom||[]).map(g=>({...g}));const xong=new Set();
+/* ảnh mẫu phải đủ dữ liệu, thiếu thì bỏ: từng có ảnh mẫu hỏng làm khung vẽ trống và ngừng tự lưu */
+const mauOn=t=>!!t&&Array.isArray(t.ds)&&t.ds.length>0&&t.ds.every(A=>A&&A.w>0&&A.h>0&&A.d&&A.d.length===A.w*A.h)&&t.k>0&&isFinite(t.x)&&isFinite(t.y);
+function chuan(s){if(s.tc&&!mauOn(s.tc))s.tc=null;if(!s.lop||!s.lop.length)s.lop=[lopMoi(1)];s.nhom=(s.nhom||[]).map(g=>({...g}));const xong=new Set();
   s.lop=s.lop.map((o,i,m)=>{let nh=o.nh||0;const lien=i&&(m[i-1].nh||0)===nh;if(nh&&(!s.nhom.some(g=>g.id===nh)||!lien&&xong.has(nh)))nh=0;if(nh)xong.add(nh);return{...o,nh,khoa:!!o.khoa}});s.nhom=s.nhom.filter(g=>xong.has(g.id));s.l=Math.max(0,Math.min(s.lop.length-1,s.l|0)); // bản lưu cũ chưa có lớp
   s.fr=s.fr.map(f=>f instanceof Kh?f:new Kh(f.c||[f.d],f.ms,f.m));return s}
 const maMoi=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -844,7 +850,7 @@ function ghi(){ // ghi 1 bước
   H.length=hi+1;H.push(anhBuoc());hi++;
   const nang=()=>{const s=new Set();let n=0;for(const b of H)for(const f of b.fr)for(const d of f.c)if(!s.has(d)){s.add(d);n+=d.length*4}return n};
   while(H.length>2&&(H.length>150||nang()>4e8)){H.shift();hi--}
-  moi();henLuu();
+  henLuu();moi();
 }
 function veBuoc(k){if(k<0||k>=H.length)return;dung();CK.clear();CL.clear();hi=k;const b=H[k],doi=b.w!==S.w||b.h!==S.h;
   S.nong=b.nong;S.w=b.w;S.h=b.h;S.i=b.i;const so=S.lop[S.l].so,cl=b.lop.findIndex(o=>o.so===so);S.lop=b.lop.map(o=>({...o}));S.nhom=b.nhom.map(g=>({...g}));S.l=cl<0?b.l:cl;S.fr=b.fr.map(f=>f.sao());S.toi=[...b.toi];S.tc=b.tc&&S.tc?{...b.tc,mo:S.tc.mo,hien:S.tc.hien,tren:S.tc.tren,so:S.tc.so}:b.tc;V=null;if(doi)giua();moi();henLuu()}
@@ -877,7 +883,7 @@ function veThat(){
   const f=C.chay?C.i:S.i,d=anh(S.fr[f]);
   const mo=!C.chay&&$("mokt").checked&&f>0,kin=mo&&!d.includes(0);
   const veMo=()=>{cx.globalAlpha=+$("mokt_do").value/100;cx.drawImage(anhTam(anh(S.fr[f-1])),0,0,w,h);cx.globalAlpha=1};
-  const t=!C.chay&&S.tc&&(S.tc.hien||cu==="doim")?S.tc:null;if(t&&!t.tren)veMauTheo(t,w,h,z);
+  const t=!C.chay&&mauOn(S.tc)&&(S.tc.hien||cu==="doim")?S.tc:null;if(t&&!t.tren)veMauTheo(t,w,h,z);
   if(mo&&!kin)veMo();
   cx.drawImage(anhTam(d),0,0,w,h);
   if(kin)veMo();
@@ -1349,10 +1355,10 @@ $("thu_nen").onclick=()=>{TH.n=(TH.n+1)%3;$("thu_o").dataset.n=TH.n;nho()};$("th
 /* ---------- chạy thử ---------- */
 const C={chay:false,i:0,t:0},X={i:0,t:0};
 const buoc=(o,fr,t)=>{if(o.i>=fr.length)o.i=0;let doi=false,n=0;while(t-o.t>=fr[o.i].ms&&n++<999){o.t+=fr[o.i].ms;o.i=(o.i+1)%fr.length;doi=true}if(t-o.t>1000&&t-o.t>fr[o.i].ms)o.t=t;return doi};
-function nhip(t){if(S){
+function nhip(t){requestAnimationFrame(nhip);if(S){
   if(C.chay&&buoc(C,S.fr,t)){ve();toKhung()}
   buoc(X,S.fr,t);const c=$("xem_cv"),d=anh(S.fr[X.i]);if(K||c._d!==d||c._w!==S.w){hinhNho(c,d,S.w,S.h);if(c._w!==S.w||c._h!==S.h)vuaO(c,S.w,S.h,Math.max(20,$("xem").clientWidth-6),Math.max(20,$("xem").clientHeight-4));c._d=d;c._w=S.w;c._h=S.h}veThu(d);
-  if(D.f)D.f(t)}requestAnimationFrame(nhip)}
+  if(D.f)D.f(t)}}
 function nutChay(){$("b_chay").innerHTML=C.chay?'<svg viewBox="0 0 20 20"><path fill="currentColor" d="M5 5h10v10H5z"/></svg>'+L("Dừng lại"):'<svg viewBox="0 0 20 20"><path fill="currentColor" d="M6 4l10 6-10 6z"/></svg>'+L("Chạy thử")}
 function chayThu(){if(C.chay){dung();return moi()}if(S.fr.length<2)return bao("Mới có một khung. Bấm Nhân đôi, sửa khác đi một chút rồi chạy thử.");
   V=null;C.chay=true;C.i=0;C.t=performance.now();nutChay();ve();toKhung()}
@@ -1360,7 +1366,9 @@ function dung(){if(K)tha(true);if(!C.chay)return;C.chay=false;nutChay();ve();toK
 $("b_chay").onclick=chayThu;
 
 /* ---------- cập nhật màn hình ---------- */
-function moi(){if(cu==="nong")veDN();if(!S.tc&&CM.some(x=>x[0]===cu))chonCC("but");demCo();veMau();veDai();veLop();veTheo();
+let loiDaBao=false;
+function thuLam(f){try{return f()}catch(e){console.error(e);if(!loiDaBao){loiDaBao=true;setTimeout(()=>bao("Có một chỗ hiển thị bị lỗi. Bản vẽ vẫn được tự lưu, nhưng nên bấm Lưu dự án cho chắc.",1))}}}
+function moi(){if(cu==="nong")veDN();if(!S.tc&&CM.some(x=>x[0]===cu))chonCC("but");if(S.tc&&!mauOn(S.tc))S.tc=null;for(const f of[demCo,veMau,veDai,veLop,veTheo])thuLam(f);
   $("b_ht").disabled=hi<=0;$("b_ll").disabled=hi>=H.length-1;$("b_co").textContent=L("Cỡ {0} x {1}",S.w,S.h);
   $("ms").value=soMs(kh().ms);$("k_xoa").disabled=S.fr.length<=dsKhung().length;$("k_trai").disabled=CK.size>0||S.i<1;$("k_phai").disabled=CK.size>0||S.i>=S.fr.length-1;
   const t=S.fr.reduce((a,f)=>a+f.ms,0);$("tong").textContent=L("{0} khung, {1} giây",S.fr.length,soL((t/1000).toFixed(2)));ve()}
@@ -1492,10 +1500,10 @@ let ttK="";const tt=k=>{ttK=k;$("luu_tt").textContent=L(k)};
 function henLuu(){clearTimeout(hen);tt("Đang tự lưu…");hen=setTimeout(tuLuu,500)}
 async function tuLuu(){clearTimeout(hen);hen=0;
   if(!db){if(dt&&!daBao){daBao=true;bao("Máy này không tự lưu được khi mở kiểu này. Vẽ xong nhớ vào Bản vẽ, bấm Lưu dự án.",1)}return tt("Không tự lưu được, nhớ bấm Lưu dự án")}
-  const s={id:S.id,ten:S.ten,w:S.w,h:S.h,i:S.i,toi:[...S.toi],tc:S.tc||null,lop:S.lop.map(o=>({...o})),nhom:S.nhom.map(g=>({...g})),l:S.l,nong:S.nong||null,fr:S.fr.map(f=>({c:[...f.c],ms:f.ms,m:f.m})),t:Date.now()};
+  const s=goiBan(S);
   if(!coHinh(s)&&hi===0&&H.length===1){tt("");return}
   try{const cu=await ghiBan(s);if(cu&&S.id===cu){S.id=s.id;S.ten=s.ten;$("ten").value=S.ten;giuBan(S.id)}if(S.id===s.id){nhoCuoi(s.id);if(!hen)tt("Đã tự lưu")}}
-  catch(e){tt("Không tự lưu được, nhớ bấm Lưu dự án")}}
+  catch(e){console.error(e);tt("Không tự lưu được, nhớ bấm Lưu dự án");if(!daBao){daBao=true;bao("Không tự lưu được. Bấm Lưu dự án để khỏi mất bản đang vẽ.",1)}}}
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&hen)tuLuu()});addEventListener("pagehide",()=>{if(hen)tuLuu()});
 /* hai tab không được cùng ghi một bản vẽ: tab đang mở bản nào thì giữ khóa bản đó (tự nhả khi đóng tab), tab sau mở trúng thì tách ra bản chép riêng */
 let GIU={id:null,tha(){}};
@@ -1508,6 +1516,20 @@ const DAU=new Set();
 const ghiBan=s=>new Promise((k,l)=>{const t=db.transaction("ban","readwrite"),o=t.objectStore("ban"),r=o.get(s.id);let cu=null;s.dau=maMoi();
   r.onsuccess=()=>{const q=r.result;if(q&&q.dau&&!DAU.has(q.dau)){cu=s.id;s.id=maMoi();s.ten=L("{0} (2)",s.ten).slice(0,60)}DAU.add(s.dau);o.put(s)};
   t.oncomplete=()=>k(cu);t.onerror=t.onabort=()=>l(t.error)});
+const goiBan=S=>({id:S.id,ten:S.ten,w:S.w,h:S.h,i:S.i,toi:[...S.toi],tc:S.tc||null,lop:S.lop.map(o=>({...o})),nhom:S.nhom.map(g=>({...g})),l:S.l,nong:S.nong||null,fr:S.fr.map(f=>({c:[...f.c],ms:f.ms,m:f.m})),t:Date.now()});
+/* mở một bản khác (file, ảnh, bản mới, bản tự lưu): đang có hình thì mở ở tab mới, không đụng bản đang vẽ. coSan = bản đã có trong kho tự lưu, trang = bản trống */
+function canTab(){return !dt&&(coHinh(S)||H.length>1||!!S.tc)}
+const doiCH=t=>{if(location.hash)try{history.replaceState(null,"",location.pathname+location.search)}catch{}};
+function moDay(s,{coSan,trang}={}){xongCu();nap(s);if(coSan)nhoCuoi(s.id);if(coSan||trang)tt("");else henLuu();if(trang)doiCH()}
+async function moBan(s,k={}){s=chuan(s);
+  if(!canTab()){if(!db&&(coHinh(S)||H.length>1))return hoiTab(s,k);return moDay(s,k)} // điện thoại: mở tại chỗ, bản cũ nằm trong Các bản đã tự lưu
+  let u="#ban="+s.id;if(k.trang)u=`#moi=${s.w}x${s.h}-${S.id}`;else if(!k.coSan){if(!db)return hoiTab(s,k);try{const g=goiBan(s);await ghiBan(g);u="#ban="+g.id}catch(e){console.warn(e);return hoiTab(s,k)}}
+  moTabMoi(s,u,k)}
+function moTabMoi(s,u,k){let w=null;try{w=window.open(location.href.split("#")[0]+u,"_blank")}catch{}
+  if(w){try{w.opener=null}catch{}if($("bao").hidden||!$("bao").classList.contains("loi"))bao(L("Đã mở “{0}” ở tab mới. Bản ở tab này giữ nguyên.",s.ten||L("(không tên)")))}else hoiTab(s,k,u)}
+/* trình duyệt chặn tự mở tab, hoặc không tự lưu được: hỏi, không bao giờ tự thay bản đang vẽ */
+function hoiTab(s,k,u){$("bao").hidden=true;$("tb_ten").textContent=s.ten||L("(không tên)");$("tb_chu").textContent=L(u?"Trình duyệt chưa cho tự mở tab. Bấm nút vàng để mở, bản đang vẽ giữ nguyên.":"Máy này không tự lưu được, mở ở đây là mất bản đang vẽ. Nên bấm Lưu dự án trước.");
+  $("tb_moi").hidden=!u;$("tb_moi").onclick=()=>{$("d_tab").close();moTabMoi(s,u,k)};$("tb_day").onclick=async()=>{$("d_tab").close();if(u&&!k.coSan&&!k.trang){await xongCu();const m=await kho("readonly",o=>o.get(u.slice(5)));return moDay(m||s,{coSan:!!m})}moDay(s,k)};mo("d_tab")}
 /* tuLuu chép lại bản đang mở ngay khi gọi, nên mở bản khác không cần chờ ghi xong */
 const xongCu=async()=>{if(hen)await tuLuu()};
 
@@ -1518,7 +1540,7 @@ function moGoi(t,n){const s=atob(t),b=new Uint8Array(s.length);for(let i=0;i<s.l
   for(let i=0;i<r.length;i+=2){d.fill(r[i+1]>>>24?r[i+1]:0,p,p+r[i]);p+=r[i]}if(p!==n)throw 0;return d}
 const tenFile=()=>(S.ten.trim()||"pixel").replace(/[\\/:*?"<>|]+/g," ").trim()||"pixel";
 function taiVe(blob,ten){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=ten;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);bao(L("Đã lưu “{0}” vào thư mục tải về của trình duyệt.",ten))}
-$("b_luu").onclick=async()=>{dung();const tc=S.tc?{...S.tc,ds:await Promise.all(S.tc.ds.map(async k=>({w:k.w,h:k.h,ms:k.ms,u:b64(await ep([new Uint8Array(k.d.buffer,k.d.byteOffset,k.d.length*4)]))})))}:null;taiVe(new Blob([JSON.stringify({loai:"pixelgif",ban:1,ten:S.ten,w:S.w,h:S.h,toi:S.toi,mau:tc,nong:S.nong||undefined,...(S.lop.length>1||S.lop[0].ten||!S.lop[0].hien||S.lop[0].mo<100||S.lop[0].khoa||S.nhom.length||S.fr.some(f=>Object.keys(f.m).length)?{lop:S.lop,nhom:S.nhom,l:S.l,khung:S.fr.map(f=>({ms:f.ms,m:f.m,c:f.c.map(goi)}))}:{khung:S.fr.map(f=>({ms:f.ms,d:goi(f.d)}))})})],{type:"application/json"}),tenFile()+".pixelgif")};
+$("b_luu").onclick=async()=>{dung();let tc=null;try{tc=mauOn(S.tc)?{...S.tc,ds:await Promise.all(S.tc.ds.map(async k=>({w:k.w,h:k.h,ms:k.ms,u:b64(await ep([new Uint8Array(k.d.buffer,k.d.byteOffset,k.d.length*4)]))})))}:null}catch(e){console.error(e)}taiVe(new Blob([JSON.stringify({loai:"pixelgif",ban:1,ten:S.ten,w:S.w,h:S.h,toi:S.toi,mau:tc,nong:S.nong||undefined,...(S.lop.length>1||S.lop[0].ten||!S.lop[0].hien||S.lop[0].mo<100||S.lop[0].khoa||S.nhom.length||S.fr.some(f=>Object.keys(f.m).length)?{lop:S.lop,nhom:S.nhom,l:S.l,khung:S.fr.map(f=>({ms:f.ms,m:f.m,c:f.c.map(goi)}))}:{khung:S.fr.map(f=>({ms:f.ms,d:goi(f.d)}))})})],{type:"application/json"}),tenFile()+".pixelgif")};
 const b64=b=>{let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
 async function ep(ds){const c=new CompressionStream("deflate"),w=c.writable.getWriter(),ra=new Response(c.readable).arrayBuffer();for(const d of ds)await w.write(d);await w.close();return new Uint8Array(await ra)}
 async function docMau(m){try{const ds=[];for(const k of m.ds){const w=k.w|0,h=k.h|0;if(w<1||h<1||w>2048||h>2048)throw 0;const b=Uint8Array.from(atob(k.u),c=>c.charCodeAt(0));
@@ -1547,8 +1569,8 @@ const coMoi=()=>{const v=$("m_w").value===$("m_h").value?$("m_w").value:"";bat($
 chonK($("m_co"),k=>{$("m_w").value=$("m_h").value=k;coMoi()});$("m_w").oninput=$("m_h").oninput=coMoi;
 $("b_moi").onclick=()=>{if(!$("m_w").value)$("m_w").value=$("m_h").value=32;coMoi();mo("d_moi")};
 const docCo=(a,b)=>{const w=Math.round(+a.value),h=Math.round(+b.value);if(!(w>=1&&h>=1&&w<=TOIDA&&h<=TOIDA)){bao(L("Cỡ phải từ 1 tới {0} pixel.",TOIDA),1);return null}return[w,h]};
-$("m_ok").onclick=async()=>{const c=docCo($("m_w"),$("m_h"));if(!c)return;xongCu();$("d_moi").close();nap(banMoi(...c));tt("")};
-$("m_mau").onclick=async()=>{xongCu();$("d_moi").close();nap(banMau());henLuu()};
+$("m_ok").onclick=async()=>{const c=docCo($("m_w"),$("m_h"));if(!c)return;$("d_moi").close();moBan(banMoi(...c),{trang:true})};
+$("m_mau").onclick=async()=>{$("d_moi").close();moBan(banMau())};
 
 let kCo="khung";
 $("b_co").onclick=()=>{$("c_w").value=S.w;$("c_h").value=S.h;moCo();mo("d_co")};
@@ -1568,7 +1590,7 @@ async function veGan(){const G=$("gan");G.replaceChildren();await xongCu();let d
   for(const s of ds){const b=document.createElement("div");b.className="b";b.innerHTML='<div class="hinh caro" role="button" tabindex="0"><canvas class="px"></canvas></div><b></b><div class="mo"></div><button></button>';b.querySelector("button").textContent=L("Xóa");
     const c=b.querySelector("canvas");hinhNho(c,(k=>gop(k.fr[0].c,lopK(k.fr[0],k.lop),nhomK(k.fr[0],k.nhom)))(chuan({...s})),s.w,s.h);vuaO(c,s.w,s.h,106,84);b.querySelector("b").textContent=s.ten||L("(không tên)");
     b.querySelector(".mo").textContent=(s.id===S.id?L("Đang mở · "):ban.has(s.id)?L("Đang mở ở tab khác · "):"")+L("{0} x {1}, {2} khung",s.w,s.h,s.fr.length);
-    const m=()=>{$("d_mo").close();if(s.id!==S.id){nap({...s});nhoCuoi(s.id);tt("")}};
+    const m=()=>{$("d_mo").close();if(s.id!==S.id)moBan({...s},{coSan:true})};
     const h=b.querySelector(".hinh");h.onclick=m;h.onkeydown=e=>{if(e.key==="Enter")m()};h.title=L("Bấm để mở");
     const x=b.querySelector("button");if(s.id===S.id||ban.has(s.id))x.hidden=true;x.onclick=async()=>{if(!x._hoi){x._hoi=1;x.textContent=L("Bấm lần nữa để xóa");return}await kho("readwrite",o=>o.delete(s.id));b.remove()};
     G.append(b)}}
@@ -1610,7 +1632,7 @@ async function docTro(b){if(chu4(b,0)!=="RIFF")return[await docIco(b)];
 async function nhanFile(fs,lamMau){
   try{
     const da=fs.find(f=>/\.(pixelgif|json)$/i.test(f.name));
-    if(da){const s=await docDuAn(await da.text());xongCu();document.querySelectorAll("dialog[open]").forEach(d=>d.close());nap(s);henLuu();return $("bao").classList.contains("loi")&&!$("bao").hidden?0:bao("Đã mở dự án.")}
+    if(da){const s=await docDuAn(await da.text());document.querySelectorAll("dialog[open]").forEach(d=>d.close());const tab=canTab();await moBan(s);return tab||$("bao").classList.contains("loi")&&!$("bao").hidden?0:bao("Đã mở dự án.")}
     bao("Đang đọc file…");await new Promise(r=>setTimeout(r,30));
     fs.sort((a,b)=>a.name.localeCompare(b.name,"vi",{numeric:true}));
     let ds=[],phongGoc=0,gif=false,cat=false,tro=false,nong=null;
@@ -1642,7 +1664,7 @@ function thuNho(k,w,h,sac){if(k.w===w&&k.h===h)return k.d;const d=new Uint32Arra
   return d}
 let henN=0;
 function tinhNhap(){clearTimeout(henN);henN=setTimeout(tinhNhapThat,30);
-  bat($("n_dat"),A.dat);bat($("n_co"),A.co);bat($("n_mau"),A.mau);$("n_tu").value=A.co;$("n_g_co").hidden=A.dat!=="moi";$("n_g_mau").hidden=$("n_g_tuy").hidden=A.dat==="mau";$("n_ok").textContent=L({them:"Thêm vào bản vẽ",mau:"Đặt làm mẫu",moi:"Dùng ảnh này"}[A.dat])}
+  bat($("n_dat"),A.dat);bat($("n_co"),A.co);bat($("n_mau"),A.mau);$("n_tu").value=A.co;$("n_g_co").hidden=A.dat!=="moi";$("n_g_mau").hidden=$("n_g_tuy").hidden=A.dat==="mau";$("n_ok").textContent=L({them:"Thêm vào bản vẽ",mau:"Đặt làm mẫu",moi:canTab()?"Mở ở tab mới":"Dùng ảnh này"}[A.dat])}
 function tinhNhapThat(){
   let W,Hh;const s=A.nguon[0];
   if(A.dat==="them"){W=S.w;Hh=S.h}else{W=Math.max(1,Math.round(s.w*A.co/Math.max(s.w,s.h)));Hh=Math.max(1,Math.round(s.h*A.co/Math.max(s.w,s.h)))}
@@ -1661,7 +1683,7 @@ chonK($("n_mau"),k=>{A.mau=k;tinhNhap()});
 $("n_tu").onchange=e=>{A.co=Math.max(4,Math.min(TOIDA,Math.round(+e.target.value)||64));tinhNhap()};$("n_sac").oninput=$("n_cham").oninput=tinhNhap;
 $("n_ok").onclick=async()=>{clearTimeout(henN);if(A.dat==="mau"){$("d_nhap").close();datMauTheo(A.nguon,A.g);A=null;return}tinhNhapThat();const{w,h,fr}=A.ra;$("d_nhap").close();
   if(A.dat==="them"){S.fr.splice(S.i+1,0,...fr.map(f=>khMoi(f.d,f.ms)));S.i++;V=null;ghi();bao(L("Đã thêm {0} khung.",fr.length))}
-  else{xongCu();const s=banMoi(w,h,fr,A.ten),o=A.nong,k=A.nguon[0];if(o&&o.x<k.w&&o.y<k.h)s.nong={x:Math.floor(o.x*w/k.w),y:Math.floor(o.y*h/k.h)};nap(s);henLuu()}A=null};
+  else{const s=banMoi(w,h,fr,A.ten),o=A.nong,k=A.nguon[0];if(o&&o.x<k.w&&o.y<k.h)s.nong={x:Math.floor(o.x*w/k.w),y:Math.floor(o.y*h/k.h)};moBan(s)}A=null};
 let sauKeo=0;
 addEventListener("dragover",e=>{e.preventDefault();$("tha").hidden=false;clearTimeout(sauKeo);sauKeo=setTimeout(()=>$("tha").hidden=true,250)});
 addEventListener("drop",e=>{e.preventDefault();$("tha").hidden=true;const f=[...e.dataTransfer.files];if(f.length)nhanFile(f)});
@@ -1710,7 +1732,7 @@ function veTheo(){const t=S.tc,co=!!t;for(const i of["th_1","th_2","th_3"])$(i).
   if(!co)return;const n=t.ds.length;$("th_hien").checked=t.hien;$("th_tren").checked=t.tren;$("th_ro").value=t.mo;$("th_so").value=t.so;$("th_co").value=Math.log2(t.k/kVua(t.ds[0]))*10;
   $("th_to").textContent=L(V?"Tự tô vùng chọn":"Tự tô khung này");$("th_tatca").hidden=S.fr.length<2;$("th_tatca").textContent=L(V?"Tô vùng này ở cả {0} khung":"Tự tô cả {0} khung",S.fr.length);
   $("th_du").hidden=S.fr.length>=n;$("th_du").textContent=L("Thêm cho đủ {0} khung",n)}
-const suaTC=o=>{S.tc={...S.tc,...o};veTheo();ve();henLuu()};
+const suaTC=o=>{if(!mauOn(S.tc)){S.tc=null;return moi()}S.tc={...S.tc,...o};veTheo();ve();henLuu()};
 $("th_chen").onclick=()=>$("file_mau").click();
 $("file_mau").onchange=e=>{const f=[...e.target.files];e.target.value="";if(f.length)nhanFile(f,true)};
 $("th_hien").oninput=e=>{if(!e.target.checked&&CM.some(x=>x[0]===cu))chonCC("but");suaTC({hien:e.target.checked})};
@@ -1875,7 +1897,10 @@ function banMau(){const w=32,h=32,n=10,fr=[],m=["1a1c2c","257179","38b764","a7f0
   try{const n=JSON.parse(localStorage.getItem("pixelgif")||"{}");if(BANG[n.bang])bang=n.bang;if(n.luoi===false)luoi=false;TH.mo=!!n.thu;TH.n=[0,1,2].includes(n.thuN)?n.thuN:0;TH.to=!!n.thuTo;datDv(!!n.g60);if(Array.isArray(n.ls))LSM=n.ls.map(c=>hexU(String(c))).filter(c=>c!==null).slice(0,16);if(Array.isArray(n.gap))for(const e of document.querySelectorAll("#mau .gapm"))gapM(e,n.gap.includes(e.id));$("mokt").checked=!!n.mo;$("lech").checked=!!n.lech;if(["cu","mau","lop","khung","theo","tren"].includes(n.tab))TAB=n.tab;if(n.do)$("mokt_do").value=n.do}catch{}
   $("bm").value=bang;$("b_luoi").classList.toggle("on",luoi);nutChay();
   moThu(TH.mo);doiMan();S=banMoi(32,32);let cuoi=null;
-  try{db=await Promise.race([moDB(),new Promise((_,l)=>setTimeout(l,4000))]);for(const id of new Set([sessionStorage.getItem("pixelgif_cuoi"),localStorage.getItem("pixelgif_cuoi")]))if(id&&!cuoi)cuoi=await kho("readonly",o=>o.get(id))}catch(e){tt("Không tự lưu được, nhớ bấm Lưu dự án")}
+  try{db=await Promise.race([moDB(),new Promise((_,l)=>setTimeout(l,4000))]);const hm=/^#moi=(\d+)x(\d+)-(\w+)$/.exec(location.hash),hb=/^#ban=(\w+)$/.exec(location.hash);
+    if(hm&&sessionStorage.getItem("pixelgif_cuoi")===hm[3])sessionStorage.removeItem("pixelgif_cuoi"); // tab mới chép theo bộ nhớ của tab đã mở nó
+    if(hb){cuoi=await kho("readonly",o=>o.get(hb[1]));if(cuoi)nhoCuoi(hb[1]);doiCH()}
+    if(hm&&!sessionStorage.getItem("pixelgif_cuoi")){const c=v=>Math.max(1,Math.min(TOIDA,+v));S=banMoi(c(hm[1]),c(hm[2]))}else for(const id of new Set([sessionStorage.getItem("pixelgif_cuoi"),localStorage.getItem("pixelgif_cuoi")]))if(id&&!cuoi)cuoi=await kho("readonly",o=>o.get(id))}catch(e){tt("Không tự lưu được, nhớ bấm Lưu dự án")}
   nap(cuoi||S);datMau(mau);chonCC("but");document.body.inert=false; // mở xong bản cũ mới cho bấm
   requestAnimationFrame(nhip);
 })();
