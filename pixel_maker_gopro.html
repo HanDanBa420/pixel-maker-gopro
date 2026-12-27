@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Kirai2511">
 <title>Pixel Maker GoPro</title>
 <style>
 :root{color-scheme:dark;--nen:#15161a;--bang:#1e2026;--o:#2a2d35;--o2:#363a44;--ke:#383c47;--chu:#eceef3;--mo:#a2a8b6;--vang:#ffd23f;--tvang:#241d00;--do:#ff7b72;--wt0:156px}
@@ -332,16 +333,18 @@ body.dt dialog .luoi{grid-template-columns:repeat(auto-fill,38px)}
 body.dt{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 344px;grid-template-areas:"giua dau" "giua bang" "dc tab"}
 body.dt #dtab button{font-size:11px;padding-left:1px;padding-right:1px}
 body.dt.gon{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 344px;grid-template-areas:"dau dau" "giua giua" "dc tab"}}
-#tenpm{color:var(--vang);white-space:nowrap;margin-right:4px}
+#tenpm{color:var(--vang);white-space:nowrap;margin-right:4px;line-height:1.15}
+#tenpm small,.tacgia{font-size:11px;font-weight:500;color:var(--mo)}
+#tenpm small{display:block}
 @media(max-width:1350px){#tenpm{display:none}}
-body.dt #tenpm{display:none}
+body.dt #tenpm{display:block;width:100%;order:10}
 </style>
 </head>
 <body inert>
 <div id="dtren"><button id="b_an"></button></div>
 <div id="dtab"><button data-tab="cu">Nét vẽ</button><button data-tab="mau">Màu</button><button data-tab="lop">Lớp</button><button data-tab="khung">Khung</button><button data-tab="theo">Ảnh mẫu</button><button data-tab="tren">Bản vẽ</button></div>
 <div id="tren">
-  <b id="tenpm">Pixel Maker GoPro</b>
+  <b id="tenpm">Pixel Maker GoPro<small>by Kirai2511</small></b>
   <input type="text" id="ten" maxlength="60" aria-label="Tên bản vẽ" title="Tên bản vẽ, cũng là tên file khi xuất">
   <button id="b_moi">Bản mới</button>
   <button id="b_mo">Mở, lấy ảnh…</button>
@@ -478,7 +481,7 @@ body.dt #tenpm{display:none}
 <div id="cho_tha" hidden></div>
 
 <dialog id="d_pt" style="width:min(720px,94vw)"><header>Phím tắt</header><div class="than"><div id="pt_ds"></div></div>
-  <footer><button class="chinh" data-dong>Đóng</button></footer></dialog>
+  <footer><span class="tacgia" style="margin-right:auto;align-self:center">Pixel Maker GoPro · by Kirai2511</span><button class="chinh" data-dong>Đóng</button></footer></dialog>
 
 <dialog id="d_tab"><header>Mở “<span id="tb_ten"></span>”</header><div class="than"><p id="tb_chu"></p></div>
   <footer><button data-dong>Thôi</button><button id="tb_day">Mở ở tab này</button><button class="chinh" id="tb_moi">Mở ở tab mới</button></footer></dialog>
