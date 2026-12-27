@@ -382,7 +382,7 @@ body.dt.gon{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 344px;grid-templ
     <button id="k_trai" title="Đưa khung này lên trước">Dời trái</button>
     <button id="k_phai" title="Đưa khung này ra sau">Dời phải</button>
     <span style="width:10px"></span>
-    <label class="hang">Khung này hiện <input type="number" id="ms" min="20" max="10000" step="10"> ms</label>
+    <label class="hang" title="Phím F2">Khung này hiện <input type="number" id="ms" min="20" max="10000" step="10"> ms</label>
     <button id="k_ap">Áp cho mọi khung</button>
     <span class="mo" id="tong"></span>
     <span style="flex:1"></span>
@@ -645,7 +645,8 @@ if(typeof module!=="undefined")module.exports=GIF;
 const $=i=>document.getElementById(i),TOIDA=512;
 /* ---------- tiếng Việt / English ----------
    Chữ gốc viết tiếng Việt, EN là bảng dịch. Thêm chữ mới thì thêm vào đây; {0|frame|frames} = số kèm chữ ít / nhiều. */
-const EN={"Giữ Ctrl + bấm":"Hold Ctrl + click","Lấy màu ngay trên hình":"Pick a color from the drawing","Áp độ dày này cho mọi khung":"Apply opacity to all frames","Khung đang mở dày bao nhiêu thì mọi khung dày bấy nhiêu":"Give every frame the opacity of the current frame","Đã áp độ dày này cho mọi khung.":"Opacity applied to all frames.",
+const EN={"Phím F2":"Press F2","Chỉnh tốc độ khung đang chọn (gõ số rồi Enter)":"Set the timing of the selected frames (type a number, press Enter)",
+"Giữ Ctrl + bấm":"Hold Ctrl + click","Lấy màu ngay trên hình":"Pick a color from the drawing","Áp độ dày này cho mọi khung":"Apply opacity to all frames","Khung đang mở dày bao nhiêu thì mọi khung dày bấy nhiêu":"Give every frame the opacity of the current frame","Đã áp độ dày này cho mọi khung.":"Opacity applied to all frames.",
 "Phím tắt":"Shortcuts","Xem mọi phím tắt":"See all keyboard shortcuts","Đã xóa {0} khung. Ctrl+Z để lấy lại.":"{0|frame|frames} deleted. Press Ctrl+Z to bring back.","Đã xóa {0} lớp ở mọi khung. Ctrl+Z để lấy lại.":"{0|layer|layers} deleted from every frame. Press Ctrl+Z to bring back.","Khung đã chép cỡ {0} x {1}, khác cỡ bản này nên không dán được.":"The copied frames are {0} x {1}, a different size from this drawing, so they cannot be pasted.","Lớp đã chép cỡ {0} x {1}, khác cỡ bản này nên không dán được.":"The copied layers are {0} x {1}, a different size from this drawing, so they cannot be pasted.","Xóa {0} lớp":"Delete {0}","Bấm vào khung hoặc lớp cần xóa trước đã.":"Click the frame or layer to delete first.","Đã chép {0} khung. Ctrl+V để dán.":"{0|frame|frames} copied. Press Ctrl+V to paste.","Đã chép {0} lớp. Ctrl+V để dán.":"{0|layer|layers} copied. Press Ctrl+V to paste.","Bấm vào khung, lớp, hoặc khoanh một vùng trước đã.":"Click a frame or layer, or select an area first.","Chưa chép gì để dán.":"Nothing copied yet.","Chép, dán, xóa":"Copy, paste, delete","Chép vùng, khung hoặc lớp đang chọn":"Copy the selected area, frames or layers","Cắt (xóa và nhớ lại để dán)":"Cut (delete and keep for pasting)","Dán. Dán được cả ảnh chép từ chỗ khác":"Paste, including images copied elsewhere","Nhân đôi khung hoặc lớp":"Duplicate frames or layers","Hoàn tác / làm lại":"Undo / redo","Chọn nhiều khung, nhiều lớp":"Select several frames or layers","Ctrl + bấm":"Ctrl + click","Thêm bớt từng cái":"Add or remove one","Shift + bấm":"Shift + click","Chọn cả dãy":"Select a range","Gom các lớp đang chọn thành nhóm":"Group the selected layers","Bỏ nhóm, hoặc đưa lớp ra khỏi nhóm":"Ungroup, or take a layer out of its group","Khung hình":"Frames","Khung trước / khung sau":"Previous / next frame","Đổi khung, hoặc nhích vùng đang chọn":"Change frame, or nudge the selected area","Chọn thêm khung bên cạnh":"Extend the frame selection","Công cụ":"Tools","Tô theo mẫu":"Trace the reference","Nét nhỏ / nét to":"Smaller / larger brush","Nhìn và file":"View and files","Phóng to / thu nhỏ":"Zoom in / out","Giữ phím cách":"Hold Space","Kéo để dời khung nhìn":"Drag to pan the view","Xuất file":"Export",
 
 "Tên bản vẽ":"Drawing name","Tên bản vẽ, cũng là tên file khi xuất":"Drawing name, also used as the export file name","Ngôn ngữ":"Language",
@@ -1103,7 +1104,10 @@ $("k_xoa").onclick=xoaKhung;
 function doiCho(a,b){if(b<0||b>=S.fr.length||a===b)return;dung();CK.clear();const[f]=S.fr.splice(a,1);S.fr.splice(b,0,f);S.i=NEO=b;V=null;ghi()}
 $("k_trai").onclick=()=>doiCho(S.i,S.i-1);$("k_phai").onclick=()=>doiCho(S.i,S.i+1);
 const chuanMs=v=>Math.max(20,Math.min(10000,Math.round((+v||100)/10)*10));
-$("ms").onchange=e=>{dung();const v=chuanMs(e.target.value);e.target.value=v;const ds=dsKhung();if(ds.some(i=>S.fr[i].ms!==v)){for(const i of ds)S.fr[i].ms=v;ghi()}};
+let boMs=false; // Esc trong ô ms: rời ô mà không đổi gì
+const suaMs=()=>{dung();$("ms").value=kh().ms;$("ms").focus();$("ms").select()};
+$("ms").onkeydown=e=>{if(e.key==="Enter"){$("ms").onchange(e);$("ms").blur()}else if(e.key==="Escape"){boMs=true;$("ms").value=kh().ms;$("ms").blur();boMs=false}else if(e.key==="F2"){e.preventDefault();$("ms").select()}};
+$("ms").onchange=e=>{if(boMs)return;dung();const v=chuanMs(e.target.value);e.target.value=v;const ds=dsKhung();if(ds.some(i=>S.fr[i].ms!==v)){for(const i of ds)S.fr[i].ms=v;ghi()}};
 $("k_ap").onclick=()=>{dung();const v=chuanMs($("ms").value);if(S.fr.every(f=>f.ms===v))return bao(L("Mọi khung đã là {0} ms.",v));S.fr.forEach(f=>f.ms=v);ghi();bao(L("Mọi khung giờ hiện {0} ms.",v))};
 let KK=null;
 $("dai").onpointerdown=e=>{const k=e.target.closest(".kh");if(!k||e.button)return;KK={cham:e.pointerType==="touch",i:[...$("dai").children].indexOf(k),x:e.clientX,k,den:null}};
@@ -1587,6 +1591,7 @@ addEventListener("keydown",e=>{const o=e.target;if(document.body.inert||document
   const k=e.key.toLowerCase();
   if(e.ctrlKey||e.metaKey){if(e.altKey)return;const lam={z:()=>veBuoc(hi+(e.shiftKey?1:-1)),y:()=>veBuoc(hi+1),s:()=>$("b_luu").click(),o:()=>$("b_mo").click(),e:()=>$("b_xuat").click(),a:chonHet,d:nhanDoi,g:()=>{if(e.shiftKey?chonN||S.lop[S.l].nh:CL.size||!chonN&&!S.lop[S.l].nh)$("l_nhom").click()}}[k];
     if(lam){e.preventDefault();if(!e.repeat||k==="z"||k==="y")lam()}else if(k==="c"){if(!e.repeat)chepDi(false)}else if(k==="x"){if(!e.repeat)chepDi(true)}return}
+  if(k==="f2"){e.preventDefault();return suaMs()}
   if(e.altKey)return;
   if(k===" "){if(!o.matches("button,input"))e.preventDefault();cach=true;return}
   const c=CC.find(x=>x[2].toLowerCase()===k);if(c)return chonCC(c[0]);
@@ -1614,7 +1619,7 @@ function chonHet(){if(NOI==="khung"&&!V){dung();CK.clear();if(S.fr.length>1)S.fr
 for(const t of["copy","cut"])addEventListener(t,e=>{if(!chepRoi)return;chepRoi=false;e.clipboardData.setData("text/plain","Pixel GIF");e.preventDefault()});
 const PT=[["Chép, dán, xóa"],["Ctrl+C","Chép vùng, khung hoặc lớp đang chọn"],["Ctrl+X","Cắt (xóa và nhớ lại để dán)"],["Ctrl+V","Dán. Dán được cả ảnh chép từ chỗ khác"],["Ctrl+D","Nhân đôi khung hoặc lớp"],["Delete","Xóa"],["Ctrl+Z / Ctrl+Y","Hoàn tác / làm lại"],
 ["Chọn nhiều khung, nhiều lớp"],["Ctrl + bấm","Thêm bớt từng cái"],["Shift + bấm","Chọn cả dãy"],["Ctrl+A","Chọn hết"],["Esc","Bỏ chọn"],["Ctrl+G","Gom các lớp đang chọn thành nhóm"],["Ctrl+Shift+G","Bỏ nhóm, hoặc đưa lớp ra khỏi nhóm"],
-["Khung hình"],["N","Thêm khung trống"],[", / .","Khung trước / khung sau"],["← / →","Đổi khung, hoặc nhích vùng đang chọn"],["Shift + ← / →","Chọn thêm khung bên cạnh"],["P","Chạy thử"],
+["Khung hình"],["N","Thêm khung trống"],[", / .","Khung trước / khung sau"],["← / →","Đổi khung, hoặc nhích vùng đang chọn"],["Shift + ← / →","Chọn thêm khung bên cạnh"],["F2","Chỉnh tốc độ khung đang chọn (gõ số rồi Enter)"],["P","Chạy thử"],
 ["Công cụ"],...CC.map(c=>[c[2],c[1]]),["T","Tô theo mẫu"],["Giữ Ctrl + bấm","Lấy màu ngay trên hình"],["[ / ]","Nét nhỏ / nét to"],
 ["Nhìn và file"],["+ / −","Phóng to / thu nhỏ"],["0","Về giữa"],["Giữ phím cách","Kéo để dời khung nhìn"],["Ctrl+S","Lưu dự án"],["Ctrl+O","Mở, lấy ảnh"],["Ctrl+E","Xuất file"]];
 $("b_pt").onclick=()=>{$("pt_ds").replaceChildren(...PT.map(([a,b])=>{const e=document.createElement(b?"div":"h3");if(!b)e.textContent=L(a);else{const k=document.createElement("kbd"),m=document.createElement("span");k.textContent=TI==="en"&&a in EN?EN[a]:a;m.textContent=L(b);e.append(k,m)}return e}));mo("d_pt")};
