@@ -732,7 +732,8 @@ if(typeof module!=="undefined")module.exports=GIF;
 const $=i=>document.getElementById(i),TOIDA=512;
 /* ---------- tiếng Việt / English ----------
    Chữ gốc viết tiếng Việt, EN là bảng dịch. Thêm chữ mới thì thêm vào đây; {0|frame|frames} = số kèm chữ ít / nhiều. */
-const EN={"Có một chỗ hiển thị bị lỗi. Bản vẽ vẫn được tự lưu, nhưng nên bấm Lưu dự án cho chắc.":"Part of the display failed. Your drawing is still autosaved, but press Save project to be safe.","Không tự lưu được. Bấm Lưu dự án để khỏi mất bản đang vẽ.":"Autosave failed. Press Save project so you don't lose this drawing.",
+const EN={"Bị hỏng, không mở được":"Damaged, cannot be opened","Bản vẽ lần trước bị hỏng nên mở bản trống. Bản cũ vẫn nằm trong Mở, lấy ảnh.":"The last drawing is damaged, so a blank one was opened. The old one is still listed under Open / import.",
+"Có một chỗ hiển thị bị lỗi. Bản vẽ vẫn được tự lưu, nhưng nên bấm Lưu dự án cho chắc.":"Part of the display failed. Your drawing is still autosaved, but press Save project to be safe.","Không tự lưu được. Bấm Lưu dự án để khỏi mất bản đang vẽ.":"Autosave failed. Press Save project so you don't lose this drawing.",
 "Mở ở tab mới":"Open in new tab","Mở ở tab này":"Open in this tab","Mở “":"Open “","”":"”","Đã mở “{0}” ở tab mới. Bản ở tab này giữ nguyên.":"“{0}” opened in a new tab. This tab is unchanged.","Trình duyệt chưa cho tự mở tab. Bấm nút vàng để mở, bản đang vẽ giữ nguyên.":"The browser blocked the new tab. Press the yellow button to open it; your current drawing stays as is.","Máy này không tự lưu được, mở ở đây là mất bản đang vẽ. Nên bấm Lưu dự án trước.":"Autosave is not available here, so opening it in this tab loses the current drawing. Save the project first.",
 "Đang mở ở tab khác · ":"Open in another tab · ","Bản này đang mở ở tab khác, nên tab này là một bản chép riêng. Hai bên không lưu đè lên nhau.":"This drawing is open in another tab, so this tab is a separate copy. They will not overwrite each other.",
 "Bố cục":"Layout","Ẩn hiện, tách rời, ghim các bảng":"Show, hide, float and dock panels","Xem trước":"Preview","Kéo để dời: thả vào mép màn hình hoặc cạnh bảng khác thì ghim, thả chỗ khác thì để rời. Giữ Alt để không ghim.":"Drag to move: drop on a screen edge or next to another panel to dock, anywhere else to float. Hold Alt to avoid docking.","Thu gọn bảng":"Collapse panel","Tách bảng ra rời":"Float panel","Ẩn bảng này":"Hide panel","Đã ẩn bảng {0}. Bấm Bố cục ở trên cùng để hiện lại.":"{0} panel hidden. Use Layout at the top to bring it back.","Tách rời":"Float","Khóa bố cục, khỏi kéo nhầm":"Lock layout","Về bố cục mặc định":"Reset layout","Quay lại bố cục trước":"Restore previous layout","Các bảng":"Panels","Kéo tên bảng":"Drag panel title","Dời bảng: thả vào mép để ghim, thả chỗ khác để rời":"Move the panel: drop on an edge to dock, elsewhere to float","Alt + kéo":"Alt + drag","Để rời, không ghim":"Float without docking","Kéo vạch giữa 2 bảng":"Drag panel divider","Chỉnh to nhỏ. Bấm đúp vạch: về cỡ tự động":"Resize. Double-click a divider for automatic size","Bấm đúp tên bảng":"Double-click title","Thu gọn, mở ra":"Collapse or expand",
@@ -1588,9 +1589,9 @@ $("b_mo").onclick=()=>{mo("d_mo");veGan()};
 async function veGan(){const G=$("gan");G.replaceChildren();await xongCu();let ds=[];try{ds=db?await kho("readonly",o=>o.getAll()):[]}catch{}
   const ban=await banBan();ds.sort((a,b)=>b.t-a.t);if(!ds.length){G.innerHTML=`<span class="mo">${L("Chưa có bản nào.")}</span>`;return}
   for(const s of ds){const b=document.createElement("div");b.className="b";b.innerHTML='<div class="hinh caro" role="button" tabindex="0"><canvas class="px"></canvas></div><b></b><div class="mo"></div><button></button>';b.querySelector("button").textContent=L("Xóa");
-    const c=b.querySelector("canvas");hinhNho(c,(k=>gop(k.fr[0].c,lopK(k.fr[0],k.lop),nhomK(k.fr[0],k.nhom)))(chuan({...s})),s.w,s.h);vuaO(c,s.w,s.h,106,84);b.querySelector("b").textContent=s.ten||L("(không tên)");
-    b.querySelector(".mo").textContent=(s.id===S.id?L("Đang mở · "):ban.has(s.id)?L("Đang mở ở tab khác · "):"")+L("{0} x {1}, {2} khung",s.w,s.h,s.fr.length);
-    const m=()=>{$("d_mo").close();if(s.id!==S.id)moBan({...s},{coSan:true})};
+    const c=b.querySelector("canvas");let nat=false;try{hinhNho(c,(k=>gop(k.fr[0].c,lopK(k.fr[0],k.lop),nhomK(k.fr[0],k.nhom)))(chuan({...s})),s.w,s.h);vuaO(c,s.w,s.h,106,84)}catch(e){nat=true;console.warn(e)}b.querySelector("b").textContent=s.ten||L("(không tên)");
+    b.querySelector(".mo").textContent=(s.id===S.id?L("Đang mở · "):ban.has(s.id)?L("Đang mở ở tab khác · "):"")+(nat?L("Bị hỏng, không mở được"):L("{0} x {1}, {2} khung",s.w,s.h,s.fr.length));
+    const m=()=>{if(nat)return;$("d_mo").close();if(s.id!==S.id)moBan({...s},{coSan:true})};
     const h=b.querySelector(".hinh");h.onclick=m;h.onkeydown=e=>{if(e.key==="Enter")m()};h.title=L("Bấm để mở");
     const x=b.querySelector("button");if(s.id===S.id||ban.has(s.id))x.hidden=true;x.onclick=async()=>{if(!x._hoi){x._hoi=1;x.textContent=L("Bấm lần nữa để xóa");return}await kho("readwrite",o=>o.delete(s.id));b.remove()};
     G.append(b)}}
@@ -1892,6 +1893,13 @@ function banMau(){const w=32,h=32,n=10,fr=[],m=["1a1c2c","257179","38b764","a7f0
     fr.push({d,ms:ms[i]})}
   const s=banMoi(w,h,fr,L("Thạch nhảy"));return s}
 
+/* Firefox nhân đôi tab, mở lại tab đã đóng: trình duyệt tự điền lại mọi ô nhập và báo như người dùng vừa sửa (từng ghi hỏng bản vẽ, đổi tên bản).
+   Người dùng chưa chạm vào trang thì bỏ qua, trả ô về giá trị đúng. */
+let daCham=false;const OGOC=new Map(),nhoO=()=>{for(const e of document.querySelectorAll("input,select"))if(e.type!=="file")OGOC.set(e,[e.value,e.checked])};nhoO();
+for(const k of["pointerdown","keydown","beforeinput","drop","paste"])addEventListener(k,e=>{if(e.isTrusted)daCham=true},{capture:true});
+for(const k of["input","change"])addEventListener(k,e=>{if(daCham||!e.isTrusted||e.target.type==="file")return;e.stopImmediatePropagation();const o=OGOC.get(e.target);if(o){if(e.target.type==="checkbox")e.target.checked=o[1];else e.target.value=o[0]}
+  if(S&&!document.body.inert){$("ten").value=S.ten;moi()}},{capture:true});
+
 /* ---------- mở trang ---------- */
 (async()=>{
   try{const n=JSON.parse(localStorage.getItem("pixelgif")||"{}");if(BANG[n.bang])bang=n.bang;if(n.luoi===false)luoi=false;TH.mo=!!n.thu;TH.n=[0,1,2].includes(n.thuN)?n.thuN:0;TH.to=!!n.thuTo;datDv(!!n.g60);if(Array.isArray(n.ls))LSM=n.ls.map(c=>hexU(String(c))).filter(c=>c!==null).slice(0,16);if(Array.isArray(n.gap))for(const e of document.querySelectorAll("#mau .gapm"))gapM(e,n.gap.includes(e.id));$("mokt").checked=!!n.mo;$("lech").checked=!!n.lech;if(["cu","mau","lop","khung","theo","tren"].includes(n.tab))TAB=n.tab;if(n.do)$("mokt_do").value=n.do}catch{}
@@ -1899,11 +1907,12 @@ function banMau(){const w=32,h=32,n=10,fr=[],m=["1a1c2c","257179","38b764","a7f0
   moThu(TH.mo);doiMan();S=banMoi(32,32);let cuoi=null;
   try{db=await Promise.race([moDB(),new Promise((_,l)=>setTimeout(l,4000))]);const hm=/^#moi=(\d+)x(\d+)-(\w+)$/.exec(location.hash),hb=/^#ban=(\w+)$/.exec(location.hash);
     if(hm&&sessionStorage.getItem("pixelgif_cuoi")===hm[3])sessionStorage.removeItem("pixelgif_cuoi"); // tab mới chép theo bộ nhớ của tab đã mở nó
-    if(hb){cuoi=await kho("readonly",o=>o.get(hb[1]));if(cuoi)nhoCuoi(hb[1]);doiCH()}
-    if(hm&&!sessionStorage.getItem("pixelgif_cuoi")){const c=v=>Math.max(1,Math.min(TOIDA,+v));S=banMoi(c(hm[1]),c(hm[2]))}else for(const id of new Set([sessionStorage.getItem("pixelgif_cuoi"),localStorage.getItem("pixelgif_cuoi")]))if(id&&!cuoi)cuoi=await kho("readonly",o=>o.get(id))}catch(e){tt("Không tự lưu được, nhớ bấm Lưu dự án")}
-  nap(cuoi||S);datMau(mau);chonCC("but");document.body.inert=false; // mở xong bản cũ mới cho bấm
-  requestAnimationFrame(nhip);
-})();
+    const doc=id=>Promise.race([kho("readonly",o=>o.get(id)),new Promise((_,l)=>setTimeout(()=>l(new Error("cho kho lau")),4000))]);
+    if(hb){cuoi=await doc(hb[1]);if(cuoi)nhoCuoi(hb[1]);doiCH()}
+    if(hm&&!sessionStorage.getItem("pixelgif_cuoi")){const c=v=>Math.max(1,Math.min(TOIDA,+v));S=banMoi(c(hm[1]),c(hm[2]))}else for(const id of new Set([sessionStorage.getItem("pixelgif_cuoi"),localStorage.getItem("pixelgif_cuoi")]))if(id&&!cuoi)cuoi=await doc(id)}catch(e){tt("Không tự lưu được, nhớ bấm Lưu dự án")}
+  try{nap(cuoi||S)}catch(e){console.error(e);S=banMoi(32,32);try{nap(S)}catch{}bao("Bản vẽ lần trước bị hỏng nên mở bản trống. Bản cũ vẫn nằm trong Mở, lấy ảnh.",1)}
+  for(const f of[()=>datMau(mau),()=>chonCC("but"),nhoO])thuLam(f);
+})().catch(e=>{console.error(e);if(!S)try{nap(banMoi(32,32))}catch{}}).finally(()=>{document.body.inert=false;requestAnimationFrame(nhip)}); // có lỗi gì cũng phải mở khóa trang, không được để đứng
 </script>
 </body>
 </html>
