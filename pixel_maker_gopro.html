@@ -154,8 +154,12 @@ body.dt .gapm h3 button{pointer-events:none;min-height:0}body.dt .gapm h3 button
 #khung{background:var(--bang);padding:8px 10px;overflow:auto}
 #khung>.hang{margin-bottom:7px}
 #dai{display:flex;gap:6px;overflow-x:auto;padding:3px 3px 6px;scrollbar-width:thin;scrollbar-color:var(--ke) transparent;touch-action:pan-x}
-.kh{flex:none;width:70px;border-radius:6px;background:var(--o);border:2px solid transparent;cursor:grab;position:relative;padding:3px;text-align:center;font-size:12px;color:var(--mo);font-variant-numeric:tabular-nums}
-#dai.g60 .kh{width:92px}
+.kh{flex:none;width:78px;border-radius:6px;background:var(--o);border:2px solid transparent;cursor:grab;position:relative;padding:3px;text-align:center;font-size:12px;color:var(--mo);font-variant-numeric:tabular-nums}
+.kh .nhan{display:flex;align-items:baseline;gap:3px;padding:1px 1px 0;line-height:17px;white-space:nowrap}
+.kh .nhan b{color:#fff;font-size:13px;margin-right:auto}
+.kh .nhan i{font-style:normal;font-weight:600;color:#6fc3ff}
+.kh .nhan u{text-decoration:none;font-size:10px;color:var(--mo)}
+.kh.on .nhan b{color:var(--vang)}
 .kh:hover{background:var(--o2)}
 .kh.on{border-color:var(--vang);color:var(--chu)}
 .kh .hinh{height:58px;display:grid;place-items:center;border-radius:3px;overflow:hidden;margin-bottom:2px;pointer-events:none}
@@ -1187,7 +1191,7 @@ function veDai(){const D=$("dai");
   while(D.children.length<S.fr.length){const k=document.createElement("div");k.className="kh";k.innerHTML='<div class="hinh caro"><canvas class="px"></canvas></div><span></span>';D.append(k)}
   S.fr.forEach((f,i)=>{const k=D.children[i],c=k.querySelector("canvas");
     const a=anh(f);if(k._d!==a||k._w!==S.w){hinhNho(c,a,S.w,S.h);vuaO(c,S.w,S.h,60,58);k._d=a;k._w=S.w}
-    k.lastChild.textContent=`${i+1} · ${soMs(f.ms)}`+(G60?" [s/60]":"");k.title=L("Khung {0}, hiện {1}. Kéo để đổi thứ tự. Giữ Ctrl hoặc Shift rồi bấm để chọn nhiều khung.",i+1,chuMs(f.ms))});
+    const o=(t,c)=>{const e=document.createElement(t);e.textContent=c;return e};k.lastChild.className="nhan";k.lastChild.replaceChildren(o("b",i+1),o("i",soMs(f.ms)),o("u",G60?"s/60":"ms"));k.title=L("Khung {0}, hiện {1}. Kéo để đổi thứ tự. Giữ Ctrl hoặc Shift rồi bấm để chọn nhiều khung.",i+1,chuMs(f.ms))});
   toKhung()}
 function toKhung(){const i=C.chay?C.i:S.i;[...$("dai").children].forEach((k,j)=>{k.classList.toggle("on",j===i);k.classList.toggle("cung",!C.chay&&CK.has(j))});const k=$("dai").children[i],D=$("dai");
   if(k&&(k.offsetLeft-D.offsetLeft<D.scrollLeft||k.offsetLeft-D.offsetLeft+k.offsetWidth>D.scrollLeft+D.clientWidth))D.scrollLeft=k.offsetLeft-D.offsetLeft-D.clientWidth/2+35}
