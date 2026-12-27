@@ -9,7 +9,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%}
-body{background:var(--nen);color:var(--chu);font:14px/1.4 "Segoe UI",system-ui,sans-serif;display:grid;grid-template:auto auto minmax(0,1fr) auto/156px minmax(0,1fr) 256px;grid-template-areas:"tren tren tren" "cu theo mau" "cu giua mau" "khung khung khung";height:100vh;overflow:hidden;user-select:none}
+body{background:var(--nen);color:var(--chu);font:14px/1.4 "Segoe UI",system-ui,sans-serif;display:grid;grid-template:auto auto minmax(0,1fr) auto/156px minmax(0,1fr) 256px;grid-template-areas:"tren tren tren" "cu theo phai" "cu giua phai" "khung khung phai";height:100vh;overflow:hidden;user-select:none}
 button,input,select{font:inherit;color:inherit}
 button{background:var(--o);border:1px solid transparent;border-radius:6px;padding:6px 11px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 button:hover{background:var(--o2)}
@@ -61,7 +61,30 @@ h3{font-size:13px;font-weight:600;margin:0 0 6px}
 #nhin button{padding:5px 9px}
 #nhin output{min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
 #toado{position:absolute;left:12px;bottom:12px;font-size:13px;color:var(--mo);background:#0e0f12cc;padding:2px 8px;border-radius:6px;font-variant-numeric:tabular-nums;pointer-events:none}
-#mau{grid-area:mau;background:var(--bang);border-left:1px solid var(--ke);padding:10px;overflow:auto}
+#phai{grid-area:phai;display:flex;flex-direction:column;min-height:0;background:var(--bang);border-left:1px solid var(--ke)}
+#mau{flex:1 1 0;min-height:0;padding:10px;overflow:auto}
+#lop{flex:none;border-top:1px solid var(--ke);padding:8px 10px}
+#lop .dau{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+#lop h3{margin:0}
+#l_ds{height:clamp(84px,17vh,150px);overflow:auto;border-radius:6px;background:#121317;padding:3px;scrollbar-width:thin;scrollbar-color:var(--ke) transparent}
+.lo{display:flex;align-items:center;gap:6px;height:36px;padding:2px 6px 2px 2px;border:1px solid transparent;border-radius:5px;cursor:pointer}
+.lo:hover{background:var(--o)}
+.lo.on{border-color:var(--vang);background:#332d17}
+.lo .mat{padding:4px;background:transparent;min-height:0}
+.lo .mat:hover{background:var(--o2)}
+.lo.an canvas,.lo.an .tn{opacity:.4}
+.lo .hinh{width:34px;height:28px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:3px}
+.lo .tn{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lo input.tn{background:transparent;border-color:transparent;padding:2px 4px;min-height:0}
+.lo input.tn:is(:hover,:focus){border-color:var(--ke);background:#121317}
+#lop .do{display:flex;align-items:center;gap:8px;margin:5px 0}
+#lop .do span{white-space:nowrap;flex:none}
+#lop .do input{flex:1;width:0}
+#khung label:has(#mokt:not(:checked))+#mokt_do{display:none}
+#lop .do output{width:38px;text-align:right}
+#l_nut{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+#l_nut button{grid-column:span 2;padding:4px 5px;font-size:13px}
+#l_nut button:nth-child(-n+2){grid-column:span 3}
 .caro{background:repeating-conic-gradient(#3f424b 0 25%,#50545f 0 50%) 0 0/12px 12px}
 #xem{height:118px;display:grid;place-items:center;border-radius:6px;overflow:hidden;margin-bottom:10px}
 canvas.px,img.px{image-rendering:pixelated}
@@ -107,6 +130,9 @@ dialog footer .mo{flex:1}
 .nh{margin-top:12px}
 .hai{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px}
 .khoxem{height:240px;border-radius:8px;display:grid;place-items:center;overflow:hidden}
+#x_kho{position:relative}
+#x_kho.nong{cursor:crosshair}
+#x_dn{position:absolute;border:2px solid #fff;outline:2px solid #000;pointer-events:none}
 .khoxem img,.khoxem canvas{max-width:100%;max-height:240px}
 .o1{display:inline-block;width:20px;height:20px;border-radius:4px;border:1px solid #fff5;vertical-align:middle}
 #gan{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:8px}
@@ -124,9 +150,10 @@ dialog footer .mo{flex:1}
 body.dt{grid-template:auto minmax(0,1fr) auto clamp(176px,31vh,270px) auto/minmax(0,1fr);grid-template-areas:"dau" "giua" "dc" "bang" "tab";height:100vh;height:100dvh;touch-action:manipulation}
 body.dt.gon{grid-template-rows:auto minmax(0,1fr) auto 0 auto}
 body:not(.dt) :is(#dtren,#dtab,#t_lech){display:none}
-body.dt :is(#tren,#cu,#theo,#mau,#khung){grid-area:bang;display:none;border:0;border-top:1px solid var(--ke);background:var(--bang);padding:10px;overflow:auto;align-content:flex-start}
+body.dt #phai{display:contents}
+body.dt :is(#tren,#cu,#theo,#mau,#khung,#lop){grid-area:bang;display:none;border:0;border-top:1px solid var(--ke);background:var(--bang);padding:10px;overflow:auto;align-content:flex-start}
 body.dt[data-tab=tren] #tren,body.dt[data-tab=theo] #theo{display:flex;flex-wrap:wrap}
-body.dt[data-tab=cu] #cu{display:block}
+body.dt[data-tab=cu] #cu,body.dt[data-tab=lop] #lop{display:block}
 body.dt[data-tab=mau] #mau{display:flex;flex-direction:column}
 body.dt #mau>*{flex:none}
 body.dt #mau>.mo,body.dt #dam{order:1}
@@ -143,7 +170,7 @@ body.dt input#dd::-webkit-slider-thumb{width:16px;height:30px;margin-top:-7px}
 body.dt #th_2{order:1;flex-wrap:wrap}
 body.dt :is(#th_1,#th_3){order:2}
 body.dt[data-tab=khung] #khung{display:flex;flex-direction:column}
-body.dt.gon :is(#tren,#cu,#theo,#mau,#khung){display:none}
+body.dt.gon :is(#tren,#cu,#theo,#mau,#khung,#lop){display:none}
 body.dt :is(button,select,input[type=text],input[type=number]){min-height:40px}
 body.dt :is(select,input[type=text],input[type=number]){font-size:16px}
 body.dt input[type=range]{height:36px}
@@ -155,7 +182,10 @@ body.dt>#dc{grid-area:dc;display:grid;grid-template-columns:repeat(9,1fr);gap:2p
 body.dt>#dc button{flex-direction:column;white-space:normal;gap:2px;padding:4px 0;font-size:10.5px;line-height:1.1;background:transparent;min-height:46px}
 body.dt>#dc button.on{background:#332d17}
 body.dt>#dc svg{width:21px;height:21px}
-#dtab{grid-area:tab;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:4px;background:#15161a;border-top:1px solid var(--ke)}
+body.dt #l_ds{height:auto;max-height:none}
+body.dt .lo{height:46px}
+body.dt .lo .mat{padding:8px}
+#dtab{grid-area:tab;display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding:4px;background:#15161a;border-top:1px solid var(--ke)}
 #dtab button{padding:4px 0;font-size:13px}
 body.dt #tren .cach,body.dt #xem{display:none}
 body.dt #tren #luu_tt{display:block;width:100%;text-align:left;order:9}
@@ -177,12 +207,13 @@ body.dt dialog{max-height:94vh;max-height:94dvh}
 body.dt dialog .luoi{grid-template-columns:repeat(auto-fill,38px)}
 @media(orientation:landscape) and (max-height:520px){
 body.dt{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 344px;grid-template-areas:"giua dau" "giua bang" "dc tab"}
+body.dt #dtab button{font-size:11px;padding-left:1px;padding-right:1px}
 body.dt.gon{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 344px;grid-template-areas:"dau dau" "giua giua" "dc tab"}}
 </style>
 </head>
 <body inert>
 <div id="dtren"><button id="b_an"></button></div>
-<div id="dtab"><button data-tab="cu">Nét vẽ</button><button data-tab="mau">Màu</button><button data-tab="khung">Khung</button><button data-tab="theo">Ảnh mẫu</button><button data-tab="tren">Bản vẽ</button></div>
+<div id="dtab"><button data-tab="cu">Nét vẽ</button><button data-tab="mau">Màu</button><button data-tab="lop">Lớp</button><button data-tab="khung">Khung</button><button data-tab="theo">Ảnh mẫu</button><button data-tab="tren">Bản vẽ</button></div>
 <div id="tren">
   <input type="text" id="ten" maxlength="60" aria-label="Tên bản vẽ" title="Tên bản vẽ, cũng là tên file khi xuất">
   <button id="b_moi">Bản mới</button>
@@ -243,7 +274,7 @@ body.dt.gon{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 344px;grid-templ
     <button id="th_du"></button>
   </div>
 </div>
-<input type="file" id="file_mau" multiple hidden accept="image/*,.gif">
+<input type="file" id="file_mau" multiple hidden accept="image/*,.gif,.cur,.ani,.ico">
 
 <div id="giua">
   <canvas id="cv"></canvas>
@@ -258,7 +289,7 @@ body.dt.gon{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 344px;grid-templ
   </div>
 </div>
 
-<div id="mau">
+<div id="phai"><div id="mau">
   <div id="xem" class="caro"><canvas class="px" id="xem_cv"></canvas></div>
   <div id="dang">
     <div class="to" id="mv_o" title="Bấm để chọn màu bất kỳ"><input type="color" id="mv" aria-label="Chọn màu bất kỳ"></div>
@@ -276,6 +307,12 @@ body.dt.gon{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 344px;grid-templ
   <section><h3>Đang có trong bản vẽ <span class="mo" id="so_mau"></span></h3><div class="luoi" id="l_co"></div>
     <button id="b_thay" style="width:100%;margin-top:8px">Thay một màu…</button></section>
 </div>
+<div id="lop">
+  <div class="dau"><h3>Lớp (layer)</h3><button id="l_them">Thêm lớp</button></div>
+  <div id="l_ds"></div>
+  <div class="do"><span class="mo">Độ dày lớp</span><input type="range" id="l_mo" min="5" max="100" step="5" aria-label="Độ dày lớp"><output id="l_mo_so" class="mo"></output></div>
+  <div id="l_nut"><button id="l_len">Lên trên</button><button id="l_xuong">Xuống dưới</button><button id="l_doi">Nhân đôi</button><button id="l_gop" title="Nhập lớp này vào lớp ngay bên dưới, ở mọi khung">Gộp xuống</button><button id="l_xoa">Xóa lớp</button></div>
+</div></div>
 
 <div id="khung">
   <div class="hang">
@@ -310,10 +347,10 @@ body.dt.gon{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 344px;grid-templ
 
 <dialog id="d_mo"><header>Mở, lấy ảnh</header><div class="than">
   <button class="chinh" id="o_file">Chọn file từ máy…</button>
-  <p class="mo">Nhận GIF, PNG, JPG và file dự án .pixelgif. Chọn nhiều ảnh thì mỗi ảnh thành một khung. Kéo thả file vào trang cũng được.</p>
+  <p class="mo">Nhận GIF, PNG, JPG, con trỏ .cur .ani và file dự án .pixelgif. Chọn nhiều ảnh thì mỗi ảnh thành một khung. Kéo thả file vào trang cũng được.</p>
   <h3 class="nh">Các bản đã tự lưu trong trình duyệt này</h3><div id="gan"></div></div>
   <footer><button data-dong>Đóng</button></footer></dialog>
-<input type="file" id="file" multiple hidden accept="image/*,.gif,.pixelgif,.json">
+<input type="file" id="file" multiple hidden accept="image/*,.gif,.cur,.ani,.ico,.pixelgif,.json">
 
 <dialog id="d_nhap"><header id="n_td">Biến ảnh thành pixel</header><div class="than hai">
   <div><div class="khoxem caro"><canvas class="px" id="n_cv"></canvas></div><p class="mo" id="n_tt"></p></div>
@@ -335,10 +372,11 @@ body.dt.gon{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 344px;grid-templ
   <footer><button data-dong>Thôi</button><button class="chinh" id="t_ok">Thay màu</button></footer></dialog>
 
 <dialog id="d_xuat"><header>Xuất</header><div class="than hai">
-  <div><div class="khoxem caro"><img class="px" id="x_img" alt="Xem trước file sẽ xuất"></div><p class="mo" id="x_tt"></p></div>
-  <div><h3>Loại file</h3><div class="hang" id="x_loai"><button data-k="gif">Ảnh động GIF</button><button data-k="png">PNG khung này</button><button data-k="zip">PNG mọi khung (zip)</button><button data-k="to">Tờ sprite PNG</button></div>
+  <div><div class="khoxem caro" id="x_kho"><img class="px" id="x_img" alt="Xem trước file sẽ xuất" draggable="false"><i id="x_dn" hidden></i></div><p class="mo" id="x_tt"></p></div>
+  <div><h3>Loại file</h3><div class="hang" id="x_loai"><button data-k="gif">Ảnh động GIF</button><button data-k="png">PNG khung này</button><button data-k="zip">PNG mọi khung (zip)</button><button data-k="to">Tờ sprite PNG</button><button data-k="cur">Con trỏ chuột .cur</button><button data-k="ani">Con trỏ động .ani</button></div>
     <div class="nh"><h3>Phóng to (không nhòe)</h3><div class="hang" id="x_phong"></div></div>
-    <div class="nh"><h3>Nền</h3><div class="hang" id="x_nen"><button data-k="ts">Trong suốt</button><button data-k="mau" style="position:relative;overflow:hidden">Màu <span class="o1" id="x_o"></span><input type="color" id="x_mn" value="#ffffff" aria-label="Màu nền" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer"></button></div></div>
+    <div class="nh" id="x_g_nong"><h3>Điểm bấm</h3><div class="hang"><label class="hang">Ngang <input type="number" id="x_nx" min="1"></label><label class="hang">Dọc <input type="number" id="x_ny" min="1"></label></div><p class="mo">Bấm vào ảnh xem trước để đặt đầu nhọn của con trỏ.</p></div>
+    <div class="nh" id="x_g_nen"><h3>Nền</h3><div class="hang" id="x_nen"><button data-k="ts">Trong suốt</button><button data-k="mau" style="position:relative;overflow:hidden">Màu <span class="o1" id="x_o"></span><input type="color" id="x_mn" value="#ffffff" aria-label="Màu nền" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer"></button></div></div>
     <div class="nh" id="x_g_lap"><h3>Lặp</h3><div class="hang" id="x_lap"><button data-k="mai">Lặp mãi</button><button data-k="mot">Chạy 1 lần</button></div></div>
     <div class="nh" id="x_g_cot"><h3>Số khung mỗi hàng</h3><input type="number" id="x_cot" min="1"></div></div></div>
   <footer><span class="mo" id="x_co"></span><button data-dong>Đóng</button><button class="chinh" id="x_ok">Lưu về máy</button></footer></dialog>
@@ -561,8 +599,8 @@ const EN={
 "Chạy thử":"Play","Dừng lại":"Stop","Khung {0}, hiện {1} ms. Kéo để đổi thứ tự.":"Frame {0}, shown for {1} ms. Drag to reorder.","{0} khung, {1} giây":"{0|frame|frames}, {1} s","Cỡ {0} x {1}":"Size {0} x {1}",
 "Bản vẽ mới":"New drawing","Cỡ (pixel)":"Size (pixels)","Tự nhập:":"Custom:","Rộng":"Width","Cao":"Height","Bản đang làm vẫn được giữ, bấm “Mở, lấy ảnh…” để quay lại.":"Your current drawing is kept. Click “Open / import…” to go back to it.","Mở bản mẫu":"Open the sample","Thôi":"Cancel","Tạo bản mới":"Create",
 "Nới hoặc cắt quanh hình":"Extend or crop the canvas","Phóng to, thu nhỏ cả hình":"Scale the picture","Cỡ mới:":"New size:","Đổi cỡ":"Resize","Hình giữ nguyên ở giữa, chỉ thêm hoặc bớt chỗ trống quanh nó.":"The picture stays centered; only the space around it changes.","Cả hình to hay nhỏ theo. Đẹp nhất khi gấp đôi hoặc giảm một nửa.":"The whole picture is scaled. Doubling or halving looks best.",
-"Mở, lấy ảnh":"Open / import","Chọn file từ máy…":"Choose files…","Nhận GIF, PNG, JPG và file dự án .pixelgif. Chọn nhiều ảnh thì mỗi ảnh thành một khung. Kéo thả file vào trang cũng được.":"Accepts GIF, PNG, JPG and .pixelgif project files. Choose several images and each becomes a frame. You can also drop files onto the page.","Các bản đã tự lưu trong trình duyệt này":"Drawings autosaved in this browser","Đóng":"Close","Chưa có bản nào.":"Nothing here yet.","Xóa":"Delete","Bấm lần nữa để xóa":"Click again to delete","(không tên)":"(untitled)","Đang mở · ":"Open now · ","{0} x {1}, {2} khung":"{0} x {1}, {2|frame|frames}","Bấm để mở":"Click to open",
-"Biến ảnh thành pixel":"Turn image into pixels","Mở GIF":"Open GIF","Biến {0} ảnh thành {0} khung":"Turn {0} images into {0} frames","Đưa vào":"Import as","Thêm khung vào bản đang vẽ":"Frames in current drawing","Làm mẫu để tô theo":"Reference to trace","Cỡ (cạnh dài, pixel)":"Size (long side, pixels)","Cạnh dài":"Long side","Số màu":"Number of colors","Thu nhỏ sắc cạnh (hợp ảnh vẽ, chữ)":"Sharp downscaling (good for drawings, text)","Chấm trộn màu cho chuyển màu êm":"Dither for smoother gradients","Dùng ảnh này":"Use this image","Thêm vào bản vẽ":"Add to drawing","Đặt làm mẫu":"Set as reference","Cỡ pixel gốc":"Original pixel size","Giữ nguyên":"Keep as is","Theo bảng màu đang chọn":"Selected palette",
+"Mở, lấy ảnh":"Open / import","Chọn file từ máy…":"Choose files…","Nhận GIF, PNG, JPG, con trỏ .cur .ani và file dự án .pixelgif. Chọn nhiều ảnh thì mỗi ảnh thành một khung. Kéo thả file vào trang cũng được.":"Accepts GIF, PNG, JPG, .cur and .ani cursors, and .pixelgif project files. Choose several images and each becomes a frame. You can also drop files onto the page.","Các bản đã tự lưu trong trình duyệt này":"Drawings autosaved in this browser","Đóng":"Close","Chưa có bản nào.":"Nothing here yet.","Xóa":"Delete","Bấm lần nữa để xóa":"Click again to delete","(không tên)":"(untitled)","Đang mở · ":"Open now · ","{0} x {1}, {2} khung":"{0} x {1}, {2|frame|frames}","Bấm để mở":"Click to open",
+"Biến ảnh thành pixel":"Turn image into pixels","Mở GIF":"Open GIF","Mở con trỏ":"Open cursor","File con trỏ này bị hỏng hoặc thuộc loại quá cũ, không đọc được.":"This cursor file is damaged or in a very old format and cannot be read.","Biến {0} ảnh thành {0} khung":"Turn {0} images into {0} frames","Đưa vào":"Import as","Thêm khung vào bản đang vẽ":"Frames in current drawing","Làm mẫu để tô theo":"Reference to trace","Cỡ (cạnh dài, pixel)":"Size (long side, pixels)","Cạnh dài":"Long side","Số màu":"Number of colors","Thu nhỏ sắc cạnh (hợp ảnh vẽ, chữ)":"Sharp downscaling (good for drawings, text)","Chấm trộn màu cho chuyển màu êm":"Dither for smoother gradients","Dùng ảnh này":"Use this image","Thêm vào bản vẽ":"Add to drawing","Đặt làm mẫu":"Set as reference","Cỡ pixel gốc":"Original pixel size","Giữ nguyên":"Keep as is","Theo bảng màu đang chọn":"Selected palette",
 "{0} x {1}, {2} khung, {3} màu.":"{0} x {1}, {2|frame|frames}, {3|color|colors}."," Ảnh gốc là pixel đã phóng {0} lần.":" The original is pixel art enlarged {0}x."," File quá nặng nên chỉ lấy phần đầu.":" The file is very large, so only the first part was loaded.",
 "Thay một màu bằng màu khác":"Replace one color with another","Màu cũ":"Old color","Màu mới":"New color","Màu bất kỳ":"Any color","Trong suốt":"Transparent","Thay trên mọi khung":"Replace in all frames","Thay màu":"Replace","Có {0} pixel màu này, trong {1} khung.":"{0|pixel|pixels} of this color, in {1|frame|frames}.","Đã thay màu.":"Color replaced.",
 "Xuất":"Export","Xem trước file sẽ xuất":"Preview of the exported file","Loại file":"File type","Ảnh động GIF":"Animated GIF","PNG khung này":"PNG, this frame","PNG mọi khung (zip)":"PNG, all frames (zip)","Tờ sprite PNG":"PNG sprite sheet","Phóng to (không nhòe)":"Enlarge (stays sharp)","Nền":"Background","Màu nền":"Background color","Lặp":"Loop","Lặp mãi":"Forever","Chạy 1 lần":"Play once","Số khung mỗi hàng":"Frames per row","Lưu về máy":"Download","Thả file vào đây để mở":"Drop files here to open",
@@ -572,11 +610,14 @@ const EN={
 "Kéo để dời ảnh mẫu, kéo ô vàng ở góc để phóng to thu nhỏ. Sang công cụ khác là mẫu nằm yên.":"Drag to move the reference, drag a yellow corner to scale it. It stays put while you use other tools.","Quét tới đâu, ô đó tự lấy màu của ảnh mẫu tại chỗ đó.":"Each pixel you brush takes the reference color at that spot.","Bấm vào ảnh mẫu để lấy màu tại chỗ đó.":"Click the reference image to pick the color there.",
 "Chèn ảnh mẫu trước đã.":"Add a reference image first.","Chỗ này trong suốt, không có màu để lấy.":"This spot is transparent, there is no color to pick.","Chưa chép gì. Khoanh một vùng rồi bấm Chép trước.":"Nothing copied yet. Select an area and click Copy first.","Khoanh một vùng trước đã, hoặc bấm Chọn hết.":"Select an area first, or click Select all.","Đã chép. Sang khung khác bấm Dán cũng được.":"Copied. You can paste it into another frame too.","Mã màu gồm 6 chữ số, ví dụ #ff8800.":"A color code has 6 digits, for example #ff8800.","Màu này đã có trong Màu của tôi.":"This color is already in My colors.","Phải còn ít nhất một khung.":"At least one frame must remain.","Mọi khung đã là {0} ms.":"All frames are already {0} ms.","Mọi khung giờ hiện {0} ms.":"All frames now show for {0} ms.","Mới có một khung. Bấm Nhân đôi, sửa khác đi một chút rồi chạy thử.":"There is only one frame. Click Duplicate, change it a little, then play.",
 "Đang tự lưu…":"Autosaving…","Đã tự lưu":"Autosaved","Không tự lưu được, nhớ bấm Lưu dự án":"Autosave failed, use Save project","Đã lưu “{0}” vào thư mục tải về của trình duyệt.":"Saved “{0}” to your browser's download folder.",
-"Mở được bản vẽ, nhưng ảnh mẫu trong file bị hỏng nên đã bỏ.":"The drawing opened, but its reference image was damaged and has been dropped.","File dự án bị hỏng, không đọc được.":"The project file is damaged and cannot be read.","Đây không phải file dự án của phần mềm này.":"This is not a Pixel GIF project file.","File dự án có cỡ không hợp lệ.":"The project file has an invalid size.","Cỡ phải từ 1 tới {0} pixel.":"Size must be between 1 and {0} pixels.","Không mở được “{0}”. Phần mềm nhận GIF, PNG, JPG và file .pixelgif.":"Could not open “{0}”. Pixel GIF accepts GIF, PNG, JPG and .pixelgif files.","Đã mở dự án.":"Project opened.","Đang đọc file…":"Reading file…","Không mở được file này.":"Could not open this file.","Đã thêm {0} khung.":"Added {0|frame|frames}.",
+"Mở được bản vẽ, nhưng ảnh mẫu trong file bị hỏng nên đã bỏ.":"The drawing opened, but its reference image was damaged and has been dropped.","File dự án bị hỏng, không đọc được.":"The project file is damaged and cannot be read.","Đây không phải file dự án của phần mềm này.":"This is not a Pixel GIF project file.","File dự án có cỡ không hợp lệ.":"The project file has an invalid size.","Cỡ phải từ 1 tới {0} pixel.":"Size must be between 1 and {0} pixels.","Không mở được “{0}”. Phần mềm nhận GIF, PNG, JPG, CUR, ANI và file .pixelgif.":"Could not open “{0}”. Pixel GIF accepts GIF, PNG, JPG, CUR, ANI and .pixelgif files.","Đã mở dự án.":"Project opened.","Đang đọc file…":"Reading file…","Không mở được file này.":"Could not open this file.","Đã thêm {0} khung.":"Added {0|frame|frames}.",
 "File GIF bị hỏng hoặc tải thiếu.":"The GIF file is damaged or incomplete.","Đây không phải file GIF.":"This is not a GIF file.","File GIF bị hỏng.":"The GIF file is damaged.","File GIF này không có khung hình nào.":"This GIF file has no frames.",
 "Không có gì để tô: mẫu không nằm trong khung, hoặc đã tô rồi.":"Nothing to fill: the reference is outside the canvas, or it is already filled.","Đã tô {0} khung theo mẫu.":"Filled {0|frame|frames} from the reference.","Đã tô theo mẫu. Không ưng thì bấm Hoàn tác.":"Filled from the reference. Click Undo if you don't like it.","Mẫu có {0} khung, mỗi khung mẫu ứng với một khung vẽ.":"The reference has {0} frames, one for each drawing frame.","Đã đặt ảnh mẫu. Quét bút để tô theo, hoặc bấm Tự tô.":"Reference set. Brush to trace it, or click Auto-fill.","Tự tô vùng chọn":"Auto-fill selection","Tự tô khung này":"Auto-fill this frame","Tự tô cả {0} khung":"Auto-fill all {0} frames","Tô vùng này ở cả {0} khung":"Fill this area in all {0} frames","Thêm cho đủ {0} khung":"Add frames up to {0}","Đã bỏ ảnh mẫu. Bấm Hoàn tác để lấy lại.":"Reference removed. Click Undo to get it back.",
 "Nét vẽ":"Brush","Khung":"Frames","Ẩn bảng":"Hide panel","Hiện bảng":"Show panel","Vẽ lệch lên trên ngón tay":"Draw above my fingertip","Thẳng":"Line","Tròn":"Ellipse","Chọn":"Select","Dời":"Pan","Khối":"Rect","Hút màu":"Pick",
 "Chạm hoặc kéo để vẽ. Hai ngón: phóng to, dời hình.":"Tap or drag to draw. Two fingers zoom and move.","Chạm hoặc kéo để xóa thành trong suốt.":"Tap or drag to erase to transparent.","Giữ ngón tay để xem vùng sẽ đổi màu, nhấc tay là đổ.":"Hold to preview the area, lift to fill.","Kéo tới pixel cần lấy màu, nhấc tay là lấy.":"Drag to a pixel, lift to pick its color.","Kéo trên ảnh mẫu tới chỗ cần lấy màu, nhấc tay là lấy.":"Drag over the reference, lift to pick the color.","Máy này không tự lưu được khi mở kiểu này. Vẽ xong nhớ vào Bản vẽ, bấm Lưu dự án.":"Autosave does not work when opened this way. When done, go to Drawing and tap Save project.",
+"Lớp (layer)":"Layers","Lớp":"Layers","Lớp {0}":"Layer {0}","{0} (2)":"{0} (2)","Thêm lớp":"Add layer","Độ dày lớp":"Opacity","Lên trên":"Move up","Xuống dưới":"Move down","Gộp xuống":"Merge","Xóa lớp":"Delete","Nhập lớp này vào lớp ngay bên dưới, ở mọi khung":"Merge into the layer below, in every frame","Ẩn lớp này":"Hide this layer","Hiện lớp này":"Show this layer","Bấm để đổi tên":"Click to rename","Tên lớp":"Layer name",
+"Lớp này đang ẩn. Bấm hình con mắt để hiện lớp rồi hãy vẽ.":"This layer is hidden. Click the eye to show it before drawing.","Đã xóa lớp ở mọi khung. Bấm Hoàn tác để lấy lại.":"Layer deleted in every frame. Click Undo to bring it back.","Hiện cả hai lớp lên rồi hãy gộp.":"Show both layers before merging.",
+"Con trỏ chuột .cur":"Mouse cursor .cur","Con trỏ động .ani":"Animated cursor .ani","Điểm bấm":"Hotspot","Ngang":"X","Dọc":"Y","Bấm vào ảnh xem trước để đặt đầu nhọn của con trỏ.":"Click the preview to set the cursor's pointing tip.","Con trỏ {0} x {0}, {1} khung.":"Cursor {0} x {0}, {1|frame|frames}.","Con trỏ {0} x {0}, lấy khung {1}.":"Cursor {0} x {0}, from frame {1}."," Windows thường hiện con trỏ cỡ 32 x 32.":" Windows usually shows cursors at 32 x 32.",
 "Vòng màu":"Color wheel","Vòng ngoài: chọn màu. Tam giác: đậm, nhạt.":"Ring: hue. Triangle: light and dark.","Độ dày màu":"Opacity"," GIF không giữ được màu trong mờ: ô dày từ 50% thành đặc, mỏng hơn thì mất. Muốn giữ thì chọn nền Màu, hoặc xuất PNG.":" GIF can't keep see-through colors: pixels at 50% or more become solid, thinner ones disappear. To keep them, choose a background Color or export PNG.","Khung kéo góc":"Frame","Khoanh tự do":"Freehand","Kéo vòng quanh phần cần chọn, nhấc ra là xong. Kéo bên trong để dời.":"Draw around the part you want, then release. Drag inside to move it.","Màu trong mờ, thấy lớp dưới. PNG giữ nguyên; GIF thì mỗi ô chỉ đặc hoặc trong suốt.":"See-through color. PNG keeps it; in a GIF each pixel is either solid or transparent.",
 "Bản vẽ":"Drawing","Thạch nhảy":"Bouncing slime"
 };
@@ -612,18 +653,34 @@ let S,H=[],hi=0;            // H: các bước để hoàn tác, chép nông vì
 let cu="but",mau=hexU("ff004d"),V=null;       // V: vùng đang chọn {x,y,w,h,px,nen}
 let bang=0,clip=null;
 const kh=()=>S.fr[S.i],rong=()=>new Uint32Array(S.w*S.h);
+/* lớp: S.lop = [{so,ten,hien,mo}] từ dưới lên, S.l = lớp đang vẽ. Mỗi khung giữ c = [mảng pixel của từng lớp];
+   f.d = lớp đang vẽ của khung đó, anh(f) = các lớp đang hiện chồng lại (để xem, xuất) */
+class Kh{constructor(c,ms){this.c=c;this.ms=ms}get d(){return this.c[S.l]}set d(v){this.c[S.l]=v}
+  sao(){const k=new Kh([...this.c],this.ms);k._a=this._a;k._k=this._k;return k}}
+const TOILOP=20,lopMoi=so=>({so,ten:"",hien:true,mo:100}),tenLop=o=>o.ten||L("Lớp {0}",o.so);
+const khMoi=(d,ms)=>new Kh(S.lop.map((_,i)=>i===S.l?d:rongC()),ms);
+let _r=null;const rongC=()=>_r&&_r.length===S.w*S.h?_r:_r=rong(); // khung trống dùng chung một mảng, không bao giờ bị sửa tại chỗ
+function gop(c,lop){const T=[];lop.forEach((o,i)=>{if(o.hien)T.push([c[i],o.mo])});
+  if(T.length===1&&T[0][1]>=100)return T[0][0];const ra=new Uint32Array(c[0].length);
+  for(const[d,mo]of T)for(let i=0;i<d.length;i++){let v=d[i];if(!v)continue;if(mo<100){v=(v&0xffffff|Math.round((v>>>24)*mo/100)<<24)>>>0;if(!(v>>>24))continue}ra[i]=chong(ra[i],v)}
+  return ra}
+function anh(f){if(K&&K.d&&f===kh())return gop(f.c,S.lop); // đang kéo nét thì mảng còn đổi, không nhớ lại
+  const k=S.lop.map(o=>o.hien?o.mo:0).join();if(!f._a||f._k.k!==k||f._k.c.length!==f.c.length||f._k.c.some((d,i)=>d!==f.c[i])){f._a=gop(f.c,S.lop);f._k={k,c:[...f.c]}}return f._a}
+const lopAn=()=>!S.lop[S.l].hien&&(bao("Lớp này đang ẩn. Bấm hình con mắt để hiện lớp rồi hãy vẽ."),true);
+function chuan(s){if(!s.lop||!s.lop.length)s.lop=[lopMoi(1)];s.lop=s.lop.map(o=>({...o}));s.l=Math.max(0,Math.min(s.lop.length-1,s.l|0)); // bản lưu cũ chưa có lớp
+  s.fr=s.fr.map(f=>f instanceof Kh?f:new Kh(f.c||[f.d],f.ms));return s}
 const maMoi=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const anhBuoc=()=>({tc:S.tc||null,w:S.w,h:S.h,i:S.i,fr:S.fr.map(f=>({d:f.d,ms:f.ms})),toi:[...S.toi]});
+const anhBuoc=()=>({tc:S.tc||null,w:S.w,h:S.h,i:S.i,l:S.l,lop:S.lop.map(o=>({...o})),fr:S.fr.map(f=>f.sao()),toi:[...S.toi]});
 function ghi(){ // ghi 1 bước
   H.length=hi+1;H.push(anhBuoc());hi++;
-  const nang=()=>{const s=new Set();let n=0;for(const b of H)for(const f of b.fr)if(!s.has(f.d)){s.add(f.d);n+=f.d.length*4}return n};
+  const nang=()=>{const s=new Set();let n=0;for(const b of H)for(const f of b.fr)for(const d of f.c)if(!s.has(d)){s.add(d);n+=d.length*4}return n};
   while(H.length>2&&(H.length>150||nang()>4e8)){H.shift();hi--}
   moi();henLuu();
 }
 function veBuoc(k){if(k<0||k>=H.length)return;dung();hi=k;const b=H[k],doi=b.w!==S.w||b.h!==S.h;
-  S.w=b.w;S.h=b.h;S.i=b.i;S.fr=b.fr.map(f=>({...f}));S.toi=[...b.toi];S.tc=b.tc&&S.tc?{...b.tc,mo:S.tc.mo,hien:S.tc.hien,tren:S.tc.tren,so:S.tc.so}:b.tc;V=null;if(doi)giua();moi();henLuu()}
-function nap(s){dung();S=s;V=null;S.i=Math.min(S.i||0,S.fr.length-1);H=[anhBuoc()];hi=0;$("ten").value=S.ten;giua();moi()}
-const banMoi=(w,h,fr,ten)=>({id:maMoi(),ten:ten||L("Bản vẽ"),w,h,i:0,fr:fr||[{d:new Uint32Array(w*h),ms:100}],toi:[],tc:null});
+  S.w=b.w;S.h=b.h;S.i=b.i;const so=S.lop[S.l].so,cl=b.lop.findIndex(o=>o.so===so);S.lop=b.lop.map(o=>({...o}));S.l=cl<0?b.l:cl;S.fr=b.fr.map(f=>f.sao());S.toi=[...b.toi];S.tc=b.tc&&S.tc?{...b.tc,mo:S.tc.mo,hien:S.tc.hien,tren:S.tc.tren,so:S.tc.so}:b.tc;V=null;if(doi)giua();moi();henLuu()}
+function nap(s){dung();S=chuan(s);V=null;S.i=Math.min(S.i||0,S.fr.length-1);H=[anhBuoc()];hi=0;$("ten").value=S.ten;giua();moi()}
+const banMoi=(w,h,fr,ten)=>chuan({id:maMoi(),ten:ten||L("Bản vẽ"),w,h,i:0,fr:fr||[{d:new Uint32Array(w*h),ms:100}],toi:[],tc:null});
 
 /* ---------- khung vẽ ---------- */
 const cv=$("cv"),cx=cv.getContext("2d"),tam=document.createElement("canvas"),tx=tam.getContext("2d");
@@ -648,15 +705,15 @@ function veThat(){
   cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);
   if(!gach){const c=document.createElement("canvas"),n=Math.round(8*dpr());c.width=c.height=n*2;const g=c.getContext("2d");g.fillStyle="#50545f";g.fillRect(0,0,2*n,2*n);g.fillStyle="#3f424b";g.fillRect(0,0,n,n);g.fillRect(n,n,n,n);gach=cx.createPattern(c,"repeat")}
   cx.save();cx.translate(x,y);cx.fillStyle=gach;cx.fillRect(0,0,w,h);cx.imageSmoothingEnabled=false;
-  const f=C.chay?C.i:S.i,d=S.fr[f].d;
+  const f=C.chay?C.i:S.i,d=anh(S.fr[f]);
   const mo=!C.chay&&$("mokt").checked&&f>0,kin=mo&&!d.includes(0);
-  const veMo=()=>{cx.globalAlpha=+$("mokt_do").value/100;cx.drawImage(anhTam(S.fr[f-1].d),0,0,w,h);cx.globalAlpha=1};
+  const veMo=()=>{cx.globalAlpha=+$("mokt_do").value/100;cx.drawImage(anhTam(anh(S.fr[f-1])),0,0,w,h);cx.globalAlpha=1};
   const t=!C.chay&&S.tc&&(S.tc.hien||cu==="doim")?S.tc:null;if(t&&!t.tren)veMauTheo(t,w,h,z);
   if(mo&&!kin)veMo();
   cx.drawImage(anhTam(d),0,0,w,h);
   if(kin)veMo();
   if(t&&t.tren)veMauTheo(t,w,h,z);
-  if(xemTo&&S.tc&&!C.chay)cx.drawImage(anhTam(ketTo(S.i)),0,0,w,h);
+  if(xemTo&&S.tc&&!C.chay)cx.drawImage(anhTam(gop(kh().c.map((c,i)=>i===S.l?ketTo(S.i):c),S.lop)),0,0,w,h);
   if(!C.chay)veTruoc(z);
   if(luoi&&z>=6&&!C.chay){const k=(b,m)=>{cx.strokeStyle=m;cx.lineWidth=1;cx.beginPath();
       for(let i=b;i<S.w;i+=b){cx.moveTo(i*z+.5,0);cx.lineTo(i*z+.5,h)}for(let i=b;i<S.h;i+=b){cx.moveTo(0,i*z+.5);cx.lineTo(w,i*z+.5)}cx.stroke()};
@@ -746,7 +803,7 @@ function veTruoc(z){ // rê chuột thấy trước
   }else if(cu==="do"){const d=kh().d,k=re.y*S.w+re.x,kk=[$("het").checked,$("dx_n").checked,$("dx_d").checked].join();
     if(nhoDo.d!==d||nhoDo.k!==k||nhoDo.kk!==kk)nhoDo={d,k,kk,v:vungDo(d,re.x,re.y)};
     cx.globalAlpha=.75;const p=new Uint32Array(S.w*S.h);for(const i of nhoDo.v)p[i]=nhat(mau);cx.drawImage(anhTam(p),0,0,S.w*z,S.h*z);cx.globalAlpha=1;
-  }else if(cu==="lay"||cu==="laym"){const c=(cu==="laym"?toTu(S.i):kh().d)[re.y*S.w+re.x];cx.strokeStyle="#000";cx.lineWidth=3;cx.strokeRect(re.x*z,re.y*z,z,z);cx.strokeStyle="#fff";cx.lineWidth=1;cx.strokeRect(re.x*z,re.y*z,z,z);
+  }else if(cu==="lay"||cu==="laym"){const c=(cu==="laym"?toTu(S.i):anh(kh()))[re.y*S.w+re.x];cx.strokeStyle="#000";cx.lineWidth=3;cx.strokeRect(re.x*z,re.y*z,z,z);cx.strokeStyle="#fff";cx.lineWidth=1;cx.strokeRect(re.x*z,re.y*z,z,z);
     const k=Math.round(26*dpr());cx.fillStyle=c?uHex(c):gach;cx.fillRect(re.x*z+z+8,re.y*z-k-4,k,k);cx.strokeRect(re.x*z+z+8,re.y*z-k-4,k,k)}
 }
 const trong=p=>p.x>=0&&p.y>=0&&p.x<S.w&&p.y<S.h;
@@ -764,10 +821,10 @@ const keoTrong=p=>[Math.max(0,Math.min(S.w,p.x)),Math.max(0,Math.min(S.h,p.y))];
 const lechY=e=>e.pointerType==="touch"&&cu!=="doim"&&$("lech").checked?46:0;
 function diem(e){const r=cv.getBoundingClientRect(),k=cv.width/r.width;return{x:Math.floor(((e.clientX-r.left)*k-N.x)/N.z),y:Math.floor(((e.clientY-r.top-lechY(e))*k-N.y)/N.z)}}
 let K=null; // thao tác đang kéo
-function doMau(p){if(!trong(p))return;const d=kh().d.slice();let doi=false;for(const i of vungDo(d,p.x,p.y)){const c=phu(d[i],mau);if(d[i]!==c){d[i]=c;doi=true}}if(doi){kh().d=d;ghi()}}
+function doMau(p){if(!trong(p)||lopAn())return;const d=kh().d.slice();let doi=false;for(const i of vungDo(d,p.x,p.y)){const c=phu(d[i],mau);if(d[i]!==c){d[i]=c;doi=true}}if(doi){kh().d=d;ghi()}}
 const mauNet=()=>K.k==="tay"?0:K.k==="tom"?K.t:mau;
 function diemLe(e){const r=cv.getBoundingClientRect(),k=cv.width/r.width;return{x:((e.clientX-r.left)*k-N.x)/N.z,y:((e.clientY-r.top)*k-N.y)/N.z}}
-function layMau(p){const o=p.y*S.w+p.x,m=S.tc&&S.tc.hien;let c=trong(p)&&(cu==="laym"?toTu(S.i)[o]:kh().d[o]);if(!c&&m&&trong(p))c=toTu(S.i)[o];if(c)datMau(c);else bao("Chỗ này trong suốt, không có màu để lấy.")}
+function layMau(p){const o=p.y*S.w+p.x,m=S.tc&&S.tc.hien;let c=trong(p)&&(cu==="laym"?toTu(S.i)[o]:anh(kh())[o]);if(!c&&m&&trong(p))c=toTu(S.i)[o];if(c)datMau(c);else bao("Chỗ này trong suốt, không có màu để lấy.")}
 let cach=false;
 /* hai ngón: phóng to, dời. NG = các ngón đang chạm, G = lúc bắt đầu chụm; còn ngón nào chưa nhấc thì chưa vẽ lại */
 const NG=new Map();let G=null;
@@ -796,10 +853,10 @@ const batDau=e=>{
   if(cu==="do")return doMau(p);
   if(cu==="chon"){
     const n=gocV(e);if(n>=0){K={k:"goc",n,v:V,P:dinhV()};return}
-    if(trongV(p)){K={k:"doi",p,x:V.x,y:V.y};return}
+    if(trongV(p)){if(lopAn())return;K={k:"doi",p,x:V.x,y:V.y};return}
     if(kieuV==="tudo"){K={k:"tudo",v:V,ds:[keoTrong(diemV(e))]};V=null;return ve()}
     K={k:"khoanh",p,v:V};V=null;ve();return}
-  const goc=kh().d,d=goc.slice();kh().d=d;K={k:cu,p,q:p,goc,d};
+  if(lopAn())return;const goc=kh().d,d=goc.slice();kh().d=d;K={k:cu,p,q:p,goc,d};
   if(K.k==="tom")K.t=toTu(S.i);
   if(cu==="but"||cu==="tay"||cu==="tom")cham(d,p.x,p.y,mauNet());else hinh(d,cu,p,p,mau);
   ve()};
@@ -843,10 +900,12 @@ cv.addEventListener("wheel",e=>{e.preventDefault();const r=cv.getBoundingClientR
 function nhac(){if(V.px)return;const d=kh().d,px=new Uint32Array(V.w*V.h),nen=d.slice();
   for(let y=0;y<V.h;y++)for(let x=0;x<V.w;x++){const X=V.x+x,Y=V.y+y;if(X<0||Y<0||X>=S.w||Y>=S.h||V.m&&!V.m[y*V.w+x])continue;px[y*V.w+x]=d[Y*S.w+X];nen[Y*S.w+X]=0}V.px=px;V.nen=nen}
 function dan(d,px,w,h,X,Y){for(let y=0;y<h;y++)for(let x=0;x<w;x++){const c=px[y*w+x],a=X+x,b=Y+y;if(c&&a>=0&&b>=0&&a<S.w&&b<S.h)d[b*S.w+a]=chong(d[b*S.w+a],c)}}
+const huyV=()=>{if(V)V={...V,px:null,nen:null}}; // giữ khung chọn, thôi cầm hình của lớp cũ
 function ghepV(){const d=V.nen.slice();dan(d,V.px,V.w,V.h,V.x,V.y);kh().d=d}
 function lamVung(v){dung();
   if(v==="het"){chonCC("chon");V={x:0,y:0,w:S.w,h:S.h};veTheo();return ve()}
   if(v==="bo"){V=null;veTheo();return ve()}
+  if(v!=="chep"&&lopAn())return;
   if(v==="dan"){if(!clip)return bao("Chưa chép gì. Khoanh một vùng rồi bấm Chép trước.");chonCC("chon");
     V={x:Math.max(0,Math.min(clip.x,S.w-1)),y:Math.max(0,Math.min(clip.y,S.h-1)),w:clip.w,h:clip.h,m:clip.m,P:clip.P,td:clip.td,px:clip.px,nen:kh().d};ghepV();return ghi()}
   if(!V)return bao("Khoanh một vùng trước đã, hoặc bấm Chọn hết.");
@@ -901,7 +960,7 @@ function oMau(el,ds,chon,bam){el.replaceChildren(...ds.map(c=>{const b=document.
 function damNhat(u){const r=u&255,g=u>>8&255,b=u>>16&255; // đậm ngả lạnh, nhạt ngả ấm cho giống cách tô bóng pixel art
   return[-.6,-.4,-.2,0,.2,.4,.6,.8].map(t=>{const d=t<0?[24,14,48]:[255,250,225],k=Math.abs(t),m=(a,i)=>Math.round(a+(d[i]-a)*k);return(0xff000000|m(b,2)<<16|m(g,1)<<8|m(r,0))>>>0})}
 let mauCo=[],khoaCo="";
-function demCo(){const m=GIF.demMau(S.fr.map(f=>f.d));const g=new Map();for(const[c,n]of m){const k=(c|0xff000000)>>>0;g.set(k,(g.get(k)||0)+n)}mauCo=[...g].sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
+function demCo(){const m=GIF.demMau(S.fr.flatMap(f=>f.c));const g=new Map();for(const[c,n]of m){const k=(c|0xff000000)>>>0;g.set(k,(g.get(k)||0)+n)}mauCo=[...g].sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
 function veMau(){oMau($("dam"),damNhat(mau),mau,datMau);oMau($("l_bm"),BANG[bang].m,mau,datMau);
   $("s_toi").hidden=!S.toi.length;oMau($("l_toi"),S.toi,mau,datMau);
   oMau($("l_co"),mauCo.slice(0,64),mau,datMau);$("so_mau").textContent=mauCo.length?`(${mauCo.length})`:L("(chưa có)");$("b_thay").disabled=!mauCo.length}
@@ -918,15 +977,15 @@ function veDai(){const D=$("dai");
   while(D.children.length>S.fr.length)D.lastChild.remove();
   while(D.children.length<S.fr.length){const k=document.createElement("div");k.className="kh";k.innerHTML='<div class="hinh caro"><canvas class="px"></canvas></div><span></span>';D.append(k)}
   S.fr.forEach((f,i)=>{const k=D.children[i],c=k.querySelector("canvas");
-    if(k._d!==f.d||k._w!==S.w){hinhNho(c,f.d,S.w,S.h);vuaO(c,S.w,S.h,60,58);k._d=f.d;k._w=S.w}
+    const a=anh(f);if(k._d!==a||k._w!==S.w){hinhNho(c,a,S.w,S.h);vuaO(c,S.w,S.h,60,58);k._d=a;k._w=S.w}
     k.lastChild.textContent=`${i+1} · ${f.ms}`;k.title=L("Khung {0}, hiện {1} ms. Kéo để đổi thứ tự.",i+1,f.ms)});
   toKhung()}
 function toKhung(){const i=C.chay?C.i:S.i;[...$("dai").children].forEach((k,j)=>k.classList.toggle("on",j===i));const k=$("dai").children[i],D=$("dai");
   if(k&&(k.offsetLeft-D.offsetLeft<D.scrollLeft||k.offsetLeft-D.offsetLeft+k.offsetWidth>D.scrollLeft+D.clientWidth))D.scrollLeft=k.offsetLeft-D.offsetLeft-D.clientWidth/2+35}
 function sang(i){dung();S.i=Math.max(0,Math.min(S.fr.length-1,i));V=null;moi()}
-const chen=(i,d,ms)=>{dung();S.fr.splice(i,0,{d,ms});S.i=i;V=null;ghi()};
-$("k_them").onclick=()=>chen(S.i+1,rong(),kh().ms);
-$("k_doi").onclick=()=>chen(S.i+1,kh().d,kh().ms);
+const chen=(i,f)=>{dung();S.fr.splice(i,0,f);S.i=i;V=null;ghi()};
+$("k_them").onclick=()=>chen(S.i+1,khMoi(rongC(),kh().ms));
+$("k_doi").onclick=()=>{dung();chen(S.i+1,kh().sao())};
 $("k_xoa").onclick=()=>{dung();if(S.fr.length<2)return bao("Phải còn ít nhất một khung.");S.fr.splice(S.i,1);S.i=Math.min(S.i,S.fr.length-1);V=null;ghi()};
 function doiCho(a,b){if(b<0||b>=S.fr.length||a===b)return;dung();const[f]=S.fr.splice(a,1);S.fr.splice(b,0,f);S.i=b;V=null;ghi()}
 $("k_trai").onclick=()=>doiCho(S.i,S.i-1);$("k_phai").onclick=()=>doiCho(S.i,S.i+1);
@@ -944,12 +1003,35 @@ addEventListener("pointerup",()=>{const k=KK;KK=null;if(!k)return;for(const x of
 addEventListener("pointercancel",()=>{KK=null;for(const x of $("dai").children)x.classList.remove("truoc","sau","keo")});
 $("dai").addEventListener("wheel",e=>{if(e.deltaY){$("dai").scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 
+/* ---------- lớp ---------- */
+const MAT={true:'<svg viewBox="0 0 20 20"><path d="M2 10c4-6 12-6 16 0-4 6-12 6-16 0z"/><circle cx="10" cy="10" r="2.500"/></svg>',false:'<svg viewBox="0 0 20 20"><path d="M2 10c4-6 12-6 16 0-4 6-12 6-16 0zM4 17 16 3"/></svg>'};
+function veLop(){const o=S.lop[S.l],D=$("l_ds"),cuon=D.scrollTop;
+  D.replaceChildren(...S.lop.map((o,i)=>{const e=document.createElement("div");e.className="lo"+(i===S.l?" on":"")+(o.hien?"":" an");
+    const m=document.createElement("button");m.className="mat";m.innerHTML=MAT[o.hien];m.title=L(o.hien?"Ẩn lớp này":"Hiện lớp này");m.setAttribute("aria-label",m.title);m.onclick=ev=>{ev.stopPropagation();dung();S.lop[i]={...o,hien:!o.hien};huyV();ghi()};
+    const h=document.createElement("div");h.className="hinh caro";const c=document.createElement("canvas");c.className="px";hinhNho(c,kh().c[i],S.w,S.h);vuaO(c,S.w,S.h,34,28);h.append(c);
+    let n;if(i===S.l){n=document.createElement("input");n.type="text";n.maxLength=40;n.value=tenLop(o);n.title=L("Bấm để đổi tên");n.setAttribute("aria-label",L("Tên lớp"));
+      n.onchange=()=>{const t=n.value.trim();if(t!==tenLop(o)){dung();S.lop[i]={...o,ten:t};ghi()}};n.onkeydown=ev=>{if(ev.key==="Enter")n.blur()}}
+    else{n=document.createElement("span");n.textContent=tenLop(o)}
+    n.classList.add("tn");e.append(m,h,n);e.onclick=()=>{if(i!==S.l)chonLop(i)};return e}).reverse());
+  D.scrollTop=cuon;D.querySelector(".on").scrollIntoView({block:"nearest"});
+  $("l_mo").value=o.mo;$("l_mo_so").textContent=o.mo+"%";$("l_them").disabled=$("l_doi").disabled=S.lop.length>=TOILOP;$("l_xoa").disabled=S.lop.length<2;$("l_len").disabled=S.l>=S.lop.length-1;$("l_xuong").disabled=$("l_gop").disabled=S.l<1}
+function chonLop(i){dung();S.l=i;huyV();moi();henLuu()}
+const soLop=()=>Math.max(...S.lop.map(o=>o.so))+1;
+$("l_them").onclick=()=>{dung();huyV();S.lop.splice(S.l+1,0,lopMoi(soLop()));for(const f of S.fr)f.c.splice(S.l+1,0,rongC());S.l++;ghi()};
+$("l_doi").onclick=()=>{dung();huyV();const o=S.lop[S.l];S.lop.splice(S.l+1,0,{...o,so:soLop(),ten:o.ten&&L("{0} (2)",o.ten).slice(0,40)});for(const f of S.fr)f.c.splice(S.l+1,0,f.c[S.l]);S.l++;ghi()};
+$("l_xoa").onclick=()=>{if(S.lop.length<2)return;dung();huyV();S.lop.splice(S.l,1);for(const f of S.fr)f.c.splice(S.l,1);S.l=Math.max(0,S.l-1);ghi();bao("Đã xóa lớp ở mọi khung. Bấm Hoàn tác để lấy lại.")};
+function doiLop(t){const a=S.l,b=a+t;if(b<0||b>=S.lop.length)return;dung();huyV();const d=m=>{[m[a],m[b]]=[m[b],m[a]]};d(S.lop);for(const f of S.fr)d(f.c);S.l=b;ghi()}
+$("l_len").onclick=()=>doiLop(1);$("l_xuong").onclick=()=>doiLop(-1);
+$("l_gop").onclick=()=>{const l=S.l;if(l<1)return;const a=S.lop[l-1],b=S.lop[l];if(!a.hien||!b.hien)return bao("Hiện cả hai lớp lên rồi hãy gộp.");dung();huyV();
+  for(const f of S.fr)f.c.splice(l-1,2,gop([f.c[l-1],f.c[l]],[a,b]));S.lop.splice(l-1,2,{...a,mo:100});S.l=l-1;ghi()};
+$("l_mo").oninput=e=>{if(K)dung();S.lop[S.l]={...S.lop[S.l],mo:+e.target.value};$("l_mo_so").textContent=e.target.value+"%";ve()};$("l_mo").onchange=()=>{dung();ghi()};
+
 /* ---------- chạy thử ---------- */
 const C={chay:false,i:0,t:0},X={i:0,t:0};
 const buoc=(o,fr,t)=>{if(o.i>=fr.length)o.i=0;let doi=false,n=0;while(t-o.t>=fr[o.i].ms&&n++<999){o.t+=fr[o.i].ms;o.i=(o.i+1)%fr.length;doi=true}if(t-o.t>1000&&t-o.t>fr[o.i].ms)o.t=t;return doi};
 function nhip(t){if(S){
   if(C.chay&&buoc(C,S.fr,t)){ve();toKhung()}
-  buoc(X,S.fr,t);const c=$("xem_cv"),d=S.fr[X.i].d;if(K||c._d!==d||c._w!==S.w){hinhNho(c,d,S.w,S.h);if(c._w!==S.w||c._h!==S.h)vuaO(c,S.w,S.h,236,118);c._d=d;c._w=S.w;c._h=S.h}
+  buoc(X,S.fr,t);const c=$("xem_cv"),d=anh(S.fr[X.i]);if(K||c._d!==d||c._w!==S.w){hinhNho(c,d,S.w,S.h);if(c._w!==S.w||c._h!==S.h)vuaO(c,S.w,S.h,236,118);c._d=d;c._w=S.w;c._h=S.h}
   if(D.f)D.f(t)}requestAnimationFrame(nhip)}
 function nutChay(){$("b_chay").innerHTML=C.chay?'<svg viewBox="0 0 20 20"><path fill="currentColor" d="M5 5h10v10H5z"/></svg>'+L("Dừng lại"):'<svg viewBox="0 0 20 20"><path fill="currentColor" d="M6 4l10 6-10 6z"/></svg>'+L("Chạy thử")}
 function chayThu(){if(C.chay){dung();return moi()}if(S.fr.length<2)return bao("Mới có một khung. Bấm Nhân đôi, sửa khác đi một chút rồi chạy thử.");
@@ -958,7 +1040,7 @@ function dung(){if(K)tha(true);if(!C.chay)return;C.chay=false;nutChay();ve();toK
 $("b_chay").onclick=chayThu;
 
 /* ---------- cập nhật màn hình ---------- */
-function moi(){if(!S.tc&&CM.some(x=>x[0]===cu))chonCC("but");demCo();veMau();veDai();veTheo();
+function moi(){if(!S.tc&&CM.some(x=>x[0]===cu))chonCC("but");demCo();veMau();veDai();veLop();veTheo();
   $("b_ht").disabled=hi<=0;$("b_ll").disabled=hi>=H.length-1;$("b_co").textContent=L("Cỡ {0} x {1}",S.w,S.h);
   $("ms").value=kh().ms;$("k_xoa").disabled=S.fr.length<2;$("k_trai").disabled=S.i<1;$("k_phai").disabled=S.i>=S.fr.length-1;
   const t=S.fr.reduce((a,f)=>a+f.ms,0);$("tong").textContent=L("{0} khung, {1} giây",S.fr.length,soL((t/1000).toFixed(2)));ve()}
@@ -993,12 +1075,12 @@ manDT.addEventListener("change",doiMan);
 let db=null,hen=0;
 const moDB=()=>new Promise((k,l)=>{const r=indexedDB.open("pixelgif",1);r.onupgradeneeded=()=>r.result.createObjectStore("ban",{keyPath:"id"});r.onsuccess=()=>k(r.result);r.onerror=()=>l(r.error)});
 const kho=(che,f)=>new Promise((k,l)=>{const t=db.transaction("ban",che),r=f(t.objectStore("ban"));t.oncomplete=()=>k(r&&r.result);t.onerror=t.onabort=()=>l(t.error)});
-const coHinh=s=>s.fr.length>1||s.fr[0].d.some(v=>v);
+const coHinh=s=>s.fr.length>1||s.fr[0].c.length>1||s.fr[0].c[0].some(v=>v);
 let ttK="";const tt=k=>{ttK=k;$("luu_tt").textContent=L(k)};
 function henLuu(){clearTimeout(hen);tt("Đang tự lưu…");hen=setTimeout(tuLuu,500)}
 async function tuLuu(){clearTimeout(hen);hen=0;
   if(!db){if(dt&&!daBao){daBao=true;bao("Máy này không tự lưu được khi mở kiểu này. Vẽ xong nhớ vào Bản vẽ, bấm Lưu dự án.",1)}return tt("Không tự lưu được, nhớ bấm Lưu dự án")}
-  const s={id:S.id,ten:S.ten,w:S.w,h:S.h,i:S.i,toi:[...S.toi],tc:S.tc||null,fr:S.fr.map(f=>({d:f.d,ms:f.ms})),t:Date.now()};
+  const s={id:S.id,ten:S.ten,w:S.w,h:S.h,i:S.i,toi:[...S.toi],tc:S.tc||null,lop:S.lop.map(o=>({...o})),l:S.l,nong:S.nong||null,fr:S.fr.map(f=>({c:[...f.c],ms:f.ms})),t:Date.now()};
   if(!coHinh(s)&&hi===0&&H.length===1){tt("");return}
   try{await kho("readwrite",o=>o.put(s));if(S.id===s.id){localStorage.setItem("pixelgif_cuoi",s.id);if(!hen)tt("Đã tự lưu")}}
   catch(e){tt("Không tự lưu được, nhớ bấm Lưu dự án")}}
@@ -1013,7 +1095,7 @@ function moGoi(t,n){const s=atob(t),b=new Uint8Array(s.length);for(let i=0;i<s.l
   for(let i=0;i<r.length;i+=2){d.fill(r[i+1]>>>24?r[i+1]:0,p,p+r[i]);p+=r[i]}if(p!==n)throw 0;return d}
 const tenFile=()=>(S.ten.trim()||"pixel").replace(/[\\/:*?"<>|]+/g," ").trim()||"pixel";
 function taiVe(blob,ten){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=ten;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);bao(L("Đã lưu “{0}” vào thư mục tải về của trình duyệt.",ten))}
-$("b_luu").onclick=async()=>{dung();const tc=S.tc?{...S.tc,ds:await Promise.all(S.tc.ds.map(async k=>({w:k.w,h:k.h,ms:k.ms,u:b64(await ep([new Uint8Array(k.d.buffer,k.d.byteOffset,k.d.length*4)]))})))}:null;taiVe(new Blob([JSON.stringify({loai:"pixelgif",ban:1,ten:S.ten,w:S.w,h:S.h,toi:S.toi,mau:tc,khung:S.fr.map(f=>({ms:f.ms,d:goi(f.d)}))})],{type:"application/json"}),tenFile()+".pixelgif")};
+$("b_luu").onclick=async()=>{dung();const tc=S.tc?{...S.tc,ds:await Promise.all(S.tc.ds.map(async k=>({w:k.w,h:k.h,ms:k.ms,u:b64(await ep([new Uint8Array(k.d.buffer,k.d.byteOffset,k.d.length*4)]))})))}:null;taiVe(new Blob([JSON.stringify({loai:"pixelgif",ban:1,ten:S.ten,w:S.w,h:S.h,toi:S.toi,mau:tc,nong:S.nong||undefined,...(S.lop.length>1||S.lop[0].ten||!S.lop[0].hien||S.lop[0].mo<100?{lop:S.lop,l:S.l,khung:S.fr.map(f=>({ms:f.ms,c:f.c.map(goi)}))}:{khung:S.fr.map(f=>({ms:f.ms,d:goi(f.d)}))})})],{type:"application/json"}),tenFile()+".pixelgif")};
 const b64=b=>{let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
 async function ep(ds){const c=new CompressionStream("deflate"),w=c.writable.getWriter(),ra=new Response(c.readable).arrayBuffer();for(const d of ds)await w.write(d);await w.close();return new Uint8Array(await ra)}
 async function docMau(m){try{const ds=[];for(const k of m.ds){const w=k.w|0,h=k.h|0;if(w<1||h<1||w>2048||h>2048)throw 0;const b=Uint8Array.from(atob(k.u),c=>c.charCodeAt(0));
@@ -1023,7 +1105,10 @@ async function docMau(m){try{const ds=[];for(const k of m.ds){const w=k.w|0,h=k.
 async function docDuAn(t){let o;try{o=JSON.parse(t)}catch{throw new Error("File dự án bị hỏng, không đọc được.")}
   if(o.loai!=="pixelgif"||!Array.isArray(o.khung)||!o.khung.length)throw new Error("Đây không phải file dự án của phần mềm này.");
   const w=o.w|0,h=o.h|0;if(w<1||h<1||w>TOIDA||h>TOIDA)throw new Error("File dự án có cỡ không hợp lệ.");
-  try{const s=banMoi(w,h,o.khung.map(k=>({d:moGoi(k.d,w*h),ms:chuanMs(k.ms)})),String(o.ten||L("Bản vẽ")).slice(0,60));s.toi=(o.toi||[]).filter(Number.isInteger).map(c=>(c|0xff000000)>>>0);if(o.mau)s.tc=await docMau(o.mau);return s}
+  try{let lop=null;if(o.lop){if(!Array.isArray(o.lop)||!o.lop.length||o.lop.length>TOILOP||o.khung.some(k=>k.c.length!==o.lop.length))throw 0;
+      lop=o.lop.map((p,i)=>({so:p.so|0||i+1,ten:String(p.ten||"").slice(0,40),hien:p.hien!==false,mo:Math.max(5,Math.min(100,+p.mo||100))}))}
+    const s=banMoi(w,h,o.khung.map(k=>({c:(lop?k.c:[k.d]).map(c=>moGoi(c,w*h)),ms:chuanMs(k.ms)})),String(o.ten||L("Bản vẽ")).slice(0,60));if(lop){s.lop=lop;s.l=Math.max(0,Math.min(lop.length-1,o.l|0))}
+    if(o.nong&&o.nong.x>=0&&o.nong.y>=0&&o.nong.x<w&&o.nong.y<h)s.nong={x:o.nong.x|0,y:o.nong.y|0};s.toi=(o.toi||[]).filter(Number.isInteger).map(c=>(c|0xff000000)>>>0);if(o.mau)s.tc=await docMau(o.mau);return s}
   catch{throw new Error("File dự án bị hỏng, không đọc được.")}}
 
 /* ---------- hộp thoại ---------- */
@@ -1047,7 +1132,8 @@ const moCo=()=>{bat($("c_kieu"),kCo);$("c_mo").textContent=L(kCo==="khung"?"Hìn
 chonK($("c_kieu"),k=>{kCo=k;moCo()});
 $("c_ok").onclick=()=>{const c=docCo($("c_w"),$("c_h"));if(!c)return;const[w,h]=c;$("d_co").close();if(w===S.w&&h===S.h)return;
   const X=Math.floor((w-S.w)/2),Y=Math.floor((h-S.h)/2),W=S.w,Hh=S.h;
-  S.fr=S.fr.map(f=>{const d=new Uint32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const a=kCo==="khung"?x-X:Math.floor((x+.5)*W/w),b=kCo==="khung"?y-Y:Math.floor((y+.5)*Hh/h);if(a>=0&&b>=0&&a<W&&b<Hh)d[y*w+x]=f.d[b*W+a]}return{d,ms:f.ms}});
+  S.nong=null;const daDoi=new Map(),doi1=g=>{if(daDoi.has(g))return daDoi.get(g);const d=new Uint32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const a=kCo==="khung"?x-X:Math.floor((x+.5)*W/w),b=kCo==="khung"?y-Y:Math.floor((y+.5)*Hh/h);if(a>=0&&b>=0&&a<W&&b<Hh)d[y*w+x]=g[b*W+a]}daDoi.set(g,d);return d};
+  S.fr=S.fr.map(f=>new Kh(f.c.map(doi1),f.ms));
   if(S.tc){const t=S.tc;if(kCo==="khung")S.tc={...t,x:t.x+X,y:t.y+Y};else{const a=w/W,b=h/Hh,k=t.k*Math.min(a,b),A=t.ds[0];S.tc={...t,k,x:(t.x+A.w*t.k/2)*a-A.w*k/2,y:(t.y+A.h*t.k/2)*b-A.h*k/2}}}
   S.w=w;S.h=h;V=null;giua();ghi()};
 
@@ -1056,7 +1142,7 @@ $("b_mo").onclick=()=>{mo("d_mo");veGan()};
 async function veGan(){const G=$("gan");G.replaceChildren();await xongCu();let ds=[];try{ds=db?await kho("readonly",o=>o.getAll()):[]}catch{}
   ds.sort((a,b)=>b.t-a.t);if(!ds.length){G.innerHTML=`<span class="mo">${L("Chưa có bản nào.")}</span>`;return}
   for(const s of ds){const b=document.createElement("div");b.className="b";b.innerHTML='<div class="hinh caro" role="button" tabindex="0"><canvas class="px"></canvas></div><b></b><div class="mo"></div><button></button>';b.querySelector("button").textContent=L("Xóa");
-    const c=b.querySelector("canvas");hinhNho(c,s.fr[0].d,s.w,s.h);vuaO(c,s.w,s.h,106,84);b.querySelector("b").textContent=s.ten||L("(không tên)");
+    const c=b.querySelector("canvas");hinhNho(c,(k=>gop(k.fr[0].c,k.lop))(chuan({...s})),s.w,s.h);vuaO(c,s.w,s.h,106,84);b.querySelector("b").textContent=s.ten||L("(không tên)");
     b.querySelector(".mo").textContent=(s.id===S.id?L("Đang mở · "):"")+L("{0} x {1}, {2} khung",s.w,s.h,s.fr.length);
     const m=()=>{$("d_mo").close();if(s.id!==S.id){nap({...s});localStorage.setItem("pixelgif_cuoi",s.id);tt("")}};
     const h=b.querySelector(".hinh");h.onclick=m;h.onkeydown=e=>{if(e.key==="Enter")m()};h.title=L("Bấm để mở");
@@ -1071,32 +1157,54 @@ const docAnh=f=>new Promise((k,l)=>{const u=URL.createObjectURL(f),i=new Image()
     let w=i.naturalWidth||512,h=i.naturalHeight||512;const t=w*h>25e6?Math.sqrt(25e6/(w*h)):1;w=Math.max(1,Math.round(w*t));h=Math.max(1,Math.round(h*t));
     const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(i,0,0,w,h);URL.revokeObjectURL(u);
     const d=new Uint32Array(g.getImageData(0,0,w,h).data.buffer);for(let j=0;j<d.length;j++)if(d[j]>>>24<8)d[j]=0;k({w,h,d,ms:100})};
-  i.onerror=()=>{URL.revokeObjectURL(u);l(new Error(L("Không mở được “{0}”. Phần mềm nhận GIF, PNG, JPG và file .pixelgif.",f.name)))};i.src=u});
+  i.onerror=()=>{URL.revokeObjectURL(u);l(new Error(L("Không mở được “{0}”. Phần mềm nhận GIF, PNG, JPG, CUR, ANI và file .pixelgif.",f.name)))};i.src=u});
 function buocPixel(ds){ // ảnh pixel đã phóng to thì tìm lại cỡ gốc: ước chung của mọi chỗ đổi màu
   const u=(a,b)=>{while(b)[a,b]=[b,a%b];return a};const{w,h}=ds[0];let g=u(w,h);
   for(const{d}of ds)for(let y=0;y<h&&g>1;y++)for(let x=0;x<w;x++){const i=y*w+x;if(x%g&&d[i]!==d[i-1])g=u(g,x);if(y%g&&d[i]!==d[i-w])g=u(g,y);if(g===1)return 1}
   while(g>1&&Math.max(w,h)/g<8)g=g%2?1:g/2;return g}
+/* con trỏ .cur, .ani (và .ico): file có nhiều cỡ thì lấy cỡ nhỏ nhất từ 32 trở lên, là cỡ Windows hay dùng */
+const chu4=(b,p)=>String.fromCharCode(...b.subarray(p,p+4)),laFileTro=b=>b.length>22&&(b[0]===0&&b[1]===0&&(b[2]===1||b[2]===2)&&b[3]===0||chu4(b,0)==="RIFF"&&chu4(b,8)==="ACON");
+async function docIco(b){const v=new DataView(b.buffer,b.byteOffset,b.length),n=v.getUint16(4,true),ds=[];if(!n||n>256)throw new Error("ico");
+  for(let i=0;i<n;i++){const p=6+i*16,o=v.getUint32(p+12,true),png=v.getUint32(o)===0x89504e47,cur=v.getUint16(2,true)===2;
+    ds.push({o,l:v.getUint32(p+8,true),png,w:png?v.getUint32(o+16):v.getInt32(o+4,true),h:png?v.getUint32(o+20):Math.abs(v.getInt32(o+8,true))/2,bit:png?32:v.getUint16(o+14,true),nong:cur?{x:v.getUint16(p+4,true),y:v.getUint16(p+6,true)}:null})}
+  ds.sort((a,c)=>(a.w<32)-(c.w<32)||(a.w<32?c.w-a.w:a.w-c.w)||c.bit-a.bit);const k=ds[0],{w,h,o,bit}=k;if(k.png)return{...await docAnh(new Blob([b.subarray(o,o+k.l)],{type:"image/png"})),nong:k.nong};
+  if(w<1||h<1||w>1024||h>1024||h%1||v.getUint32(o+16,true)||![1,4,8,24,32].includes(bit))throw new Error("bmp");
+  const hd=v.getUint32(o,true),nm=bit<=8?v.getUint32(o+32,true)||1<<bit:0,bg=o+hd,px=bg+nm*4,hg=Math.ceil(w*bit/32)*4,mn=px+hg*h,hm=Math.ceil(w/32)*4,d=new Uint32Array(w*h);let coA=false;
+  const mau=p=>(0xff000000|b[p]<<16|b[p+1]<<8|b[p+2])>>>0;if(px+hg*h>b.length)throw new Error("thieu");
+  if(bit===32)for(let i=0;i<w*h&&!coA;i++)coA=b[px+i*4+3]>0;
+  for(let y=0;y<h;y++){const r=px+(h-1-y)*hg,q=mn+(h-1-y)*hm;for(let x=0;x<w;x++){const an=q+(x>>3)<b.length&&b[q+(x>>3)]>>7-(x&7)&1;let c;
+      if(bit>=24){const p=r+x*bit/8;c=mau(p);if(coA){c=b[p+3]?(c&0xffffff|b[p+3]<<24)>>>0:0;d[y*w+x]=c;continue}}
+      else c=mau(bg+(b[r+(x*bit>>3)]>>8-bit-(x*bit&7)&(1<<bit)-1)*4);
+      d[y*w+x]=an?(c&0xffffff?0xff000000:0):c}} // ô "đảo màu nền" của con trỏ cũ không có trong ảnh thường: cho thành đen
+  return{w,h,d,ms:100,nong:k.nong}}
+async function docTro(b){if(chu4(b,0)!=="RIFF")return[await docIco(b)];
+  const v=new DataView(b.buffer,b.byteOffset,b.length),an=[],so=(p,l)=>Array.from({length:l>>2},(_,i)=>v.getUint32(p+i*4,true));let hd=null,rate=null,seq=null;
+  const doc=(p,het)=>{while(p+8<=het){const t=chu4(b,p),l=Math.min(v.getUint32(p+4,true),het-p-8),q=p+8;if(t==="anih")hd=so(q,l);else if(t==="rate")rate=so(q,l);else if(t==="seq ")seq=so(q,l);else if(t==="icon")an.push(b.slice(q,q+l));else if(t==="LIST")doc(q+4,q+l);p=q+l+(l&1)}};
+  doc(12,b.length);if(!hd||!an.length||!(hd[8]&1))throw new Error("ani");
+  const K=[];for(const a of an)K.push(await docIco(a));const n=Math.min(2000,seq?seq.length:K.length);
+  return Array.from({length:n},(_,i)=>({...K[Math.min(K.length-1,seq?seq[i]:i)],ms:chuanMs((rate&&rate[i]||hd[7]||6)*1000/60)}))}
 async function nhanFile(fs,lamMau){
   try{
     const da=fs.find(f=>/\.(pixelgif|json)$/i.test(f.name));
     if(da){const s=await docDuAn(await da.text());xongCu();document.querySelectorAll("dialog[open]").forEach(d=>d.close());nap(s);henLuu();return $("bao").classList.contains("loi")&&!$("bao").hidden?0:bao("Đã mở dự án.")}
     bao("Đang đọc file…");await new Promise(r=>setTimeout(r,30));
     fs.sort((a,b)=>a.name.localeCompare(b.name,"vi",{numeric:true}));
-    let ds=[],phongGoc=0,gif=false,cat=false;
+    let ds=[],phongGoc=0,gif=false,cat=false,tro=false,nong=null;
     for(const f of fs){const b=new Uint8Array(await f.arrayBuffer());
       if(b[0]===71&&b[1]===73&&b[2]===70){gif=true;const px=b[6]*b[8]+(b[7]*256*b[8]+b[9]*256*b[6])+b[7]*b[9]*65536;
         const g=GIF.giaiMa(b,Math.max(1,Math.floor(12e7/Math.max(1,px))));cat=cat||g.cat;if(fs.length===1)phongGoc=g.phong;for(const k of g.khung)ds.push({w:g.w,h:g.h,d:k.d,ms:chuanMs(k.ms)})}
+      else if(laFileTro(b)){tro=gif=true;let k;try{k=await docTro(b)}catch(e){console.warn(e);throw new Error(L("File con trỏ này bị hỏng hoặc thuộc loại quá cũ, không đọc được."))}if(!ds.length)nong=k[0].nong;ds.push(...k)}
       else ds.push(await docAnh(f))}
     const cung=ds.every(k=>k.w===ds[0].w&&k.h===ds[0].h);
     let g=1;if(cung){const{w,h}=ds[0];if(phongGoc>1&&w%phongGoc===0&&h%phongGoc===0)g=phongGoc;else if(phongGoc!==1)g=buocPixel(ds)}
     if(lamMau){$("bao").hidden=true;return datMauTheo(ds,g)}
-    moNhap({nguon:ds,gif,g,cat,ten:fs[0].name.replace(/\.[^.]+$/,"").slice(0,60)});
+    moNhap({nguon:ds,gif,tro,nong,g,cat,ten:fs[0].name.replace(/\.[^.]+$/,"").slice(0,60)});
   }catch(e){console.error(e);bao(e.message||"Không mở được file này.",1)}}
 function moNhap(a){A=a;const s=a.nguon[0],dai=Math.max(...a.nguon.map(k=>Math.max(k.w,k.h)));a.L=dai;
   const goc=dai/a.g;a.dat="moi";a.vua=goc<=TOIDA;
   a.co=(a.g>1||a.gif)&&goc<=256?goc:goc<=64?goc:64;a.pixel=a.co===goc;
   a.mau=a.pixel?"giu":a.gif?32:16;$("n_sac").checked=false;$("n_cham").checked=false;
-  $("n_td").textContent=a.gif?L("Mở GIF"):a.nguon.length>1?L("Biến {0} ảnh thành {0} khung",a.nguon.length):L("Biến ảnh thành pixel");
+  $("n_td").textContent=a.tro?L("Mở con trỏ"):a.gif?L("Mở GIF"):a.nguon.length>1?L("Biến {0} ảnh thành {0} khung",a.nguon.length):L("Biến ảnh thành pixel");
   const c=[16,32,48,64,96,128].filter(v=>v!==goc);
   $("n_co").innerHTML=(a.vua?`<button data-k="${goc}">${L(a.g>1?"Cỡ pixel gốc":"Giữ nguyên")} ${s.w/a.g} x ${s.h/a.g}</button>`:"")+c.map(v=>`<button data-k="${v}">${v}</button>`).join("");
   $("n_mau").innerHTML=[["giu",L("Giữ nguyên")],[4,4],[8,8],[16,16],[32,32],[64,64],["bang",L("Theo bảng màu đang chọn")]].map(([k,t])=>`<button data-k="${k}">${t}</button>`).join("");
@@ -1128,8 +1236,8 @@ chonK($("n_dat"),k=>{A.dat=k;tinhNhap()});chonK($("n_co"),k=>{A.co=+k;if(+k!==A.
 chonK($("n_mau"),k=>{A.mau=k;tinhNhap()});
 $("n_tu").onchange=e=>{A.co=Math.max(4,Math.min(TOIDA,Math.round(+e.target.value)||64));tinhNhap()};$("n_sac").oninput=$("n_cham").oninput=tinhNhap;
 $("n_ok").onclick=async()=>{clearTimeout(henN);if(A.dat==="mau"){$("d_nhap").close();datMauTheo(A.nguon,A.g);A=null;return}tinhNhapThat();const{w,h,fr}=A.ra;$("d_nhap").close();
-  if(A.dat==="them"){S.fr.splice(S.i+1,0,...fr);S.i++;V=null;ghi();bao(L("Đã thêm {0} khung.",fr.length))}
-  else{xongCu();nap(banMoi(w,h,fr,A.ten));henLuu()}A=null};
+  if(A.dat==="them"){S.fr.splice(S.i+1,0,...fr.map(f=>khMoi(f.d,f.ms)));S.i++;V=null;ghi();bao(L("Đã thêm {0} khung.",fr.length))}
+  else{xongCu();const s=banMoi(w,h,fr,A.ten),o=A.nong,k=A.nguon[0];if(o&&o.x<k.w&&o.y<k.h)s.nong={x:Math.floor(o.x*w/k.w),y:Math.floor(o.y*h/k.h)};nap(s);henLuu()}A=null};
 let sauKeo=0;
 addEventListener("dragover",e=>{e.preventDefault();$("tha").hidden=false;clearTimeout(sauKeo);sauKeo=setTimeout(()=>$("tha").hidden=true,250)});
 addEventListener("drop",e=>{e.preventDefault();$("tha").hidden=true;const f=[...e.dataTransfer.files];if(f.length)nhanFile(f)});
@@ -1163,7 +1271,7 @@ function toTu(i){ // màu sẽ tô cho từng ô ở khung i, đã rút màu; m�
 function ketTo(i){const T=toTu(i),d=S.fr[i].d.slice(),x0=V?Math.max(0,V.x):0,y0=V?Math.max(0,V.y):0,x1=V?Math.min(S.w,V.x+V.w):S.w,y1=V?Math.min(S.h,V.y+V.h):S.h;
   for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const c=T[y*S.w+x];if(c&&(!V||trongV({x,y})))d[y*S.w+x]=c}return d}
 const giong=(a,b)=>a.every((v,i)=>v===b[i]);
-function tuTo(ds){dung();xemTo=false;let n=0;const moiD=ds.map(ketTo);ds.forEach((i,j)=>{if(!giong(moiD[j],S.fr[i].d)){S.fr[i].d=moiD[j];n++}});
+function tuTo(ds){dung();if(lopAn())return;xemTo=false;let n=0;const moiD=ds.map(ketTo);ds.forEach((i,j)=>{if(!giong(moiD[j],S.fr[i].d)){S.fr[i].d=moiD[j];n++}});
   if(V)V={...V,px:null,nen:null};if(!n){ve();return bao("Không có gì để tô: mẫu không nằm trong khung, hoặc đã tô rồi.")}
   ghi();bao(ds.length>1?L("Đã tô {0} khung theo mẫu.",n):"Đã tô theo mẫu. Không ưng thì bấm Hoàn tác.")}
 function datMauTheo(nguon,g){dung();
@@ -1186,7 +1294,7 @@ $("th_tren").oninput=e=>suaTC({tren:e.target.checked});$("th_ro").oninput=e=>sua
 $("th_bo").onclick=()=>{dung();S.tc=null;ghi();bao("Đã bỏ ảnh mẫu. Bấm Hoàn tác để lấy lại.")};
 $("th_to").onclick=()=>tuTo([S.i]);$("th_tatca").onclick=()=>tuTo(S.fr.map((_,i)=>i));
 for(const i of["th_to","th_tatca"]){$(i).onpointerenter=()=>{xemTo=true;ve()};$(i).onpointerleave=()=>{xemTo=false;ve()}}
-$("th_du").onclick=()=>{dung();const t=S.tc,trongTron=!S.fr.some(f=>f.d.some(v=>v));if(trongTron)S.fr.forEach((f,i)=>f.ms=t.ds[i].ms);while(S.fr.length<t.ds.length)S.fr.push({d:rong(),ms:t.ds[S.fr.length].ms});V=null;ghi()};
+$("th_du").onclick=()=>{dung();const t=S.tc,trongTron=!S.fr.some(f=>f.c.some(d=>d.some(v=>v)));if(trongTron)S.fr.forEach((f,i)=>f.ms=t.ds[i].ms);while(S.fr.length<t.ds.length)S.fr.push(khMoi(rongC(),t.ds[S.fr.length].ms));V=null;ghi()};
 const doiCoMau=k=>{const t=S.tc,A=t.ds[0];S.tc={...t,k,x:t.x+A.w*(t.k-k)/2,y:t.y+A.h*(t.k-k)/2}};
 $("th_co").oninput=e=>{doiCoMau(kVua(S.tc.ds[0])*2**(e.target.value/10));ve()};$("th_co").onchange=()=>ghi();
 $("th_vua").onclick=()=>{S.tc=giuaMau(S.tc,kVua(S.tc.ds[0]));ghi()};$("th_kin").onclick=()=>{S.tc=giuaMau(S.tc,kVua(S.tc.ds[0],true));ghi()};
@@ -1197,18 +1305,36 @@ $("b_thay").onclick=()=>{T={cu:mauCo.includes(mau)?mau:mauCo[0],moi:null};mo("d_
 function veThay(){oMau($("t_cu"),mauCo.slice(0,256),T.cu,c=>{T.cu=c;veThay()});oMau($("t_moi"),[...new Set([...BANG[bang].m,...S.toi])],T.moi,c=>{T.moi=c;veThay()});
   $("t_o1").style.background=uHex(T.cu);$("t_o2").style.background=T.moi?uHex(T.moi):"";$("t_ts").classList.toggle("on",T.moi===0);
   const moiK=$("t_moi_k").checked;let n=0,k=0;
-  T.fr=S.fr.map((f,i)=>{if(!moiK&&i!==S.i)return f;let d=null;for(let j=0;j<f.d.length;j++)if(f.d[j]&&(f.d[j]|0xff000000)>>>0===T.cu){d=d||f.d.slice();if(T.moi!==null)d[j]=T.moi?(T.moi&0xffffff|f.d[j]&0xff000000)>>>0:0;n++}if(d)k++;return d?{d,ms:f.ms}:f});
+  T.fr=S.fr.map((f,i)=>{if(!moiK&&i!==S.i)return f;let co=false;const c=f.c.map(g=>{let d=null;for(let j=0;j<g.length;j++)if(g[j]&&(g[j]|0xff000000)>>>0===T.cu){d=d||g.slice();if(T.moi!==null)d[j]=T.moi?(T.moi&0xffffff|g[j]&0xff000000)>>>0:0;n++}if(d)co=true;return d||g});if(co)k++;return co?new Kh(c,f.ms):f});
   $("t_tt").textContent=L("Có {0} pixel màu này, trong {1} khung.",n,k);$("t_ok").disabled=T.moi===null||!n||T.moi===T.cu;
   const o={i:moiK?0:S.i,t:performance.now()};let cu=null;vuaO($("t_cv"),S.w,S.h,240,240);
-  D.f=t=>{if(moiK)buoc(o,T.fr,t);const f=T.fr[o.i];if(cu!==f){cu=f;hinhNho($("t_cv"),f.d,S.w,S.h)}}}
+  D.f=t=>{if(moiK)buoc(o,T.fr,t);const f=T.fr[o.i];if(cu!==f){cu=f;hinhNho($("t_cv"),anh(f),S.w,S.h)}}}
 $("t_mk").oninput=e=>{T.moi=hexU(e.target.value);veThay()};$("t_ts").onclick=()=>{T.moi=0;veThay()};$("t_moi_k").oninput=()=>veThay();
 $("t_ok").onclick=()=>{S.fr=T.fr;V=null;$("d_thay").close();if(T.moi)datMau(T.moi);ghi();bao("Đã thay màu.")};
 
 /* ---------- xuất ---------- */
 const E={loai:"gif",z:8,nen:"ts",lap:"mai",lan:0,url:null,ra:null,ten:""};
 $("x_phong").innerHTML=[1,2,4,8,12,16].map(v=>`<button data-k="${v}">${v}x</button>`).join("");
-$("b_xuat").onclick=()=>{while(E.z>1&&Math.max(S.w,S.h)*E.z>1024)E.z=E.z>8?8:E.z/2;$("x_cot").value=S.fr.length;mo("d_xuat");tinhXuat()};
-chonK($("x_loai"),k=>{E.loai=k;tinhXuat()});chonK($("x_phong"),k=>{E.z=+k;tinhXuat()});chonK($("x_nen"),k=>{E.nen=k;tinhXuat()});chonK($("x_lap"),k=>{E.lap=k;tinhXuat()});
+$("b_xuat").onclick=()=>{E.zk=null;if(laTro()){E.z=zTro();E.zk=8}else while(E.z>1&&Math.max(S.w,S.h)*E.z>1024)E.z=E.z>8?8:E.z/2;$("x_cot").value=S.fr.length;mo("d_xuat");tinhXuat()};
+const laTro=(k=E.loai)=>k==="cur"||k==="ani",zTro=()=>Math.max(1,Math.min(16,[1,2,4,8,12,16].find(z=>z*Math.max(S.w,S.h)>=32)||1)); // con trỏ: cỡ nhỏ nhất từ 32 trở lên
+chonK($("x_loai"),k=>{if(laTro(k)!==laTro()){const z=E.zk||zTro();E.zk=E.z;E.z=z}E.loai=k;tinhXuat()});
+/* con trỏ Windows: ảnh 32 bit giữ được màu trong mờ, tối đa 256 x 256. Bản vẽ không vuông thì thêm chỗ trống bên phải, bên dưới cho vuông */
+function diemNong(){if(S.nong)return S.nong;let r={x:0,y:0},m=1e9;const d=anh(S.fr[E.loai==="cur"?S.i:0]);for(let i=0;i<d.length;i++)if(d[i]>>>24>127){const x=i%S.w,y=i/S.w|0;if(x+y<m){m=x+y;r={x,y}}}return r}
+function cur(d,z){const n=Math.max(S.w,S.h)*z,hg=Math.ceil(n/32)*4,co=40+n*n*4+hg*n,b=new Uint8Array(22+co),v=new DataView(b.buffer),p=diemNong();
+  v.setUint16(2,2,true);v.setUint16(4,1,true);b[6]=b[7]=n&255;v.setUint16(10,p.x*z,true);v.setUint16(12,p.y*z,true);v.setUint32(14,co,true);v.setUint32(18,22,true);
+  v.setUint32(22,40,true);v.setInt32(26,n,true);v.setInt32(30,n*2,true);v.setUint16(34,1,true);v.setUint16(36,32,true);v.setUint32(42,n*n*4+hg*n,true);
+  for(let y=0;y<n;y++){const Y=n-1-y;for(let x=0;x<n;x++){const a=x/z|0,e=y/z|0,c=a<S.w&&e<S.h?d[e*S.w+a]:0;if(c)v.setUint32(62+(Y*n+x)*4,(c&0xff00ff00|(c&255)<<16|c>>>16&255)>>>0,true);else b[62+n*n*4+Y*hg+(x>>3)]|=128>>(x&7)}}
+  return b}
+const nhipTro=ms=>Math.max(1,Math.round(ms*60/1000)); // .ani tính giờ theo 1/60 giây
+function ani(z){const so=n=>{const b=new Uint8Array(n.length*4),v=new DataView(b.buffer);n.forEach((x,i)=>v.setUint32(i*4,x,true));return b},chu=s=>Uint8Array.from(s,c=>c.charCodeAt(0)),noi=ds=>{const r=new Uint8Array(ds.reduce((a,x)=>a+x.length,0));let p=0;for(const x of ds){r.set(x,p);p+=x.length}return r};
+  const khoi=(t,d)=>noi([chu(t),so([d.length]),d,new Uint8Array(d.length&1)]),n=S.fr.length,g=S.fr.map(f=>nhipTro(f.ms));
+  return khoi("RIFF",noi([chu("ACON"),khoi("anih",so([36,n,n,0,0,0,0,g[0],1])),khoi("rate",so(g)),khoi("LIST",noi([chu("fram"),...S.fr.map(f=>khoi("icon",cur(anh(f),z)))]))]))}
+function veNong(){const o=$("x_dn"),t=laTro();o.hidden=!t||!E.ra;$("x_kho").classList.toggle("nong",t);if(o.hidden)return;const p=diemNong(),q=oAnh();$("x_nx").value=p.x+1;$("x_ny").value=p.y+1;$("x_nx").max=S.w;$("x_ny").max=S.h;
+  const k=$("x_kho").getBoundingClientRect(),c=Math.max(6,q.k);Object.assign(o.style,{left:q.x-k.left+(p.x+.5)*q.k-c/2+"px",top:q.y-k.top+(p.y+.5)*q.k-c/2+"px",width:c+"px",height:c+"px"})}
+const oAnh=()=>{const r=$("x_img").getBoundingClientRect(),k=Math.min(r.width/S.w,r.height/S.h);return{k,x:r.left+(r.width-S.w*k)/2,y:r.top+(r.height-S.h*k)/2}};
+const datNong=(x,y)=>{S.nong={x:Math.max(0,Math.min(S.w-1,Math.round(x)||0)),y:Math.max(0,Math.min(S.h-1,Math.round(y)||0))};henLuu();tinhXuat()};
+$("x_kho").onclick=e=>{if(!laTro())return;const q=oAnh();datNong(Math.floor((e.clientX-q.x)/q.k),Math.floor((e.clientY-q.y)/q.k))};
+$("x_nx").onchange=$("x_ny").onchange=()=>datNong($("x_nx").value-1,$("x_ny").value-1);chonK($("x_phong"),k=>{E.z=+k;tinhXuat()});chonK($("x_nen"),k=>{E.nen=k;tinhXuat()});chonK($("x_lap"),k=>{E.lap=k;tinhXuat()});
 $("x_mn").oninput=()=>{E.nen="mau";tinhXuat()};$("x_cot").oninput=()=>tinhXuat();
 const crcB=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?c>>>1^0xedb88320:c>>>1;t[i]=c}return t})();
 function zip(ds){const p=[],cd=[];let o=0;const e=new TextEncoder();
@@ -1218,7 +1344,7 @@ function zip(ds){const p=[],cd=[];let o=0;const e=new TextEncoder();
     p.push(h.buffer,n,b);cd.push(k.buffer,n);o+=30+n.length+b.length}
   const s=cd.reduce((a,x)=>a+x.byteLength,0),z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,ds.length,true);z.setUint16(10,ds.length,true);z.setUint32(12,s,true);z.setUint32(16,o,true);
   return new Blob([...p,...cd,z.buffer],{type:"application/zip"})}
-const nenMau=()=>E.nen==="mau"?hexU($("x_mn").value):0;
+const nenMau=()=>E.nen==="mau"&&!laTro()?hexU($("x_mn").value):0;
 const doNen=d=>{const n=nenMau();return n?d.map(c=>c?chong(n,c):n):dac(d)};
 /* PNG tự ghi, không lấy ra từ canvas: Brave có thể cố ý làm lệch màu ảnh lấy từ canvas */
 const crc=(...ds)=>{let c=~0;for(const b of ds)for(let i=0;i<b.length;i++)c=c>>>8^crcB[(c^b[i])&255];return~c>>>0};
@@ -1233,23 +1359,26 @@ async function png(ds,cot,z){const hg=Math.ceil(ds.length/cot),w=S.w*cot,h=S.h*h
 const kb=n=>n<1024?n+" byte":n<1048576?soL((n/1024).toFixed(1))+" KB":soL((n/1048576).toFixed(1))+" MB";
 async function tinhXuat(){const lan=++E.lan;E.ra=null;$("x_ok").disabled=true;
   const cotH=E.loai==="to";const cot=Math.max(1,Math.min(S.fr.length,Math.round(+$("x_cot").value)||S.fr.length));
-  const rong=z=>cotH?Math.max(S.w*cot,S.h*Math.ceil(S.fr.length/cot))*z:Math.max(S.w,S.h)*z,duoc=z=>rong(z)<=(cotH?16000:8192)&&S.w*S.h*z*z*(E.loai==="png"?1:S.fr.length)<=4e8;
+  const rong=z=>cotH?Math.max(S.w*cot,S.h*Math.ceil(S.fr.length/cot))*z:Math.max(S.w,S.h)*z,duoc=z=>rong(z)<=(laTro()?256:cotH?16000:8192)&&S.w*S.h*z*z*(E.loai==="png"?1:S.fr.length)<=4e8;
   for(const b of $("x_phong").children)b.disabled=!duoc(+b.dataset.k);
   if(!duoc(E.z)){const z=[...$("x_phong").children].map(b=>+b.dataset.k).filter(duoc).pop();if(!z){$("x_tt").textContent=L("Bản vẽ quá lớn để xuất kiểu này.");return}E.z=z}
   bat($("x_loai"),E.loai);bat($("x_phong"),E.z);bat($("x_nen"),E.nen);bat($("x_lap"),E.lap);$("x_o").style.background=$("x_mn").value;
-  $("x_g_lap").hidden=E.loai!=="gif"||S.fr.length<2;$("x_g_cot").hidden=!cotH;$("x_co").textContent=L("Đang tạo file…");$("x_tt").textContent="";
+  $("x_g_nong").hidden=!laTro();$("x_g_nen").hidden=laTro();$("x_dn").hidden=true;$("x_g_lap").hidden=E.loai!=="gif"||S.fr.length<2;$("x_g_cot").hidden=!cotH;$("x_co").textContent=L("Đang tạo file…");$("x_tt").textContent="";
   await new Promise(r=>setTimeout(r,40));if(lan!==E.lan)return;
   try{let b,them="",z=E.z,xem;
-    if(E.loai==="gif"){let tr=performance.now();const g=await GIF.maHoa(S.fr.map(f=>({d:doNen(f.d),ms:f.ms})),S.w,S.h,{phong:z,lap:E.lap==="mai"?0:null,tien:async(i,n)=>{
+    if(E.loai==="gif"){let tr=performance.now();const g=await GIF.maHoa(S.fr.map(f=>({d:doNen(anh(f)),ms:f.ms})),S.w,S.h,{phong:z,lap:E.lap==="mai"?0:null,tien:async(i,n)=>{
         if(lan!==E.lan)throw new Error("huy");if(performance.now()-tr>60){$("x_co").textContent=L("Đang tạo file… {0}/{1}",i,n);await new Promise(r=>setTimeout(r));tr=performance.now()}}});
-      b=new Blob([g],{type:"image/gif"});E.ten=tenFile()+".gif";them=L("{0} x {1}, {2} khung.",S.w*z,S.h*z,S.fr.length)+(g.giam?L(" Bản vẽ có {0} màu, GIF chỉ giữ được 256 nên đã gộp màu gần nhau.",g.giam):"")+(E.nen==="ts"&&S.fr.some(f=>coMo(f.d))?L(" GIF không giữ được màu trong mờ: ô dày từ 50% thành đặc, mỏng hơn thì mất. Muốn giữ thì chọn nền Màu, hoặc xuất PNG."):"")}
-    else if(E.loai==="png"){b=await png([kh().d],1,z);E.ten=`${tenFile()} ${S.i+1}.png`;them=L("Khung {0}, {1} x {2}.",S.i+1,S.w*z,S.h*z)}
-    else if(E.loai==="to"){b=await png(S.fr.map(f=>f.d),cot,z);E.ten=tenFile()+" sprite.png";them=L("{0} x {1}, mỗi ô {2} x {3}.",S.w*cot*z,S.h*Math.ceil(S.fr.length/cot)*z,S.w*z,S.h*z)}
-    else{const ds=[];for(let i=0;i<S.fr.length;i++){const p=await png([S.fr[i].d],1,z);if(lan!==E.lan)return;if(!i)xem=p;ds.push({ten:`${tenFile()} ${String(i+1).padStart(3,"0")}.png`,b:new Uint8Array(await p.arrayBuffer())})}
+      b=new Blob([g],{type:"image/gif"});E.ten=tenFile()+".gif";them=L("{0} x {1}, {2} khung.",S.w*z,S.h*z,S.fr.length)+(g.giam?L(" Bản vẽ có {0} màu, GIF chỉ giữ được 256 nên đã gộp màu gần nhau.",g.giam):"")+(E.nen==="ts"&&S.fr.some(f=>coMo(anh(f)))?L(" GIF không giữ được màu trong mờ: ô dày từ 50% thành đặc, mỏng hơn thì mất. Muốn giữ thì chọn nền Màu, hoặc xuất PNG."):"")}
+    else if(laTro()){const dg=E.loai==="ani",n=Math.max(S.w,S.h)*z;b=new Blob([dg?ani(z):cur(anh(kh()),z)],{type:"application/octet-stream"});E.ten=tenFile()+(dg?".ani":".cur");
+      xem=dg?new Blob([await GIF.maHoa(S.fr.map(f=>({d:dac(anh(f)),ms:nhipTro(f.ms)*1000/60})),S.w,S.h,{phong:1,lap:0})],{type:"image/gif"}):await png([anh(kh())],1,1);if(lan!==E.lan)return;
+      them=(dg?L("Con trỏ {0} x {0}, {1} khung.",n,S.fr.length):L("Con trỏ {0} x {0}, lấy khung {1}.",n,S.i+1))+L(" Windows thường hiện con trỏ cỡ 32 x 32.")}
+    else if(E.loai==="png"){b=await png([anh(kh())],1,z);E.ten=`${tenFile()} ${S.i+1}.png`;them=L("Khung {0}, {1} x {2}.",S.i+1,S.w*z,S.h*z)}
+    else if(E.loai==="to"){b=await png(S.fr.map(anh),cot,z);E.ten=tenFile()+" sprite.png";them=L("{0} x {1}, mỗi ô {2} x {3}.",S.w*cot*z,S.h*Math.ceil(S.fr.length/cot)*z,S.w*z,S.h*z)}
+    else{const ds=[];for(let i=0;i<S.fr.length;i++){const p=await png([anh(S.fr[i])],1,z);if(lan!==E.lan)return;if(!i)xem=p;ds.push({ten:`${tenFile()} ${String(i+1).padStart(3,"0")}.png`,b:new Uint8Array(await p.arrayBuffer())})}
       b=zip(ds);E.ten=tenFile()+" png.zip";them=L("{0} file PNG, mỗi file {1} x {2}.",ds.length,S.w*z,S.h*z)}
     if(lan!==E.lan)return;
     if(E.url)URL.revokeObjectURL(E.url);E.url=URL.createObjectURL(xem||b);const im=$("x_img"),W=cotH?S.w*cot:S.w,Hh=cotH?S.h*Math.ceil(S.fr.length/cot):S.h;im.src=E.url;vuaO(im,W,Hh,240,240);
-    E.ra=b;$("x_tt").textContent=them;$("x_co").textContent=`${E.ten}, ${kb(b.size)}`;$("x_ok").disabled=false;
+    E.ra=b;$("x_tt").textContent=them;$("x_co").textContent=`${E.ten}, ${kb(b.size)}`;$("x_ok").disabled=false;if(laTro()){await im.decode().catch(()=>{});if(lan===E.lan)veNong()}
   }catch(e){if(e.message==="huy")return;console.error(e);$("x_co").textContent="";bao("Không tạo được file. Thử mức phóng nhỏ hơn.",1)}}
 $("x_ok").onclick=()=>{if(E.ra)taiVe(E.ra,E.ten)};
 $("d_xuat").addEventListener("close",()=>E.lan++);
@@ -1266,7 +1395,7 @@ addEventListener("keydown",e=>{const o=e.target;if(document.body.inert||document
   else if((k==="delete"||k==="backspace")&&V)lamVung("xoa");
   else if(k==="0")giua();else if(k==="p")chayThu();else if(k==="+"||k==="=")phong(1);else if(k==="-")phong(-1);
   else if(k.startsWith("arrow")&&!o.matches("input")){e.preventDefault();const[x,y]={arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]}[k];
-    if(V){nhac();V.x+=x;V.y+=y;ghepV();ghi()}else if(x)sang(S.i+x)}});
+    if(V){if(lopAn())return;nhac();V.x+=x;V.y+=y;ghepV();ghi()}else if(x)sang(S.i+x)}});
 addEventListener("keyup",e=>{if(e.key===" ")cach=false});
 addEventListener("paste",e=>{if(e.target.matches("input")||document.querySelector("dialog[open]"))return;const f=[...e.clipboardData.files].filter(f=>f.type.startsWith("image/"));if(f.length)nhanFile(f);else if(clip)lamVung("dan")});
 
@@ -1288,7 +1417,7 @@ function banMau(){const w=32,h=32,n=10,fr=[],m=["1a1c2c","257179","38b764","a7f0
 
 /* ---------- mở trang ---------- */
 (async()=>{
-  try{const n=JSON.parse(localStorage.getItem("pixelgif")||"{}");if(BANG[n.bang])bang=n.bang;if(n.luoi===false)luoi=false;$("mokt").checked=!!n.mo;$("lech").checked=!!n.lech;if(["cu","mau","khung","theo","tren"].includes(n.tab))TAB=n.tab;if(n.do)$("mokt_do").value=n.do}catch{}
+  try{const n=JSON.parse(localStorage.getItem("pixelgif")||"{}");if(BANG[n.bang])bang=n.bang;if(n.luoi===false)luoi=false;$("mokt").checked=!!n.mo;$("lech").checked=!!n.lech;if(["cu","mau","lop","khung","theo","tren"].includes(n.tab))TAB=n.tab;if(n.do)$("mokt_do").value=n.do}catch{}
   $("bm").value=bang;$("b_luoi").classList.toggle("on",luoi);nutChay();
   doiMan();S=banMoi(32,32);let cuoi=null;
   try{db=await Promise.race([moDB(),new Promise((_,l)=>setTimeout(l,4000))]);const id=localStorage.getItem("pixelgif_cuoi");if(id)cuoi=await kho("readonly",o=>o.get(id))}catch(e){tt("Không tự lưu được, nhớ bấm Lưu dự án")}
