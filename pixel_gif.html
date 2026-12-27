@@ -142,7 +142,15 @@ input#dd::-moz-range-thumb{width:9px;height:22px;border-radius:3px;background:#f
 dialog .luoi{grid-template-columns:repeat(auto-fill,30px);gap:5px}
 .luoi button:hover{outline:2px solid #fff;z-index:1}
 .luoi button.dc{outline:2px solid var(--vang);outline-offset:1px;z-index:1}
-#mau section{margin-top:12px}
+#mau section{margin-top:9px}
+.gapm h3{margin:0}
+.gapm h3 button{font-weight:600;font-size:13px;background:transparent;padding:3px 0;width:100%;justify-content:flex-start}
+.gapm h3 button::before{content:"";width:6px;height:6px;border:solid var(--mo);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px);margin:0 4px 0 3px;flex:none}
+.gapm.gapd h3 button::before{transform:rotate(-45deg)}
+.gapm h3 button:hover{color:var(--vang)}
+body:not(.dt) .gapm.gapd>:not(h3){display:none}
+body.dt .gapm h3 button{pointer-events:none;min-height:0}body.dt .gapm h3 button::before{display:none}
+#l_ls{margin:3px 0 9px}
 #mau select{width:100%;margin-bottom:6px}
 #khung{grid-area:khung;background:var(--bang);border-top:1px solid var(--ke);padding:8px 10px}
 #khung>.hang{margin-bottom:7px}
@@ -198,7 +206,7 @@ body.dt[data-tab=tren] #tren,body.dt[data-tab=theo] #theo{display:flex;flex-wrap
 body.dt[data-tab=cu] #cu,body.dt[data-tab=lop] #lop{display:block}
 body.dt[data-tab=mau] #mau{display:flex;flex-direction:column}
 body.dt #mau>*{flex:none}
-body.dt #mau>.mo,body.dt #dam{order:1}
+body.dt #mau>.mo,body.dt #mau>.luoi{order:1}
 body.dt #mau>.mo{margin-top:10px}
 body.dt #mau>section{order:2}
 body.dt #mau>#s_bm{order:0;margin-top:2px}
@@ -359,12 +367,14 @@ body.dt.gon{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 344px;grid-templ
     <div id="so4"><label title="Đỏ, 0 tới 255"><b style="color:#ff7b7b">R</b><input type="number" id="s_r" min="0" max="255" aria-label="Đỏ"></label><label title="Lục, 0 tới 255"><b style="color:#7be08a">G</b><input type="number" id="s_g" min="0" max="255" aria-label="Lục"></label><label title="Lam, 0 tới 255"><b style="color:#86b0ff">B</b><input type="number" id="s_b" min="0" max="255" aria-label="Lam"></label><label title="Độ dày màu, 1 tới 100%"><b>%</b><input type="number" id="s_a" min="1" max="100" aria-label="Độ dày màu"></label></div>
     <div id="dd_o"><div class="mo" id="dd_h"><span>Độ dày màu</span><output id="dd_s"></output></div><input type="range" id="dd" min="1" max="100" step="1" value="100" aria-label="Độ dày màu">
     <div class="mo" id="dd_n" hidden>Màu trong mờ, thấy lớp dưới. PNG giữ nguyên; GIF thì mỗi ô chỉ đặc hoặc trong suốt.</div></div></div>
-  <div class="mo">Đậm nhạt</div>
+  <div class="mo" id="ls_t">Màu vừa dùng</div>
+  <div class="luoi" id="l_ls"></div>
+  <div class="mo" id="dam_t">Đậm nhạt</div>
   <div class="luoi" id="dam"></div>
-  <section id="s_bm"><h3>Bảng màu</h3><select id="bm" aria-label="Bảng màu có sẵn"></select><div class="luoi" id="l_bm"></div></section>
+  <section id="s_bm" class="gapm gapd"><h3><button aria-expanded="false">Bảng màu</button></h3><select id="bm" aria-label="Bảng màu có sẵn"></select><div class="luoi" id="l_bm"></div></section>
   <section id="s_toi"><h3>Màu của tôi</h3><div class="luoi" id="l_toi"></div></section>
-  <section><h3>Đang có trong bản vẽ <span class="mo" id="so_mau"></span></h3><div class="luoi" id="l_co"></div>
-    <button id="b_thay" style="width:100%;margin-top:8px">Thay một màu…</button></section>
+  <section id="s_co" class="gapm gapd"><h3><button aria-expanded="false">Đang có trong bản vẽ <span class="mo" id="so_mau"></span></button></h3><div class="luoi" id="l_co"></div></section>
+  <section><button id="b_thay" style="width:100%">Thay một màu…</button></section>
 </div>
 <div id="lop">
   <div class="dau"><h3>Lớp (layer)</h3><button id="l_them">Thêm lớp</button></div>
@@ -647,7 +657,8 @@ if(typeof module!=="undefined")module.exports=GIF;
 const $=i=>document.getElementById(i),TOIDA=512;
 /* ---------- tiếng Việt / English ----------
    Chữ gốc viết tiếng Việt, EN là bảng dịch. Thêm chữ mới thì thêm vào đây; {0|frame|frames} = số kèm chữ ít / nhiều. */
-const EN={"{0}/60 giây":"{0}/60 s","Đơn vị thời gian":"Time unit","Đơn vị thời gian: ms (phần nghìn giây) hoặc s/60 (phần 60 giây, như con trỏ .ani của Windows)":"Time unit: ms (milliseconds) or s/60 (sixtieths of a second, like Windows .ani cursors)",
+const EN={"Màu vừa dùng":"Recent colors","Giữ Ctrl + kéo":"Hold Ctrl + drag","Đang ở Chọn vùng: chọn thêm chỗ khác. Bấm vào chỗ đã chọn thì bỏ chỗ đó":"With Select area: add another area. Click a selected area to remove it",
+"{0}/60 giây":"{0}/60 s","Đơn vị thời gian":"Time unit","Đơn vị thời gian: ms (phần nghìn giây) hoặc s/60 (phần 60 giây, như con trỏ .ani của Windows)":"Time unit: ms (milliseconds) or s/60 (sixtieths of a second, like Windows .ani cursors)",
 "Phím F2":"Press F2","Chỉnh tốc độ khung đang chọn (gõ số rồi Enter)":"Set the timing of the selected frames (type a number, press Enter)",
 "Giữ Ctrl + bấm":"Hold Ctrl + click","Lấy màu ngay trên hình":"Pick a color from the drawing","Áp độ dày này cho mọi khung":"Apply opacity to all frames","Khung đang mở dày bao nhiêu thì mọi khung dày bấy nhiêu":"Give every frame the opacity of the current frame","Đã áp độ dày này cho mọi khung.":"Opacity applied to all frames.",
 "Phím tắt":"Shortcuts","Xem mọi phím tắt":"See all keyboard shortcuts","Đã xóa {0} khung. Ctrl+Z để lấy lại.":"{0|frame|frames} deleted. Press Ctrl+Z to bring back.","Đã xóa {0} lớp ở mọi khung. Ctrl+Z để lấy lại.":"{0|layer|layers} deleted from every frame. Press Ctrl+Z to bring back.","Khung đã chép cỡ {0} x {1}, khác cỡ bản này nên không dán được.":"The copied frames are {0} x {1}, a different size from this drawing, so they cannot be pasted.","Lớp đã chép cỡ {0} x {1}, khác cỡ bản này nên không dán được.":"The copied layers are {0} x {1}, a different size from this drawing, so they cannot be pasted.","Xóa {0} lớp":"Delete {0}","Bấm vào khung hoặc lớp cần xóa trước đã.":"Click the frame or layer to delete first.","Đã chép {0} khung. Ctrl+V để dán.":"{0|frame|frames} copied. Press Ctrl+V to paste.","Đã chép {0} lớp. Ctrl+V để dán.":"{0|layer|layers} copied. Press Ctrl+V to paste.","Bấm vào khung, lớp, hoặc khoanh một vùng trước đã.":"Click a frame or layer, or select an area first.","Chưa chép gì để dán.":"Nothing copied yet.","Chép, dán, xóa":"Copy, paste, delete","Chép vùng, khung hoặc lớp đang chọn":"Copy the selected area, frames or layers","Cắt (xóa và nhớ lại để dán)":"Cut (delete and keep for pasting)","Dán. Dán được cả ảnh chép từ chỗ khác":"Paste, including images copied elsewhere","Nhân đôi khung hoặc lớp":"Duplicate frames or layers","Hoàn tác / làm lại":"Undo / redo","Chọn nhiều khung, nhiều lớp":"Select several frames or layers","Ctrl + bấm":"Ctrl + click","Thêm bớt từng cái":"Add or remove one","Shift + bấm":"Shift + click","Chọn cả dãy":"Select a range","Gom các lớp đang chọn thành nhóm":"Group the selected layers","Bỏ nhóm, hoặc đưa lớp ra khỏi nhóm":"Ungroup, or take a layer out of its group","Khung hình":"Frames","Khung trước / khung sau":"Previous / next frame","Đổi khung, hoặc nhích vùng đang chọn":"Change frame, or nudge the selected area","Chọn thêm khung bên cạnh":"Extend the frame selection","Công cụ":"Tools","Tô theo mẫu":"Trace the reference","Nét nhỏ / nét to":"Smaller / larger brush","Nhìn và file":"View and files","Phóng to / thu nhỏ":"Zoom in / out","Giữ phím cách":"Hold Space","Kéo để dời khung nhìn":"Drag to pan the view","Xuất file":"Export",
@@ -674,7 +685,7 @@ const EN={"{0}/60 giây":"{0}/60 s","Đơn vị thời gian":"Time unit","Đơn 
 "Xuất":"Export","Xem trước file sẽ xuất":"Preview of the exported file","Loại file":"File type","Ảnh động GIF":"Animated GIF","PNG khung này":"PNG, this frame","PNG mọi khung (zip)":"PNG, all frames (zip)","Tờ sprite PNG":"PNG sprite sheet","Phóng to (không nhòe)":"Enlarge (stays sharp)","Nền":"Background","Màu nền":"Background color","Lặp":"Loop","Lặp mãi":"Forever","Chạy 1 lần":"Play once","Số khung mỗi hàng":"Frames per row","Lưu về máy":"Download","Thả file vào đây để mở":"Drop files here to open",
 "Bản vẽ quá lớn để xuất kiểu này.":"The drawing is too large to export this way.","Đang tạo file…":"Creating file…","Đang tạo file… {0}/{1}":"Creating file… {0}/{1}","{0} x {1}, {2} khung.":"{0} x {1}, {2|frame|frames}."," Bản vẽ có {0} màu, GIF chỉ giữ được 256 nên đã gộp màu gần nhau.":" The drawing has {0} colors. GIF holds only 256, so similar colors were merged.","Khung {0}, {1} x {2}.":"Frame {0}, {1} x {2}.","{0} x {1}, mỗi ô {2} x {3}.":"{0} x {1}, each cell {2} x {3}.","{0} file PNG, mỗi file {1} x {2}.":"{0|PNG file|PNG files}, {1} x {2} each.","Không tạo được file. Thử mức phóng nhỏ hơn.":"Could not create the file. Try a smaller enlargement.",
 "Bút":"Pencil","Tẩy":"Eraser","Đổ màu":"Fill","Lấy màu":"Pick color","Đường thẳng":"Line","Chữ nhật":"Rectangle","Hình tròn":"Ellipse","Chọn vùng":"Select area","Dời khung nhìn":"Pan view",
-"Bấm hoặc kéo để vẽ. Giữ Ctrl hoặc bấm chuột phải: lấy màu.":"Click or drag to draw. Hold Ctrl or right-click to pick a color.","Bấm hoặc kéo để xóa thành trong suốt.":"Click or drag to erase to transparent.","Rê chuột thấy trước vùng sẽ đổi màu, rồi bấm.":"Hover to preview the area that will change, then click.","Bấm vào pixel nào thì lấy màu pixel đó.":"Click a pixel to pick its color.","Kéo từ điểm đầu tới điểm cuối.":"Drag from start to end.","Kéo chéo từ góc này sang góc kia.":"Drag from one corner to the opposite one.","Kéo để khoanh vùng. Kéo ô vàng ở góc để đổi dáng khung, kéo bên trong để dời.":"Drag to select. Drag a yellow corner to reshape the frame, drag inside to move.","Kéo để xem chỗ khác, không đụng tới hình.":"Drag to look around. The picture is not changed.",
+"Bấm hoặc kéo để vẽ. Giữ Ctrl hoặc bấm chuột phải: lấy màu.":"Click or drag to draw. Hold Ctrl or right-click to pick a color.","Bấm hoặc kéo để xóa thành trong suốt.":"Click or drag to erase to transparent.","Rê chuột thấy trước vùng sẽ đổi màu, rồi bấm.":"Hover to preview the area that will change, then click.","Bấm vào pixel nào thì lấy màu pixel đó.":"Click a pixel to pick its color.","Kéo từ điểm đầu tới điểm cuối.":"Drag from start to end.","Kéo chéo từ góc này sang góc kia.":"Drag from one corner to the opposite one.","Kéo để khoanh vùng. Kéo ô vàng ở góc để đổi dáng khung, kéo bên trong để dời. Giữ Ctrl để chọn thêm chỗ khác.":"Drag to select. Drag a yellow corner to reshape the frame, drag inside to move. Hold Ctrl to add more areas.","Kéo để xem chỗ khác, không đụng tới hình.":"Drag to look around. The picture is not changed.",
 "Kéo để dời ảnh mẫu, kéo ô vàng ở góc để phóng to thu nhỏ. Sang công cụ khác là mẫu nằm yên.":"Drag to move the reference, drag a yellow corner to scale it. It stays put while you use other tools.","Quét tới đâu, ô đó tự lấy màu của ảnh mẫu tại chỗ đó.":"Each pixel you brush takes the reference color at that spot.","Bấm vào ảnh mẫu để lấy màu tại chỗ đó.":"Click the reference image to pick the color there.",
 "Chèn ảnh mẫu trước đã.":"Add a reference image first.","Chỗ này trong suốt, không có màu để lấy.":"This spot is transparent, there is no color to pick.","Chưa chép gì. Khoanh một vùng rồi bấm Chép trước.":"Nothing copied yet. Select an area and click Copy first.","Khoanh một vùng trước đã, hoặc bấm Chọn hết.":"Select an area first, or click Select all.","Đã chép. Sang khung khác bấm Dán cũng được.":"Copied. You can paste it into another frame too.","Mã màu gồm 6 chữ số, ví dụ #ff8800.":"A color code has 6 digits, for example #ff8800.","Màu này đã có trong Màu của tôi.":"This color is already in My colors.","Phải còn ít nhất một khung.":"At least one frame must remain.","Mọi khung đã là {0}.":"All frames are already {0}.","Mọi khung giờ hiện {0}.":"All frames now show for {0}.","Mới có một khung. Bấm Nhân đôi, sửa khác đi một chút rồi chạy thử.":"There is only one frame. Click Duplicate, change it a little, then play.",
 "Đang tự lưu…":"Autosaving…","Đã tự lưu":"Autosaved","Không tự lưu được, nhớ bấm Lưu dự án":"Autosave failed, use Save project","Đã lưu “{0}” vào thư mục tải về của trình duyệt.":"Saved “{0}” to your browser's download folder.",
@@ -687,7 +698,7 @@ const EN={"{0}/60 giây":"{0}/60 s","Đơn vị thời gian":"Time unit","Đơn 
 "Lớp này đang khóa. Bấm hình ổ khóa để mở.":"This layer is locked. Click the padlock to unlock it.","Nhóm chứa lớp này đang ẩn. Bấm hình con mắt của nhóm để hiện.":"The group holding this layer is hidden. Click the group's eye to show it.","Nhóm chứa lớp này đang khóa. Bấm hình ổ khóa của nhóm để mở.":"The group holding this layer is locked. Click the group's padlock to unlock it.","Có lớp đang khóa. Mở khóa trước đã.":"A layer here is locked. Unlock it first.","Hai lớp phải ở cùng một nhóm, hoặc cùng ở ngoài nhóm, mới gộp được.":"Both layers must be in the same group, or both outside groups, to merge.","Hiện hết các lớp trong nhóm rồi hãy gộp.":"Show every layer in the group before merging.","Phải còn ít nhất một lớp.":"At least one layer must remain.","Tối đa {0} lớp.":"Up to {0} layers."," Lớp đang khóa được giữ nguyên.":" Locked layers are left as they are.","Ẩn nhóm này":"Hide this group","Hiện nhóm này":"Show this group","Gộp xuống":"Merge","Xóa lớp":"Delete","Nhập lớp này vào lớp ngay bên dưới, ở mọi khung":"Merge into the layer below, in every frame","Ẩn lớp này":"Hide this layer","Hiện lớp này":"Show this layer","Bấm đúp để đổi tên":"Double-click to rename","Bấm để đổi tên":"Click to rename","Tên lớp":"Layer name",
 "Lớp này đang ẩn. Bấm hình con mắt để hiện lớp rồi hãy vẽ.":"This layer is hidden. Click the eye to show it before drawing.","Đã xóa lớp ở mọi khung. Bấm Hoàn tác để lấy lại.":"Layer deleted in every frame. Click Undo to bring it back.","Hiện cả hai lớp lên rồi hãy gộp.":"Show both layers before merging.",
 "Con trỏ chuột .cur":"Mouse cursor .cur","Con trỏ động .ani":"Animated cursor .ani","Điểm bấm":"Hotspot","Đặt điểm bấm con trỏ":"Set cursor hotspot","Để máy tự tìm":"Find automatically","Lấy pixel gần góc trên bên trái nhất":"Uses the pixel closest to the top left corner","Bấm vào pixel là đầu nhọn của con trỏ chuột. Chỉ dùng khi xuất .cur, .ani.":"Click the pixel that is the cursor's tip. Only used for .cur and .ani export.","Thử con trỏ":"Test cursor","Thử":"Test","Đổi nền":"Background","Đổi nền sáng, tối, nhiều màu":"Switch between light, dark and colorful","Phóng to gấp đôi để nhìn kỹ":"Double the size for a closer look","Đóng ô thử":"Close test area","Nút":"Button","Bấm thử":"Click me","Bật tắt ô thử: chuột biến thành hình đang vẽ":"Show or hide the test area: the mouse becomes your drawing","Kéo ngón tay để dời, nhấc tay là bấm.":"Drag to move, lift your finger to click.","Đưa chuột vào đây rồi bấm thử.":"Move the mouse in here and click.","Trúng! Dấu đỏ là chỗ vừa bấm.":"Hit! The red mark is where you clicked.","Trượt. Dấu đỏ là chỗ vừa bấm.":"Missed. The red mark is where you clicked.","Đỏ":"Red","Lục":"Green","Lam":"Blue","Đỏ, 0 tới 255":"Red, 0 to 255","Lục, 0 tới 255":"Green, 0 to 255","Lam, 0 tới 255":"Blue, 0 to 255","Độ dày màu, 1 tới 100%":"Opacity, 1 to 100%","Ngang":"X","Dọc":"Y","Bấm vào ảnh xem trước để đặt đầu nhọn của con trỏ.":"Click the preview to set the cursor's pointing tip.","Con trỏ {0} x {0}, {1} khung.":"Cursor {0} x {0}, {1|frame|frames}.","Con trỏ {0} x {0}, lấy khung {1}.":"Cursor {0} x {0}, from frame {1}."," Windows thường hiện con trỏ cỡ 32 x 32.":" Windows usually shows cursors at 32 x 32.",
-"Vòng màu":"Color wheel","Vòng ngoài: chọn màu. Tam giác: đậm, nhạt.":"Ring: hue. Triangle: light and dark.","Độ dày màu":"Opacity"," GIF không giữ được màu trong mờ: ô dày từ 50% thành đặc, mỏng hơn thì mất. Muốn giữ thì chọn nền Màu, hoặc xuất PNG.":" GIF can't keep see-through colors: pixels at 50% or more become solid, thinner ones disappear. To keep them, choose a background Color or export PNG.","Khung kéo góc":"Frame","Khoanh tự do":"Freehand","Kéo vòng quanh phần cần chọn, nhấc ra là xong. Kéo bên trong để dời.":"Draw around the part you want, then release. Drag inside to move it.","Màu trong mờ, thấy lớp dưới. PNG giữ nguyên; GIF thì mỗi ô chỉ đặc hoặc trong suốt.":"See-through color. PNG keeps it; in a GIF each pixel is either solid or transparent.",
+"Vòng màu":"Color wheel","Vòng ngoài: chọn màu. Tam giác: đậm, nhạt.":"Ring: hue. Triangle: light and dark.","Độ dày màu":"Opacity"," GIF không giữ được màu trong mờ: ô dày từ 50% thành đặc, mỏng hơn thì mất. Muốn giữ thì chọn nền Màu, hoặc xuất PNG.":" GIF can't keep see-through colors: pixels at 50% or more become solid, thinner ones disappear. To keep them, choose a background Color or export PNG.","Khung kéo góc":"Frame","Khoanh tự do":"Freehand","Kéo vòng quanh phần cần chọn, nhấc ra là xong. Kéo bên trong để dời. Giữ Ctrl để chọn thêm chỗ khác.":"Draw around the part you want, then release. Drag inside to move it. Hold Ctrl to add more areas.","Màu trong mờ, thấy lớp dưới. PNG giữ nguyên; GIF thì mỗi ô chỉ đặc hoặc trong suốt.":"See-through color. PNG keeps it; in a GIF each pixel is either solid or transparent.",
 "Bản vẽ":"Drawing","Thạch nhảy":"Bouncing slime"
 };
 let TI="vi";try{if(localStorage.getItem("pixelgif_tieng")==="en")TI="en"}catch{}
@@ -805,7 +816,7 @@ function veThat(){
   if(!C.chay){cx.lineWidth=Math.max(1,Math.round(1.5*dpr()));cx.strokeStyle="#ffd23f";cx.setLineDash([6,5]);
     if($("dx_n").checked){cx.beginPath();cx.moveTo(w/2,-12);cx.lineTo(w/2,h+12);cx.stroke()}
     if($("dx_d").checked){cx.beginPath();cx.moveTo(-12,h/2);cx.lineTo(w+12,h/2);cx.stroke()}
-    cx.setLineDash([]);if(cu==="nong")veDau(z);if(V)netV(z);if(K&&K.k==="tudo")netP(K.ds,z,false);
+    cx.setLineDash([]);if(cu==="nong")veDau(z);if(K&&K.them)netV(z,K.them);if(V)netV(z);if(K&&K.k==="tudo")netP(K.ds,z,false);
     if(t&&cu==="doim"){const a=gocMau(t);khungNet(t.x*z,t.y*z,t.ds[0].w*t.k*z,t.ds[0].h*t.k*z);for(const[x,y]of a){cx.fillStyle="#ffd23f";cx.fillRect(x*z-6*dpr(),y*z-6*dpr(),12*dpr(),12*dpr());cx.lineWidth=1;cx.strokeStyle="#000";cx.strokeRect(x*z-6*dpr(),y*z-6*dpr(),12*dpr(),12*dpr())}}}
   cx.restore();if(KL&&re&&K&&!["nhin","doim","doi"].includes(K.k))kinhLup();
   $("phong").textContent=(z/dpr()<1?Math.round(z/dpr()*100)/100:Math.round(z/dpr()*10)/10)+"x";
@@ -815,8 +826,13 @@ function kinhLup(){ // ngón tay che mất ô đang vẽ: hiện phóng to ở g
   lup.width=lup.height=D;const g=lup.getContext("2d");g.fillStyle="#0e0f12";g.fillRect(0,0,D,D);g.imageSmoothingEnabled=false;g.drawImage(cv,mx-n/2,my-n/2,n,n,0,0,D,D);
   const o=z*k;g.lineWidth=3;g.strokeStyle="#000";g.strokeRect(D/2-o/2,D/2-o/2,o,o);g.lineWidth=1.5;g.strokeStyle="#fff";g.strokeRect(D/2-o/2,D/2-o/2,o,o);
   cx.drawImage(lup,X,t);cx.lineWidth=2*dpr();cx.strokeStyle="#ffd23f";cx.strokeRect(X,t,D,D)}
-function netP(P,z,kin=true){cx.beginPath();for(const[a,b]of P)cx.lineTo(a*z,b*z);if(kin)cx.closePath();cx.lineWidth=2;cx.strokeStyle="#000";cx.stroke();cx.setLineDash([6,6]);cx.strokeStyle="#fff";cx.stroke();cx.setLineDash([])}
-function netV(z){const P=dinhV();netP(P,z);if(V.td)return;const c=5*dpr();cx.lineWidth=1;cx.strokeStyle="#000";
+function netM(v,z){const{w,h,m}=v,E=m._e||(m._e=(()=>{const e=[],c=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&m[y*w+x];
+    for(let y=0;y<=h;y++)for(let x=0;x<w;x++)if(!c(x,y)!==!c(x,y-1)){const x0=x;while(x+1<w&&!c(x+1,y)!==!c(x+1,y-1))x++;e.push([x0,y,x+1,y])}
+    for(let x=0;x<=w;x++)for(let y=0;y<h;y++)if(!c(x,y)!==!c(x-1,y)){const y0=y;while(y+1<h&&!c(x,y+1)!==!c(x-1,y+1))y++;e.push([x,y0,x,y+1])}return e})());
+  cx.beginPath();for(const[a,b,c,d]of E){cx.moveTo((v.x+a)*z,(v.y+b)*z);cx.lineTo((v.x+c)*z,(v.y+d)*z)}netD()}
+function netP(P,z,kin=true){cx.beginPath();for(const[a,b]of P)cx.lineTo(a*z,b*z);if(kin)cx.closePath();netD()}
+function netD(){cx.lineWidth=2;cx.strokeStyle="#000";cx.stroke();cx.setLineDash([6,6]);cx.strokeStyle="#fff";cx.stroke();cx.setLineDash([])}
+function netV(z,v=V){if(v.nh)return netM(v,z);const P=dinhV(v);netP(P,z);if(v.td||v!==V)return;const c=5*dpr();cx.lineWidth=1;cx.strokeStyle="#000";
   for(const[a,b]of P){cx.fillStyle="#ffd23f";cx.fillRect(a*z-c,b*z-c,2*c,2*c);cx.strokeRect(a*z-c,b*z-c,2*c,2*c)}}
 /* điểm bấm (hot spot): chữ thập chừa trống đúng ô được chọn */
 function veDau(z){const p=diemNong(true),x=p.x*z,y=p.y*z,d=Math.max(z*1.5,14*dpr());for(const[m,l]of[["#000",4],["#ffd23f",2]]){cx.strokeStyle=m;cx.lineWidth=l*dpr();cx.beginPath();const a=x+z/2,b=y+z/2;
@@ -836,7 +852,7 @@ const CC=[
 ["thang","Đường thẳng","L","Kéo từ điểm đầu tới điểm cuối.","M4 16 16 4"],
 ["cn","Chữ nhật","R","Kéo chéo từ góc này sang góc kia.","M3 5h14v10H3z"],
 ["tron","Hình tròn","O","Kéo chéo từ góc này sang góc kia.","M10 4c4 0 7 2.700 7 6s-3 6-7 6-7-2.700-7-6 3-6 7-6z"],
-["chon","Chọn vùng","M","Kéo để khoanh vùng. Kéo ô vàng ở góc để đổi dáng khung, kéo bên trong để dời.","M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4M9 3h2M9 17h2M3 9v2M17 9v2"],
+["chon","Chọn vùng","M","Kéo để khoanh vùng. Kéo ô vàng ở góc để đổi dáng khung, kéo bên trong để dời. Giữ Ctrl để chọn thêm chỗ khác.","M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4M9 3h2M9 17h2M3 9v2M17 9v2"],
 ["tayk","Dời khung nhìn","H","Kéo để xem chỗ khác, không đụng tới hình.","M10 3v14M3 10h14M8 5l2-2 2 2M8 15l2 2 2-2M5 8l-2 2 2 2M15 8l2 2-2 2"],
 ["nong","Điểm bấm","K","Bấm vào pixel là đầu nhọn của con trỏ chuột. Chỉ dùng khi xuất .cur, .ani.","M10 2v6M10 12v6M2 10h6M12 10h6M10 9.500v1"]];
 const CM=[["doim","","","Kéo để dời ảnh mẫu, kéo ô vàng ở góc để phóng to thu nhỏ. Sang công cụ khác là mẫu nằm yên."],
@@ -900,9 +916,18 @@ function veTruoc(z){ // rê chuột thấy trước
 }
 const trong=p=>p.x>=0&&p.y>=0&&p.x<S.w&&p.y<S.h;
 const trongV=p=>V&&p.x>=V.x&&p.y>=V.y&&p.x<V.x+V.w&&p.y<V.y+V.h&&(!V.m||!!V.m[(p.y-V.y)*V.w+p.x-V.x]);
-/* vùng chọn lệch: V.P = các đỉnh (tính từ góc V.x, V.y), V.m = ô nào nằm trong, V.td = khoanh tự do. Không có P, m là khung vuông vắn */
+/* vùng chọn lệch: V.P = các đỉnh (tính từ góc V.x, V.y), V.m = ô nào nằm trong, V.td = khoanh tự do. Không có P, m là khung vuông vắn.
+   V.nh = nhiều chỗ rời nhau (giữ Ctrl để chọn thêm): chỉ có m, không có P, viền vẽ theo mép các ô */
+const taoM=(x,y,w,h,co)=>{ // co(x, y) = ô đó có được chọn không, tính theo bản vẽ; tự cắt bớt cho vừa khít
+  let a=w,b=h,c=-1,d=-1,n=0;for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(co(x+i,y+j)){n++;a=Math.min(a,i);b=Math.min(b,j);c=Math.max(c,i);d=Math.max(d,j)}
+  if(!n)return null;const W=c-a+1,Hh=d-b+1,X=x+a,Y=y+b;if(n===W*Hh)return{x:X,y:Y,w:W,h:Hh};
+  const m=new Uint8Array(W*Hh);for(let j=0;j<Hh;j++)for(let i=0;i<W;i++)m[j*W+i]=co(X+i,Y+j)?1:0;return{x:X,y:Y,w:W,h:Hh,m,td:true,nh:true}};
+const oV=(v,x,y)=>x>=v.x&&y>=v.y&&x<v.x+v.w&&y<v.y+v.h&&(!v.m||!!v.m[(y-v.y)*v.w+x-v.x]);
+const hopV=(a,b)=>taoM(0,0,S.w,S.h,(x,y)=>!!(a&&oV(a,x,y)||b&&oV(b,x,y)));
+function boChoV(v,p){const bo=new Set(),d=[[p.x,p.y]];while(d.length){const[x,y]=d.pop(),k=y*S.w+x;if(x<0||y<0||x>=S.w||y>=S.h||bo.has(k)||!oV(v,x,y))continue;bo.add(k);d.push([x+1,y],[x-1,y],[x,y+1],[x,y-1])}
+  return taoM(0,0,S.w,S.h,(x,y)=>oV(v,x,y)&&!bo.has(y*S.w+x))}
 let kieuV="khung";
-const dinhV=()=>(V.P||[[0,0],[V.w,0],[V.w,V.h],[0,V.h]]).map(([a,b])=>[a+V.x,b+V.y]);
+const dinhV=(v=V)=>(v.P||[[0,0],[v.w,0],[v.w,v.h],[0,v.h]]).map(([a,b])=>[a+v.x,b+v.y]);
 function taoV(P,td){const X=P.map(p=>p[0]),Y=P.map(p=>p[1]),x=Math.floor(Math.min(...X)),y=Math.floor(Math.min(...Y)),w=Math.ceil(Math.max(...X))-x,h=Math.ceil(Math.max(...Y))-y;if(w<1||h<1)return null;
   const m=new Uint8Array(w*h);let n=0;
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const a=x+i+.5,b=y+j+.5;let t=false;for(let k=0,l=P.length-1;k<P.length;l=k++){const[c,d]=P[k],[e,f]=P[l];if(d>b!==f>b&&a<(e-c)*(b-d)/(f-d)+c)t=!t}if(t){m[j*w+i]=1;n++}}
@@ -940,13 +965,14 @@ const batDau=e=>{
   if(C.chay){S.i=C.i;dung();moi()}
   if(e.button===1||cu==="tayk"||cach){K={k:"nhin",x:e.clientX,y:e.clientY,nx:N.x,ny:N.y};cv.style.cursor="grabbing";return}
   if(e.pointerType==="touch"&&["do","lay","laym"].includes(cu)){K={k:"cho",q:p};return ve()}
-  if((e.ctrlKey||e.metaKey)&&!e.button&&e.pointerType!=="touch"){layMau(p);K={k:"hut"};return}
+  const ct=(e.ctrlKey||e.metaKey)&&e.pointerType!=="touch";if(ct&&!e.button&&cu!=="chon"){layMau(p);K={k:"hut"};return}
   if(e.button===2||cu==="lay"||cu==="laym"){layMau(p);if((cu==="lay"||cu==="laym")&&e.button!==2&&trong(p))chonCC("but");return}
   if(e.button)return;
   if(cu==="doim"){const f=diemLe(e),t=S.tc,g=gocMau(t),n=g.findIndex(([x,y])=>Math.max(Math.abs(x-f.x),Math.abs(y-f.y))*N.z<=12*dpr());K={k:"doim",f,goc:t,neo:n<0?null:g[3-n]};return}
   if(cu==="nong"){K={k:"nong",v:S.nong||null};S.nong=kepN(p);veDN();return ve()}
   if(cu==="do")return doMau(p);
   if(cu==="chon"){
+    if(ct){K=kieuV==="tudo"?{k:"tudo",p,q:p,v:V,them:V,ct,ds:[keoTrong(diemV(e))]}:{k:"khoanh",p,q:p,v:V,them:V,ct};V=null;return ve()}
     const n=gocV(e);if(n>=0){K={k:"goc",n,v:V,P:dinhV()};return}
     if(trongV(p)){if(lopAn())return;K={k:"doi",p,x:V.x,y:V.y};return}
     if(kieuV==="tudo"){K={k:"tudo",v:V,ds:[keoTrong(diemV(e))]};V=null;return ve()}
@@ -957,15 +983,16 @@ const batDau=e=>{
   ve()};
 cv.onpointermove=e=>{
   if(e.pointerType==="touch"){if(!NG.has(e.pointerId))return;NG.set(e.pointerId,cham1(e));if(G)return chum();if(K&&K.id!==e.pointerId)return;KL=cham1(e)}
-  if(!K&&e.pointerType!=="touch")datHut(e.ctrlKey||e.metaKey);
+  if(!K&&e.pointerType!=="touch")datHut((e.ctrlKey||e.metaKey)&&cu!=="chon");
   const p=diem(e);const doi=!re||re.x!==p.x||re.y!==p.y;re=p;
   $("toado").textContent=trong(p)?`${p.x+1}, ${p.y+1}`+(K&&K.p&&["cn","tron","khoanh","thang"].includes(K.k)?`   ${Math.abs(p.x-K.p.x)+1} x ${Math.abs(p.y-K.p.y)+1}`:""):"";
-  if(!K){if(cu==="chon")cv.style.cursor=gocV(e)>=0?"pointer":trongV(p)?"move":"crosshair";if(doi)ve();return}
+  if(!K){if(cu==="chon")cv.style.cursor=e.ctrlKey||e.metaKey?"copy":gocV(e)>=0?"pointer":trongV(p)?"move":"crosshair";if(doi)ve();return}
   if(K.k==="nhin"){vuaMan=false;const k=cv.width/cv.getBoundingClientRect().width;N.x=Math.round(K.nx+(e.clientX-K.x)*k);N.y=Math.round(K.ny+(e.clientY-K.y)*k);return ve()}
   if(K.k==="doim"){const f=diemLe(e),t=K.goc,A=t.ds[0],lam=v=>t.px?Math.round(v):v;
     if(!K.neo)S.tc={...t,x:lam(t.x+f.x-K.f.x),y:lam(t.y+f.y-K.f.y)};
     else{const[nx,ny]=K.neo,k=Math.max(1/Math.max(A.w,A.h),Math.abs(f.x-nx)/A.w,Math.abs(f.y-ny)/A.h);S.tc={...t,k,x:nx<=t.x+1e-6?nx:nx-A.w*k,y:ny<=t.y+1e-6?ny:ny-A.h*k}}
     veTheo();return ve()}
+  if(K.ct&&doi)K.dc=true;
   if(K.k==="tudo"){for(const v of e.getCoalescedEvents?.().concat(e)||[e])K.ds.push(keoTrong(diemV(v)));return ve()}
   if(K.k==="goc"){const f=diemV(e),P=K.P.map(a=>[...a]);P[K.n]=[Math.max(0,Math.min(S.w,Math.round(f.x))),Math.max(0,Math.min(S.h,Math.round(f.y)))];V=taoV(P)||V;return ve()}
   if(!doi)return;
@@ -983,6 +1010,8 @@ function tha(huy){const k=K;K=null;if(!k||k.k==="hut")return;
   if(k.k==="cho"){if(!huy&&trong(k.q)){if(cu==="do")doMau(k.q);else{layMau(k.q);chonCC("but")}}return ve()}
   if(k.k==="nong"){const n=S.nong;if(huy||k.v&&k.v.x===n.x&&k.v.y===n.y){S.nong=k.v;veDN();return ve()}return ghi()}
   if(k.k==="tudo")V=huy?k.v:taoV(k.ds,true);
+  if(k.ct&&!huy){ // giữ Ctrl: kéo = chọn thêm chỗ nữa, bấm vào chỗ đang chọn = bỏ chỗ đó, bấm chỗ khác = thêm đúng ô đó
+    if(!k.dc)V=k.them&&oV(k.them,k.p.x,k.p.y)?boChoV(k.them,k.p):trong(k.p)?hopV(k.them,{x:k.p.x,y:k.p.y,w:1,h:1}):k.them;else V=hopV(k.them,V)}
   if(k.k==="khoanh"||k.k==="tudo"||k.k==="goc"){if(huy)V=k.v;veTheo();return ve()}
   if(k.k==="doim"){if(huy){S.tc=k.goc;veTheo();return ve()}if(S.tc!==k.goc)ghi();return}
   if(k.k==="doi"){if(huy){V.x=k.x;V.y=k.y;if(V.px)ghepV();ve()}else if(V.x!==k.x||V.y!==k.y)ghi();return}
@@ -1006,21 +1035,25 @@ function lamVung(v){dung();
   if(v==="bo"){V=null;veTheo();return ve()}
   if(!["chep","het","bo"].includes(v)&&lopAn())return;
   if(v==="dan"){if(!clip)return bao("Chưa chép gì. Khoanh một vùng rồi bấm Chép trước.");chonCC("chon");
-    V={x:Math.max(0,Math.min(clip.x,S.w-1)),y:Math.max(0,Math.min(clip.y,S.h-1)),w:clip.w,h:clip.h,m:clip.m,P:clip.P,td:clip.td,px:clip.px,nen:kh().d};ghepV();return ghi()}
+    V={x:Math.max(0,Math.min(clip.x,S.w-1)),y:Math.max(0,Math.min(clip.y,S.h-1)),w:clip.w,h:clip.h,m:clip.m,P:clip.P,td:clip.td,nh:clip.nh,px:clip.px,nen:kh().d};ghepV();return ghi()}
   if(!V)return bao("Khoanh một vùng trước đã, hoặc bấm Chọn hết.");
   nhac();
-  if(v==="chep"){CHEP=null;clip={x:V.x,y:V.y,w:V.w,h:V.h,m:V.m,P:V.P,td:V.td,px:V.px};return bao("Đã chép. Sang khung khác bấm Dán cũng được.")}
+  if(v==="chep"){CHEP=null;clip={x:V.x,y:V.y,w:V.w,h:V.h,m:V.m,P:V.P,td:V.td,nh:V.nh,px:V.px};return bao("Đã chép. Sang khung khác bấm Dán cũng được.")}
   if(v==="xoa"){kh().d=V.nen.slice();V=null;return ghi()}
   const{w,h}=V,x2=v==="xoay",bien=a=>{const m=new a.constructor(a.length);for(let y=0;y<h;y++)for(let x=0;x<w;x++)m[v==="lngang"?y*w+w-1-x:v==="ldoc"?(h-1-y)*w+x:x*h+h-1-y]=a[y*w+x];return m};
-  V.px=bien(V.px);if(V.m){V.m=bien(V.m);V.P=V.P.map(([a,b])=>v==="lngang"?[w-a,b]:v==="ldoc"?[a,h-b]:[h-b,a])}
+  V.px=bien(V.px);if(V.m){V.m=bien(V.m);if(V.P)V.P=V.P.map(([a,b])=>v==="lngang"?[w-a,b]:v==="ldoc"?[a,h-b]:[h-b,a])}
   if(x2){V.x+=Math.floor((w-h)/2);V.y+=Math.floor((h-w)/2);V.w=h;V.h=w}
   ghepV();ghi()}
-const veLoaiV=()=>{for(const b of $("v_loai").children)b.classList.toggle("on",b.dataset.k===kieuV);if(cu==="chon")$("goiy").textContent=L(kieuV==="tudo"?"Kéo vòng quanh phần cần chọn, nhấc ra là xong. Kéo bên trong để dời.":CC.find(x=>x[0]==="chon")[3])};
+const veLoaiV=()=>{for(const b of $("v_loai").children)b.classList.toggle("on",b.dataset.k===kieuV);if(cu==="chon")$("goiy").textContent=L(kieuV==="tudo"?"Kéo vòng quanh phần cần chọn, nhấc ra là xong. Kéo bên trong để dời. Giữ Ctrl để chọn thêm chỗ khác.":CC.find(x=>x[0]==="chon")[3])};
 $("v_loai").onclick=e=>{const b=e.target.closest("button");if(b){kieuV=b.dataset.k;V=null;chonCC("chon");veTheo()}};
 $("t_vung").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)lamVung(b.dataset.v)};
 
 /* ---------- bảng màu ---------- */
-function datMau(u){mau=u=(u|0xff000000)>>>0;theoVong();$("mv_o").style.background=$("hex").value=$("mv").value=uHex(u);veSo4();veMau();ve()}
+/* màu vừa dùng: màu nào giữ yên 0,35 giây sau khi chọn (và đã nhả chuột) mới tính, kéo vòng màu không ghi lung tung */
+let LSM=[],henM=0,giuC=false;for(const[t,v]of[["pointerdown",true],["pointerup",false],["pointercancel",false]])addEventListener(t,()=>giuC=v,true);
+function nhoMau(u){clearTimeout(henM);henM=setTimeout(()=>{if(giuC)return nhoMau(u);if(LSM[0]===u)return;LSM=[u,...LSM.filter(c=>c!==u)].slice(0,16);nho();veLS()},350)}
+const veLS=()=>{$("ls_t").hidden=!LSM.length;oMau($("l_ls"),LSM,mau,u=>datMau(u,true))}; // bấm lại màu cũ thì giữ nguyên chỗ, ô khỏi nhảy dưới chuột
+function datMau(u,yen){mau=u=(u|0xff000000)>>>0;if(!yen&&!document.body.inert)nhoMau(u);else clearTimeout(henM);theoVong();$("mv_o").style.background=$("hex").value=$("mv").value=uHex(u);veSo4();veMau();ve()}
 /* vòng màu: vòng ngoài chọn sắc, tam giác bên trong đứng yên (dưới trái màu gốc, trên trắng, dưới phải đen) */
 let HS={h:0,s:1,v:1},keoV=null;const vm=$("vm"),tamV=document.createElement("canvas"),VT=.8; // VT: mép trong của vòng / bán kính
 const goc3=()=>[150,270,30].map(k=>{const a=k*Math.PI/180;return[Math.cos(a)*(VT-.03),Math.sin(a)*(VT-.03)]});
@@ -1065,9 +1098,11 @@ function damNhat(u){const r=u&255,g=u>>8&255,b=u>>16&255; // đậm ngả lạnh
   return[-.6,-.4,-.2,0,.2,.4,.6,.8].map(t=>{const d=t<0?[24,14,48]:[255,250,225],k=Math.abs(t),m=(a,i)=>Math.round(a+(d[i]-a)*k);return(0xff000000|m(b,2)<<16|m(g,1)<<8|m(r,0))>>>0})}
 let mauCo=[],khoaCo="";
 function demCo(){const m=GIF.demMau(S.fr.flatMap(f=>f.c));const g=new Map();for(const[c,n]of m){const k=(c|0xff000000)>>>0;g.set(k,(g.get(k)||0)+n)}mauCo=[...g].sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
-function veMau(){oMau($("dam"),damNhat(mau),mau,datMau);oMau($("l_bm"),BANG[bang].m,mau,datMau);
+function veMau(){veLS();oMau($("dam"),damNhat(mau),mau,datMau);oMau($("l_bm"),BANG[bang].m,mau,datMau);
   $("s_toi").hidden=!S.toi.length;oMau($("l_toi"),S.toi,mau,datMau);
   oMau($("l_co"),mauCo.slice(0,64),mau,datMau);$("so_mau").textContent=mauCo.length?`(${mauCo.length})`:L("(chưa có)");$("b_thay").disabled=!mauCo.length}
+const gapM=(e,g)=>{e.classList.toggle("gapd",g);e.querySelector("h3 button").setAttribute("aria-expanded",!g)};
+for(const e of document.querySelectorAll("#mau .gapm"))e.querySelector("h3 button").onclick=()=>{gapM(e,!e.classList.contains("gapd"));nho()};
 const veTenBang=()=>{$("bm").innerHTML=BANG.map((b,i)=>`<option value="${i}">${L(b.t)}</option>`).join("");$("bm").value=bang};veTenBang();
 $("bm").onchange=e=>{bang=+e.target.value;nho();veMau()};
 $("mv").oninput=e=>datMau(hexU(e.target.value));
@@ -1265,7 +1300,7 @@ for(const i of["dx_n","dx_d","mokt","mokt_do","het","lech"])$(i).oninput=()=>{nh
 $("tieng").value=TI;$("tieng").onchange=e=>{doiTieng(e.target.value);e.target.blur()};
 $("ten").oninput=e=>{S.ten=e.target.value;henLuu()};
 new ResizeObserver(()=>{const r=$("giua").getBoundingClientRect(),W=Math.round(r.width*dpr()),Hh=Math.round(r.height*dpr());if(cv.width===W&&cv.height===Hh)return;const lx=W-cv.width,ly=Hh-cv.height;cv.width=W;cv.height=Hh;gach=null;if(vuaMan||!S)giua();else{N.x+=Math.round(lx/2);N.y+=ly;}if(S)veThat()}).observe($("giua"));
-function nho(){try{localStorage.setItem("pixelgif",JSON.stringify({bang,luoi,thu:TH.mo,thuN:TH.n,thuTo:TH.to,lech:$("lech").checked,tab:TAB,mo:$("mokt").checked,do:$("mokt_do").value,mau,g60:G60}))}catch{}}
+function nho(){try{localStorage.setItem("pixelgif",JSON.stringify({bang,luoi,thu:TH.mo,thuN:TH.n,thuTo:TH.to,lech:$("lech").checked,tab:TAB,mo:$("mokt").checked,do:$("mokt_do").value,mau,g60:G60,ls:LSM.map(uHex),gap:[...document.querySelectorAll("#mau .gapd")].map(e=>e.id)}))}catch{}}
 
 /* ---------- điện thoại: 5 thẻ dưới đáy, mỗi lần mở 1 bảng ---------- */
 let TAB="mau",gonB=false,daBao=false;
@@ -1611,7 +1646,7 @@ addEventListener("keydown",e=>{const o=e.target;if(document.body.inert||document
   else if(k.startsWith("arrow")&&!o.matches("input")){e.preventDefault();const[x,y]={arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]}[k];
     if(V){if(lopAn())return;nhac();V.x+=x;V.y+=y;ghepV();ghi()}else if(x)chonKhung(S.i+x,false,e.shiftKey)}});
 addEventListener("keyup",e=>{if(e.key===" ")cach=false;if(e.key==="Control"||e.key==="Meta")datHut(false)});
-addEventListener("keydown",e=>{if((e.key==="Control"||e.key==="Meta")&&re&&!document.querySelector("dialog[open]"))datHut(true)});addEventListener("blur",()=>{cach=false;datHut(false)});
+addEventListener("keydown",e=>{if((e.key==="Control"||e.key==="Meta")&&re&&cu!=="chon"&&!document.querySelector("dialog[open]"))datHut(true)});addEventListener("blur",()=>{cach=false;datHut(false)});
 /* Ctrl+C, X, V, A, D, Delete: đang có vùng chọn thì làm với vùng, không thì với khung hoặc lớp, tùy vừa bấm ở đâu */
 addEventListener("pointerdown",e=>{const o=e.target;if(!o.closest||o.closest("#lop .do,#l_moi"))return;const n=o.closest("#khung")?"khung":o.closest("#lop")?"lop":o===cv?"":null;if(n===null||n===NOI)return;NOI=n;
   let doi=false;if(n!=="khung"&&CK.size){CK.clear();doi=true}if(n!=="lop"&&CL.size){CL.clear();doi=true}if(doi){toKhung();veLop();moi()}},true);
@@ -1628,7 +1663,7 @@ for(const t of["copy","cut"])addEventListener(t,e=>{if(!chepRoi)return;chepRoi=f
 const PT=[["Chép, dán, xóa"],["Ctrl+C","Chép vùng, khung hoặc lớp đang chọn"],["Ctrl+X","Cắt (xóa và nhớ lại để dán)"],["Ctrl+V","Dán. Dán được cả ảnh chép từ chỗ khác"],["Ctrl+D","Nhân đôi khung hoặc lớp"],["Delete","Xóa"],["Ctrl+Z / Ctrl+Y","Hoàn tác / làm lại"],
 ["Chọn nhiều khung, nhiều lớp"],["Ctrl + bấm","Thêm bớt từng cái"],["Shift + bấm","Chọn cả dãy"],["Ctrl+A","Chọn hết"],["Esc","Bỏ chọn"],["Ctrl+G","Gom các lớp đang chọn thành nhóm"],["Ctrl+Shift+G","Bỏ nhóm, hoặc đưa lớp ra khỏi nhóm"],
 ["Khung hình"],["N","Thêm khung trống"],[", / .","Khung trước / khung sau"],["← / →","Đổi khung, hoặc nhích vùng đang chọn"],["Shift + ← / →","Chọn thêm khung bên cạnh"],["F2","Chỉnh tốc độ khung đang chọn (gõ số rồi Enter)"],["P","Chạy thử"],
-["Công cụ"],...CC.map(c=>[c[2],c[1]]),["T","Tô theo mẫu"],["Giữ Ctrl + bấm","Lấy màu ngay trên hình"],["[ / ]","Nét nhỏ / nét to"],
+["Công cụ"],...CC.map(c=>[c[2],c[1]]),["T","Tô theo mẫu"],["Giữ Ctrl + bấm","Lấy màu ngay trên hình"],["Giữ Ctrl + kéo","Đang ở Chọn vùng: chọn thêm chỗ khác. Bấm vào chỗ đã chọn thì bỏ chỗ đó"],["[ / ]","Nét nhỏ / nét to"],
 ["Nhìn và file"],["+ / −","Phóng to / thu nhỏ"],["0","Về giữa"],["Giữ phím cách","Kéo để dời khung nhìn"],["Ctrl+S","Lưu dự án"],["Ctrl+O","Mở, lấy ảnh"],["Ctrl+E","Xuất file"]];
 $("b_pt").onclick=()=>{$("pt_ds").replaceChildren(...PT.map(([a,b])=>{const e=document.createElement(b?"div":"h3");if(!b)e.textContent=L(a);else{const k=document.createElement("kbd"),m=document.createElement("span");k.textContent=TI==="en"&&a in EN?EN[a]:a;m.textContent=L(b);e.append(k,m)}return e}));mo("d_pt")};
 addEventListener("paste",e=>{if(e.target.matches("input")||document.querySelector("dialog[open]"))return;const f=[...e.clipboardData.files].filter(f=>f.type.startsWith("image/"));if(f.length)nhanFile(f);else danDi()});
@@ -1651,7 +1686,7 @@ function banMau(){const w=32,h=32,n=10,fr=[],m=["1a1c2c","257179","38b764","a7f0
 
 /* ---------- mở trang ---------- */
 (async()=>{
-  try{const n=JSON.parse(localStorage.getItem("pixelgif")||"{}");if(BANG[n.bang])bang=n.bang;if(n.luoi===false)luoi=false;TH.mo=!!n.thu;TH.n=[0,1,2].includes(n.thuN)?n.thuN:0;TH.to=!!n.thuTo;datDv(!!n.g60);$("mokt").checked=!!n.mo;$("lech").checked=!!n.lech;if(["cu","mau","lop","khung","theo","tren"].includes(n.tab))TAB=n.tab;if(n.do)$("mokt_do").value=n.do}catch{}
+  try{const n=JSON.parse(localStorage.getItem("pixelgif")||"{}");if(BANG[n.bang])bang=n.bang;if(n.luoi===false)luoi=false;TH.mo=!!n.thu;TH.n=[0,1,2].includes(n.thuN)?n.thuN:0;TH.to=!!n.thuTo;datDv(!!n.g60);if(Array.isArray(n.ls))LSM=n.ls.map(c=>hexU(String(c))).filter(c=>c!==null).slice(0,16);if(Array.isArray(n.gap))for(const e of document.querySelectorAll("#mau .gapm"))gapM(e,n.gap.includes(e.id));$("mokt").checked=!!n.mo;$("lech").checked=!!n.lech;if(["cu","mau","lop","khung","theo","tren"].includes(n.tab))TAB=n.tab;if(n.do)$("mokt_do").value=n.do}catch{}
   $("bm").value=bang;$("b_luoi").classList.toggle("on",luoi);nutChay();
   moThu(TH.mo);doiMan();S=banMoi(32,32);let cuoi=null;
   try{db=await Promise.race([moDB(),new Promise((_,l)=>setTimeout(l,4000))]);const id=localStorage.getItem("pixelgif_cuoi");if(id)cuoi=await kho("readonly",o=>o.get(id))}catch(e){tt("Không tự lưu được, nhớ bấm Lưu dự án")}
