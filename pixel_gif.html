@@ -68,6 +68,15 @@ canvas.px,img.px{image-rendering:pixelated}
 #dang{display:flex;gap:8px;align-items:center;margin-bottom:6px}
 #dang .to{width:44px;height:44px;border-radius:6px;border:2px solid #fff;flex:none;position:relative;overflow:hidden}
 #dang .to input{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);border:0;padding:0;opacity:0;cursor:pointer}
+#vong{margin:10px 0}
+#vm{display:block;width:172px;height:172px;margin:0 auto 6px;touch-action:none;cursor:crosshair}
+#b_vm{display:none}
+#dd_h{display:flex;justify-content:space-between}
+input#dd{height:26px}
+input#dd::-webkit-slider-runnable-track{height:18px;border-radius:4px;border:1px solid var(--ke);background:linear-gradient(90deg,transparent,var(--m,#fff)),conic-gradient(#666 25%,#aaa 0 50%,#666 0 75%,#aaa 0) 0 0/10px 10px}
+input#dd::-webkit-slider-thumb{width:9px;height:22px;margin-top:-3px;border-radius:3px;background:#fff;border:1px solid #000}
+input#dd::-moz-range-track{height:18px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--m,#fff)),conic-gradient(#666 25%,#aaa 0 50%,#666 0 75%,#aaa 0) 0 0/10px 10px}
+input#dd::-moz-range-thumb{width:9px;height:22px;border-radius:3px;background:#fff;border:1px solid #000}
 #hex{width:88px;font-family:Consolas,monospace}
 .luoi{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
 .luoi button{aspect-ratio:1;padding:0;border-radius:3px;border:1px solid #0006;position:relative}
@@ -123,6 +132,12 @@ body.dt #mau>.mo{margin-top:10px}
 body.dt #mau>section{order:2}
 body.dt #mau>#s_bm{order:0;margin-top:2px}
 body.dt #s_bm h3{display:none}
+body.dt #b_vm{display:inline-flex}
+body.dt #vong{display:none}
+body.dt #vong.mo_ra{display:flex;align-items:center;gap:14px;margin:8px 0}
+body.dt #vm{width:160px;height:160px;margin:0;flex:none}
+body.dt #dd_o{flex:1}
+body.dt input#dd::-webkit-slider-thumb{width:16px;height:30px;margin-top:-7px}
 body.dt #th_2{order:1;flex-wrap:wrap}
 body.dt :is(#th_1,#th_3){order:2}
 body.dt[data-tab=khung] #khung{display:flex;flex-direction:column}
@@ -247,7 +262,11 @@ body.dt.gon{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 344px;grid-templ
     <div class="to" id="mv_o" title="Bấm để chọn màu bất kỳ"><input type="color" id="mv" aria-label="Chọn màu bất kỳ"></div>
     <div><div class="mo">Màu đang vẽ</div><input type="text" id="hex" maxlength="7" aria-label="Mã màu"></div>
     <button id="b_them" title="Cất màu này vào Màu của tôi">Cất</button>
+    <button id="b_vm">Vòng màu</button>
   </div>
+  <div id="vong"><canvas id="vm" role="img" aria-label="Vòng màu" title="Vòng ngoài: chọn màu. Tam giác: đậm, nhạt."></canvas>
+    <div id="dd_o"><div class="mo" id="dd_h"><span>Độ phủ</span><output id="dd_s"></output></div><input type="range" id="dd" min="5" max="100" step="5" value="100" aria-label="Độ phủ">
+    <div class="mo" id="dd_n" hidden>Trộn với màu đang có. Ô trống vẫn tô đủ màu, vì GIF không có màu trong mờ.</div></div></div>
   <div class="mo">Đậm nhạt</div>
   <div class="luoi" id="dam"></div>
   <section id="s_bm"><h3>Bảng màu</h3><select id="bm" aria-label="Bảng màu có sẵn"></select><div class="luoi" id="l_bm"></div></section>
@@ -556,6 +575,7 @@ const EN={
 "Không có gì để tô: mẫu không nằm trong khung, hoặc đã tô rồi.":"Nothing to fill: the reference is outside the canvas, or it is already filled.","Đã tô {0} khung theo mẫu.":"Filled {0|frame|frames} from the reference.","Đã tô theo mẫu. Không ưng thì bấm Hoàn tác.":"Filled from the reference. Click Undo if you don't like it.","Mẫu có {0} khung, mỗi khung mẫu ứng với một khung vẽ.":"The reference has {0} frames, one for each drawing frame.","Đã đặt ảnh mẫu. Quét bút để tô theo, hoặc bấm Tự tô.":"Reference set. Brush to trace it, or click Auto-fill.","Tự tô vùng chọn":"Auto-fill selection","Tự tô khung này":"Auto-fill this frame","Tự tô cả {0} khung":"Auto-fill all {0} frames","Tô vùng này ở cả {0} khung":"Fill this area in all {0} frames","Thêm cho đủ {0} khung":"Add frames up to {0}","Đã bỏ ảnh mẫu. Bấm Hoàn tác để lấy lại.":"Reference removed. Click Undo to get it back.",
 "Nét vẽ":"Brush","Khung":"Frames","Ẩn bảng":"Hide panel","Hiện bảng":"Show panel","Vẽ lệch lên trên ngón tay":"Draw above my fingertip","Thẳng":"Line","Tròn":"Ellipse","Chọn":"Select","Dời":"Pan","Khối":"Rect","Hút màu":"Pick",
 "Chạm hoặc kéo để vẽ. Hai ngón: phóng to, dời hình.":"Tap or drag to draw. Two fingers zoom and move.","Chạm hoặc kéo để xóa thành trong suốt.":"Tap or drag to erase to transparent.","Giữ ngón tay để xem vùng sẽ đổi màu, nhấc tay là đổ.":"Hold to preview the area, lift to fill.","Kéo tới pixel cần lấy màu, nhấc tay là lấy.":"Drag to a pixel, lift to pick its color.","Kéo trên ảnh mẫu tới chỗ cần lấy màu, nhấc tay là lấy.":"Drag over the reference, lift to pick the color.","Máy này không tự lưu được khi mở kiểu này. Vẽ xong nhớ vào Bản vẽ, bấm Lưu dự án.":"Autosave does not work when opened this way. When done, go to Drawing and tap Save project.",
+"Vòng màu":"Color wheel","Vòng ngoài: chọn màu. Tam giác: đậm, nhạt.":"Ring: hue. Triangle: light and dark.","Độ phủ":"Opacity","Trộn với màu đang có. Ô trống vẫn tô đủ màu, vì GIF không có màu trong mờ.":"Blends with the colors already there. Empty pixels get the full color, since GIF has no partial transparency.",
 "Bản vẽ":"Drawing","Thạch nhảy":"Bouncing slime"
 };
 let TI="vi";try{if(localStorage.getItem("pixelgif_tieng")==="en")TI="en"}catch{}
@@ -681,8 +701,10 @@ function chonCC(c){if(CM.some(x=>x[0]===c)){if(!S.tc)return bao("Chèn ảnh m�
   $("goiy").textContent=L(dt&&HD[c]||[...CC,...CM].find(x=>x[0]===c)[3]);cv.style.cursor=c==="tayk"?"grab":c==="doim"?"move":"crosshair";ve()}
 $("dc").onclick=$("theo").onclick=e=>{const b=e.target.closest("button[data-c]");if(b){chonCC(b.dataset.c);if(dt&&b.dataset.c==="chon")moTab("cu")}};
 
-function dat(d,x,y,c){const w=S.w,h=S.h,ma=typeof c!=="number",p=(x,y)=>{if(x>=0&&y>=0&&x<w&&y<h){if(!ma)d[y*w+x]=c;else if(c[y*w+x])d[y*w+x]=c[y*w+x]}};
+function dat(d,x,y,c){const w=S.w,h=S.h,ma=typeof c!=="number",p=(x,y)=>{if(x>=0&&y>=0&&x<w&&y<h){if(!ma)d[y*w+x]=c?phu(K&&K.goc?K.goc[y*w+x]:d[y*w+x],c):0;else if(c[y*w+x])d[y*w+x]=c[y*w+x]}};
   p(x,y);const n=$("dx_n").checked,t=$("dx_d").checked;if(n)p(w-1-x,y);if(t)p(x,h-1-y);if(n&&t)p(w-1-x,h-1-y)}
+let doPhu=100; // độ phủ: trộn với màu có sẵn TRƯỚC nét này, quét lại cùng một nét không đậm thêm
+function phu(cu,moi){if(doPhu>=100||!cu)return moi;const t=doPhu/100,m=k=>Math.round((cu>>k&255)+((moi>>k&255)-(cu>>k&255))*t);return(0xff000000|m(16)<<16|m(8)<<8|m(0))>>>0}
 function cham(d,x,y,c){const b=+$("net").value,o=b-1>>1;for(let j=0;j<b;j++)for(let i=0;i<b;i++)dat(d,x-o+i,y-o+j,c)}
 function duong(x0,y0,x1,y1,f){const dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1;let e=dx+dy;
   for(;;){f(x0,y0);if(x0===x1&&y0===y1)break;const t=2*e;if(t>=dy){e+=dy;x0+=sx}if(t<=dx){e+=dx;y0+=sy}}}
@@ -713,10 +735,10 @@ function veTruoc(z){ // rê chuột thấy trước
   if(cu==="but"||cu==="tom"||cu==="tay"||cu==="thang"||cu==="cn"||cu==="tron"){
     const d=new Map(),w=S.w,h=S.h,b=+$("net").value,q=b-1>>1,n=$("dx_n").checked,t=$("dx_d").checked;
     for(let j=0;j<b;j++)for(let i=0;i<b;i++){const x=re.x-q+i,y=re.y-q+j;for(const[a,c]of[[x,y],n&&[w-1-x,y],t&&[x,h-1-y],n&&t&&[w-1-x,h-1-y]].filter(Boolean))if(a>=0&&c>=0&&a<w&&c<h)d.set(a+","+c,[a,c])}
-    const T=cu==="tom"?toTu(S.i):null;for(const[x,y]of d.values()){if(!T||T[y*w+x])o(x,y,cu==="tay"?"rgba(255,255,255,.55)":uHex(T?T[y*w+x]:mau));cx.strokeStyle="#fff";cx.lineWidth=1;if(z>=4)cx.strokeRect(x*z+.5,y*z+.5,z-1,z-1)}
+    const T=cu==="tom"?toTu(S.i):null;for(const[x,y]of d.values()){if(!T||T[y*w+x])o(x,y,cu==="tay"?"rgba(255,255,255,.55)":uHex(T?T[y*w+x]:phu(kh().d[y*w+x],mau)));cx.strokeStyle="#fff";cx.lineWidth=1;if(z>=4)cx.strokeRect(x*z+.5,y*z+.5,z-1,z-1)}
   }else if(cu==="do"){const d=kh().d,k=re.y*S.w+re.x,kk=[$("het").checked,$("dx_n").checked,$("dx_d").checked].join();
     if(nhoDo.d!==d||nhoDo.k!==k||nhoDo.kk!==kk)nhoDo={d,k,kk,v:vungDo(d,re.x,re.y)};
-    cx.globalAlpha=.75;const p=new Uint32Array(S.w*S.h);for(const i of nhoDo.v)p[i]=mau;cx.drawImage(anhTam(p),0,0,S.w*z,S.h*z);cx.globalAlpha=1;
+    cx.globalAlpha=.75;const p=new Uint32Array(S.w*S.h);for(const i of nhoDo.v)p[i]=phu(d[i],mau);cx.drawImage(anhTam(p),0,0,S.w*z,S.h*z);cx.globalAlpha=1;
   }else if(cu==="lay"||cu==="laym"){const c=(cu==="laym"?toTu(S.i):kh().d)[re.y*S.w+re.x];cx.strokeStyle="#000";cx.lineWidth=3;cx.strokeRect(re.x*z,re.y*z,z,z);cx.strokeStyle="#fff";cx.lineWidth=1;cx.strokeRect(re.x*z,re.y*z,z,z);
     const k=Math.round(26*dpr());cx.fillStyle=c?uHex(c):gach;cx.fillRect(re.x*z+z+8,re.y*z-k-4,k,k);cx.strokeRect(re.x*z+z+8,re.y*z-k-4,k,k)}
 }
@@ -725,7 +747,7 @@ const trongV=p=>V&&p.x>=V.x&&p.y>=V.y&&p.x<V.x+V.w&&p.y<V.y+V.h;
 const lechY=e=>e.pointerType==="touch"&&cu!=="doim"&&$("lech").checked?46:0;
 function diem(e){const r=cv.getBoundingClientRect(),k=cv.width/r.width;return{x:Math.floor(((e.clientX-r.left)*k-N.x)/N.z),y:Math.floor(((e.clientY-r.top-lechY(e))*k-N.y)/N.z)}}
 let K=null; // thao tác đang kéo
-function doMau(p){if(!trong(p))return;const d=kh().d.slice();let doi=false;for(const i of vungDo(d,p.x,p.y))if(d[i]!==mau){d[i]=mau;doi=true}if(doi){kh().d=d;ghi()}}
+function doMau(p){if(!trong(p))return;const d=kh().d.slice();let doi=false;for(const i of vungDo(d,p.x,p.y)){const c=phu(d[i],mau);if(d[i]!==c){d[i]=c;doi=true}}if(doi){kh().d=d;ghi()}}
 const mauNet=()=>K.k==="tay"?0:K.k==="tom"?K.t:mau;
 function diemLe(e){const r=cv.getBoundingClientRect(),k=cv.width/r.width;return{x:((e.clientX-r.left)*k-N.x)/N.z,y:((e.clientY-r.top)*k-N.y)/N.z}}
 function layMau(p){const o=p.y*S.w+p.x,m=S.tc&&S.tc.hien;let c=trong(p)&&(cu==="laym"?toTu(S.i)[o]:kh().d[o]);if(!c&&m&&trong(p))c=toTu(S.i)[o];if(c)datMau(c);else bao("Chỗ này trong suốt, không có màu để lấy.")}
@@ -816,7 +838,41 @@ function lamVung(v){dung();
 $("t_vung").onclick=e=>{const b=e.target.closest("button");if(b)lamVung(b.dataset.v)};
 
 /* ---------- bảng màu ---------- */
-function datMau(u){mau=u;$("mv_o").style.background=$("hex").value=$("mv").value=uHex(u);veMau();ve()}
+function datMau(u){mau=u;theoVong();$("mv_o").style.background=$("hex").value=$("mv").value=uHex(u);veMau();ve()}
+/* vòng màu: vòng ngoài chọn sắc, tam giác bên trong xoay theo (đỉnh màu gốc, đỉnh trắng, đỉnh đen) */
+let HS={h:0,s:1,v:1},keoV=null;const vm=$("vm"),tamV=document.createElement("canvas"),VT=.8; // VT: mép trong của vòng / bán kính
+const goc3=h=>[0,120,240].map(k=>{const a=(h-90+k)*Math.PI/180;return[Math.cos(a)*(VT-.03),Math.sin(a)*(VT-.03)]});
+function tuHS({h,s,v}){const f=n=>{const k=(n+h/60)%6;return Math.round(255*(v-v*s*Math.max(0,Math.min(k,4-k,1))))};return(0xff000000|f(1)<<16|f(3)<<8|f(5))>>>0}
+function theoVong(){if(tuHS(HS)!==mau){const r=(mau&255)/255,g=(mau>>8&255)/255,b=(mau>>16&255)/255,v=Math.max(r,g,b),c=v-Math.min(r,g,b);
+    HS={h:c?((v===r?(g-b)/c:v===g?2+(b-r)/c:4+(r-g)/c)*60+360)%360:HS.h,s:v?c/v:HS.s,v}} // xám, đen thì giữ sắc cũ
+  veVong()}
+function trongSo(x,y){const[[ax,ay],[bx,by],[ex,ey]]=goc3(HS.h),m=(by-ey)*(ax-ex)+(ex-bx)*(ay-ey),p=((by-ey)*(x-ex)+(ex-bx)*(y-ey))/m,w=((ey-ay)*(x-ex)+(ax-ex)*(y-ey))/m;return[p,w]}
+function veVong(){$("dd").style.setProperty("--m",uHex(mau));const D=Math.round(vm.clientWidth*dpr());if(!D)return;if(vm.width!==D)vm.width=vm.height=D;
+  const g=vm.getContext("2d"),R=D/2,q=dpr();g.clearRect(0,0,D,D);g.save();g.translate(R,R);
+  const n=g.createConicGradient(-Math.PI/2,0,0);for(let i=0;i<=6;i++)n.addColorStop(i/6,`hsl(${i*60},100%,50%)`);
+  g.lineWidth=R*(1-VT)-2*q;g.strokeStyle=n;g.beginPath();g.arc(0,0,R*(1+VT)/2,0,7);g.stroke();
+  tamV.width=tamV.height=D;const t=tamV.getContext("2d"),I=t.createImageData(D,D),d=new Uint32Array(I.data.buffer),c=tuHS({h:HS.h,s:1,v:1}),cr=c&255,cg=c>>8&255,cb=c>>16&255;
+  const[p0,w0]=trongSo(-1,-1),[px,wx]=trongSo(0,-1),[py,wy]=trongSo(-1,0),dpx=(px-p0)/R,dwx=(wx-w0)/R,dpy=(py-p0)/R,dwy=(wy-w0)/R;
+  for(let y=0;y<D;y++)for(let x=0;x<D;x++){let p=p0+dpx*x+dpy*y,w=w0+dwx*x+dwy*y;if(p<-.05||w<-.05||p+w>1.05)continue;p=Math.max(0,p);w=Math.max(0,w);const k=Math.max(1,p+w);p/=k;w/=k;
+    d[y*D+x]=(0xff000000|cb*p+255*w<<16|cg*p+255*w<<8|cr*p+255*w)>>>0}
+  t.putImageData(I,0,0);const G3=goc3(HS.h).map(a=>a.map(v=>v*R));
+  g.save();g.beginPath();for(const a of G3)g.lineTo(...a);g.closePath();g.clip();g.drawImage(tamV,-R,-R);g.restore();
+  const o=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7);g.lineWidth=4*q;g.strokeStyle="#000";g.stroke();g.lineWidth=2*q;g.strokeStyle="#fff";g.stroke()};
+  const a=(HS.h-90)*Math.PI/180,r=R*(1+VT)/2;o(Math.cos(a)*r,Math.sin(a)*r,R*(1-VT)/2-3*q);
+  const p=HS.s*HS.v,w=HS.v-p,k=1-HS.v;o(G3[0][0]*p+G3[1][0]*w+G3[2][0]*k,G3[0][1]*p+G3[1][1]*w+G3[2][1]*k,5*q);g.restore()}
+function gan3(x,y){const A=goc3(HS.h);let[p,w]=trongSo(x,y);if(p>=0&&w>=0&&p+w<=1)return[p,w]; // ngoài tam giác thì lấy điểm gần nhất trên cạnh
+  let ra,m=9;for(let i=0;i<3;i++){const[a,b]=A[i],[c,e]=A[(i+1)%3],t=Math.max(0,Math.min(1,((x-a)*(c-a)+(y-b)*(e-b))/((c-a)**2+(e-b)**2))),l=Math.hypot(a+(c-a)*t-x,b+(e-b)*t-y);
+    if(l<m){m=l;const u=[0,0,0];u[i]=1-t;u[(i+1)%3]=t;ra=[u[0],u[1]]}}return ra}
+function chonVong(e){const r=vm.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1;
+  if(!keoV){const l=Math.hypot(x,y);if(l>1.08)return;keoV=l>VT-.02?"vong":"tam"}
+  if(keoV==="vong")HS={...HS,h:(Math.atan2(y,x)*180/Math.PI+450)%360};
+  else{const[p,w]=gan3(x,y),v=Math.min(1,p+w);HS={h:HS.h,s:v>.001?p/(p+w):HS.s,v}}
+  datMau(tuHS(HS))}
+vm.onpointerdown=e=>{if(e.button||!e.isPrimary)return;e.preventDefault();document.activeElement?.blur();try{vm.setPointerCapture(e.pointerId)}catch{}keoV=null;chonVong(e)};
+vm.onpointermove=e=>{if(keoV&&e.isPrimary)chonVong(e)};vm.onpointerup=vm.onpointercancel=()=>keoV=null;
+new ResizeObserver(()=>{if(S)veVong()}).observe(vm);
+$("dd").oninput=()=>{doPhu=+$("dd").value;$("dd_s").textContent=doPhu+"%";$("dd_n").hidden=doPhu>=100;if(S)ve()};$("dd").value=100;$("dd_s").textContent="100%";
+$("b_vm").onclick=()=>{const m=$("vong").classList.toggle("mo_ra");$("b_vm").classList.toggle("on",m);if(m)$("vong").scrollIntoView({block:"nearest"})};
 function oMau(el,ds,chon,bam){el.replaceChildren(...ds.map(c=>{const b=document.createElement("button");b.style.background=uHex(c);b.title=uHex(c);b.setAttribute("aria-label",L("Màu {0}",uHex(c)));b.classList.toggle("dc",c===chon);b.onclick=()=>bam(c);return b}))}
 function damNhat(u){const r=u&255,g=u>>8&255,b=u>>16&255; // đậm ngả lạnh, nhạt ngả ấm cho giống cách tô bóng pixel art
   return[-.6,-.4,-.2,0,.2,.4,.6,.8].map(t=>{const d=t<0?[24,14,48]:[255,250,225],k=Math.abs(t),m=(a,i)=>Math.round(a+(d[i]-a)*k);return(0xff000000|m(b,2)<<16|m(g,1)<<8|m(r,0))>>>0})}
