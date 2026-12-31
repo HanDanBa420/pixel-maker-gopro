@@ -4,7 +4,9 @@ Vẽ pixel từng khung và xuất ảnh động GIF, ngay trong trình duyệt.
 
 ![Giao diện](giao%20dien.png)
 
-## Cách dùng
+**Mở dùng ngay: https://handanba420.github.io/pixel-maker-gopro/**
+
+## Tải về dùng không cần mạng
 
 1. Bấm nút xanh **Code**, chọn **Download ZIP**, rồi giải nén.
 2. Nhấp đúp **`pixel_maker_gopro.html`**. Chạy được trên Chrome, Edge, Firefox, Brave và cả điện thoại.
